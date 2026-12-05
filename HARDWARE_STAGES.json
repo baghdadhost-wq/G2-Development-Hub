@@ -38,9 +38,14 @@
       ],
       "pending": [
         {
-          "revision": "80627426c8499458c4895f933eb6fa4d7c5c07c4",
-          "run": 47529095014,
-          "scope": "Parallel active-loop cadence retry, alias regression, pinned chip identity inventory"
+          "revision": "f1c67cfec48ad036461620040f462f21666b87d7",
+          "run": 47530523375,
+          "scope": "Guarded stock boot comparison with two shared RAM alias mappings only, no TrustZone proof"
+        },
+        {
+          "revision": "f1c67cfec48ad036461620040f462f21666b87d7",
+          "run": 47530523382,
+          "scope": "Frozen stock MSPI host-driven MMIO program/reset completion comparison, synthetic CPU virtual timing only"
         }
       ],
       "depends": [
@@ -118,6 +123,12 @@
           "revision": "449097aad40244241ad07dbc8176b7d7e3b0c091",
           "run": 47528779271,
           "scope": "Stock v1 guarded control and NOR candidate 30/30 each, identical 820 reads and 357431 bytes, snapshot import unused, not physical or full guest restart"
+        },
+        {
+          "kind": "ci",
+          "revision": "80627426c8499458c4895f933eb6fa4d7c5c07c4",
+          "run": 47529095014,
+          "scope": "Three parallel jobs succeeded: shared alias regression, virtual cadence exact 10000/167000 instructions/ms, pinned identity inventory identical; no TrustZone/physical qualification"
         }
       ],
       "remaining": [
