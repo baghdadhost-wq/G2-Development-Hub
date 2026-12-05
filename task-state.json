@@ -566,7 +566,7 @@
           "changed": 9,
           "scope": "Read-only /38 touch/wake versus exact /45; startup repeated at 80,582,187 instructions with zero observed fault and guard errors. Changed references are not presumed equivalent."
         },
-        "next": "Reconcile actual CI for 47537978192 and 47537978343; record each result. GPU ring is state-only and threshold rebase uses exact public frozen model, not prior private model. Continue ready tracks with no physical certification, no Even-G2 writes.",
+        "next": "Review six actual jobs at 47538747500; preserve power miscount failure and corrected retry. Review docs/PHYSICAL_COMPARISON.md for physical evidence gaps. No Even-G2 changes, no early acceptance.",
         "displayNativeCandidate": {
           "revision": "5dd8c06095a8ac9bd0661877f770740bc73bee50",
           "run": 47516706103,
@@ -1340,12 +1340,70 @@
             47537978192,
             47537978343
           ],
-          "status": "queued",
+          "status": "partial",
           "jobs": [
             "imu-threshold",
             "watchdog-negative",
             "recovery-power",
             "gpu-ring-lifecycle"
+          ],
+          "physicalDeviceVerified": false,
+          "passedJobs": 3,
+          "failedJobs": 1,
+          "results": [
+            {
+              "stage": "S03",
+              "id": "gpu-ring-lifecycle",
+              "revision": "0ebe1a3046dfd4e3918c20ac1d45358fd84f2b94",
+              "run": 47537978343,
+              "job": 145729609442,
+              "conclusion": "success",
+              "scope": "14 state-only ring lifecycle checks, no live guest or raster",
+              "physicalVerified": false
+            },
+            {
+              "stage": "S05",
+              "id": "imu-threshold",
+              "revision": "0ebe1a3046dfd4e3918c20ac1d45358fd84f2b94",
+              "run": 47537978192,
+              "job": 145729609103,
+              "conclusion": "success",
+              "scope": "27 synthetic threshold/IOM checks on frozen public stock model",
+              "physicalVerified": false
+            },
+            {
+              "stage": "S06",
+              "id": "watchdog-negative",
+              "revision": "0ebe1a3046dfd4e3918c20ac1d45358fd84f2b94",
+              "run": 47537978192,
+              "job": 145729609470,
+              "conclusion": "success",
+              "scope": "3 strict negative diagnostic cases, not physical bus faults",
+              "physicalVerified": false
+            },
+            {
+              "stage": "S07",
+              "id": "recovery-power",
+              "revision": "0ebe1a3046dfd4e3918c20ac1d45358fd84f2b94",
+              "run": 47537978192,
+              "job": 145729609388,
+              "conclusion": "failure",
+              "scope": "Native suite marker 24 successful assertions, wrapper miscount 23; exact source count 4+15+1+2+2=24; retry required",
+              "physicalVerified": false
+            }
+          ]
+        },
+        "parallelFifth": {
+          "revision": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
+          "run": 47538747500,
+          "status": "queued",
+          "jobs": [
+            "recovery-power",
+            "imu-transport-le",
+            "imu-transport-be",
+            "uart-cpu1",
+            "uart-cpu2",
+            "uart-cpu3"
           ],
           "physicalDeviceVerified": false
         }

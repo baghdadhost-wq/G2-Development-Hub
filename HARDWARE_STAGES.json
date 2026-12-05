@@ -345,7 +345,7 @@
         "jobs": [
           "gpu-ring-lifecycle"
         ],
-        "state": "in_progress",
+        "state": "tested",
         "dependsOnAccepted": [
           "S00"
         ],
@@ -361,6 +361,16 @@
             "conclusion": "success",
             "scope": "1539 packing and 459 texture assertions; no live rendering",
             "physicalVerified": false
+          },
+          {
+            "stage": "S03",
+            "id": "gpu-ring-lifecycle",
+            "revision": "0ebe1a3046dfd4e3918c20ac1d45358fd84f2b94",
+            "run": 47537978343,
+            "job": 145729609442,
+            "conclusion": "success",
+            "scope": "14 state-only ring lifecycle checks, no live guest or raster",
+            "physicalVerified": false
           }
         ]
       },
@@ -369,15 +379,16 @@
         "id": "transport",
         "scope": "UART TX/RX; BLE ATT and physical FPC still open",
         "jobs": [
-          "uart-rx",
-          "uart-timeout"
+          "uart-cpu1",
+          "uart-cpu2",
+          "uart-cpu3"
         ],
-        "state": "tested",
+        "state": "in_progress",
         "dependsOnAccepted": [
           "S00"
         ],
-        "revision": "78da8bc97a9fd5bfe8321ad417f23f76969db11d",
-        "run": 47536740878,
+        "revision": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
+        "run": 47538747500,
         "evidence": [
           {
             "stage": "S04",
@@ -446,14 +457,15 @@
         "id": "sensors",
         "scope": "IMU raw FIFO 16/32 bytes, synthetic only",
         "jobs": [
-          "imu-threshold"
+          "imu-transport-le",
+          "imu-transport-be"
         ],
         "state": "in_progress",
         "dependsOnAccepted": [
           "S00"
         ],
-        "revision": "0ebe1a3046dfd4e3918c20ac1d45358fd84f2b94",
-        "run": 47537978192,
+        "revision": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
+        "run": 47538747500,
         "evidence": [
           {
             "stage": "S05",
@@ -494,6 +506,16 @@
             "conclusion": "success",
             "scope": "83 isolated PMIC event and enable register checks",
             "physicalVerified": false
+          },
+          {
+            "stage": "S05",
+            "id": "imu-threshold",
+            "revision": "0ebe1a3046dfd4e3918c20ac1d45358fd84f2b94",
+            "run": 47537978192,
+            "job": 145729609103,
+            "conclusion": "success",
+            "scope": "27 synthetic threshold/IOM checks on frozen public stock model",
+            "physicalVerified": false
           }
         ]
       },
@@ -504,7 +526,7 @@
         "jobs": [
           "watchdog-negative"
         ],
-        "state": "in_progress",
+        "state": "tested",
         "dependsOnAccepted": [
           "S00"
         ],
@@ -539,6 +561,16 @@
             "job": 145725753017,
             "conclusion": "success",
             "scope": "2 virtual pending/mask/restart and software interrupt cases",
+            "physicalVerified": false
+          },
+          {
+            "stage": "S06",
+            "id": "watchdog-negative",
+            "revision": "0ebe1a3046dfd4e3918c20ac1d45358fd84f2b94",
+            "run": 47537978192,
+            "job": 145729609470,
+            "conclusion": "success",
+            "scope": "3 strict negative diagnostic cases, not physical bus faults",
             "physicalVerified": false
           }
         ]

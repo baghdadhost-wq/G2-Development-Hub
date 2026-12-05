@@ -13,15 +13,14 @@
     "parallel": "Independent component and research lanes; serialize shared-board changes; acceptance sequential"
   },
   "checkpoint": {
-    "reviewedLab": "78da8bc97a9fd5bfe8321ad417f23f76969db11d",
-    "latestLab": "0ebe1a3046dfd4e3918c20ac1d45358fd84f2b94",
-    "reviewedRun": 47536740878,
+    "reviewedLab": "0ebe1a3046dfd4e3918c20ac1d45358fd84f2b94",
+    "latestLab": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
+    "reviewedRun": 47537978192,
     "pendingRuns": [
-      47537978192,
-      47537978343,
-      47537978312,
-      47537978195,
-      47537978193
+      47538747500,
+      47538747566,
+      47538747520,
+      47538747491
     ],
     "acceptedStages": [
       "S00"
@@ -29,11 +28,11 @@
     "acceptanceStage": "S01",
     "physicalParity": false,
     "reviewedRegressionRuns": [
-      47536740990,
-      47536740962,
-      47536740873
+      47537978312,
+      47537978195,
+      47537978193
     ],
-    "reviewedHubRun": 47536874856
+    "reviewedHubRun": 47538069462
   },
   "completedScoped": [
     {
@@ -204,6 +203,46 @@
       "job": 145725753345,
       "conclusion": "success",
       "scope": "4 reset-request gating cases; actual reset delivery not established",
+      "physicalVerified": false
+    },
+    {
+      "stage": "S03",
+      "id": "gpu-ring-lifecycle",
+      "revision": "0ebe1a3046dfd4e3918c20ac1d45358fd84f2b94",
+      "run": 47537978343,
+      "job": 145729609442,
+      "conclusion": "success",
+      "scope": "14 state-only ring lifecycle checks, no live guest or raster",
+      "physicalVerified": false
+    },
+    {
+      "stage": "S05",
+      "id": "imu-threshold",
+      "revision": "0ebe1a3046dfd4e3918c20ac1d45358fd84f2b94",
+      "run": 47537978192,
+      "job": 145729609103,
+      "conclusion": "success",
+      "scope": "27 synthetic threshold/IOM checks on frozen public stock model",
+      "physicalVerified": false
+    },
+    {
+      "stage": "S06",
+      "id": "watchdog-negative",
+      "revision": "0ebe1a3046dfd4e3918c20ac1d45358fd84f2b94",
+      "run": 47537978192,
+      "job": 145729609470,
+      "conclusion": "success",
+      "scope": "3 strict negative diagnostic cases, not physical bus faults",
+      "physicalVerified": false
+    },
+    {
+      "stage": "S07",
+      "id": "recovery-power",
+      "revision": "0ebe1a3046dfd4e3918c20ac1d45358fd84f2b94",
+      "run": 47537978192,
+      "job": 145729609388,
+      "conclusion": "failure",
+      "scope": "Native suite marker 24 successful assertions, wrapper miscount 23; exact source count 4+15+1+2+2=24; retry required",
       "physicalVerified": false
     }
   ],
@@ -377,9 +416,10 @@
       "stage": "S08",
       "id": "physical-prep",
       "state": "ready",
-      "next": "Prepare redacted physical comparison checklist and provenance manifest",
-      "blocker": "No physical device evidence yet",
-      "scope": "Independent research/diagnostic only, not acceptance"
+      "next": "Use docs/PHYSICAL_COMPARISON.md for approved non-invasive observations and separate bench evidence; compare only matching revisions and test conditions.",
+      "blocker": "No independent device measurements or authorized bench traces yet",
+      "scope": "Independent research/diagnostic only, not acceptance",
+      "documentation": "docs/PHYSICAL_COMPARISON.md"
     },
     {
       "stage": "S04",
@@ -456,53 +496,143 @@
     {
       "stage": "S03",
       "id": "gpu-ring-lifecycle",
-      "state": "pending_ci",
-      "next": "Inspect isolated command-list completion, rejection, ack and reset; no fabricated raster",
+      "state": "verified_scoped",
+      "next": "Retain scoped result; integration requires independently qualified board and physical behavior.",
       "blocker": "Guest submission and rendering not verified",
       "scope": "Independent isolated diagnostic only, not acceptance",
-      "pending": {
+      "evidence": {
+        "stage": "S03",
+        "id": "gpu-ring-lifecycle",
         "revision": "0ebe1a3046dfd4e3918c20ac1d45358fd84f2b94",
         "run": 47537978343,
-        "jobName": "guest"
+        "job": 145729609442,
+        "conclusion": "success",
+        "scope": "14 state-only ring lifecycle checks, no live guest or raster",
+        "physicalVerified": false
       }
     },
     {
       "stage": "S05",
       "id": "imu-threshold",
-      "state": "pending_ci",
-      "next": "Inspect IOM status transfer and stale threshold acknowledgment with exact frozen public model",
+      "state": "verified_scoped",
+      "next": "Retain scoped result; integration requires independently qualified board and physical behavior.",
       "blocker": "Private intermediate unavailable; input rebase must pass without changing assertions",
       "scope": "Independent isolated diagnostic only, not acceptance",
-      "pending": {
+      "evidence": {
+        "stage": "S05",
+        "id": "imu-threshold",
         "revision": "0ebe1a3046dfd4e3918c20ac1d45358fd84f2b94",
         "run": 47537978192,
-        "jobName": "guest (imu-threshold)"
+        "job": 145729609103,
+        "conclusion": "success",
+        "scope": "27 synthetic threshold/IOM checks on frozen public stock model",
+        "physicalVerified": false
       }
     },
     {
       "stage": "S06",
       "id": "watchdog-negative",
-      "state": "pending_ci",
-      "next": "Inspect strict rejection for unsupported clock, partial access and invalid restart",
+      "state": "verified_scoped",
+      "next": "Retain scoped result; integration requires independently qualified board and physical behavior.",
       "blocker": "Negative diagnostic abort not physical bus fault",
       "scope": "Independent isolated diagnostic only, not acceptance",
-      "pending": {
+      "evidence": {
+        "stage": "S06",
+        "id": "watchdog-negative",
         "revision": "0ebe1a3046dfd4e3918c20ac1d45358fd84f2b94",
         "run": 47537978192,
-        "jobName": "guest (watchdog-negative)"
+        "job": 145729609470,
+        "conclusion": "success",
+        "scope": "3 strict negative diagnostic cases, not physical bus faults",
+        "physicalVerified": false
       }
     },
     {
       "stage": "S07",
       "id": "recovery-power",
       "state": "pending_ci",
-      "next": "Inspect isolated power cycle and explicit failed power responses",
-      "blocker": "Not full firmware update/recovery or physical power loss",
+      "next": "Review exact 24-assertion power lifecycle retry",
+      "blocker": "No full recovery or physical power proof",
       "scope": "Independent isolated diagnostic only, not acceptance",
-      "pending": {
+      "evidence": {
+        "stage": "S07",
+        "id": "recovery-power",
         "revision": "0ebe1a3046dfd4e3918c20ac1d45358fd84f2b94",
         "run": 47537978192,
+        "job": 145729609388,
+        "conclusion": "failure",
+        "scope": "Native suite marker 24 successful assertions, wrapper miscount 23; exact source count 4+15+1+2+2=24; retry required",
+        "physicalVerified": false
+      },
+      "pending": {
+        "revision": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
+        "run": 47538747500,
         "jobName": "guest (recovery-power)"
+      }
+    },
+    {
+      "stage": "S04",
+      "id": "uart-cpu1",
+      "state": "pending_ci",
+      "next": "Verify actual synthetic Cortex-M55 IRQ16 handling and TX byte",
+      "blocker": "Physical transport and baud unknown",
+      "scope": "Independent isolated diagnostic only, not acceptance",
+      "pending": {
+        "revision": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
+        "run": 47538747500,
+        "jobName": "guest (uart-cpu1)"
+      }
+    },
+    {
+      "stage": "S04",
+      "id": "uart-cpu2",
+      "state": "pending_ci",
+      "next": "Verify actual synthetic Cortex-M55 IRQ17 handling and TX byte",
+      "blocker": "Physical transport and baud unknown",
+      "scope": "Independent isolated diagnostic only, not acceptance",
+      "pending": {
+        "revision": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
+        "run": 47538747500,
+        "jobName": "guest (uart-cpu2)"
+      }
+    },
+    {
+      "stage": "S04",
+      "id": "uart-cpu3",
+      "state": "pending_ci",
+      "next": "Verify actual synthetic Cortex-M55 IRQ18 handling and TX byte",
+      "blocker": "Physical transport and baud unknown",
+      "scope": "Independent isolated diagnostic only, not acceptance",
+      "pending": {
+        "revision": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
+        "run": 47538747500,
+        "jobName": "guest (uart-cpu3)"
+      }
+    },
+    {
+      "stage": "S05",
+      "id": "imu-transport-le",
+      "state": "pending_ci",
+      "next": "Verify synthetic little-endian FIFO through IOM4 backend",
+      "blocker": "Physical sensor timing and identity unknown",
+      "scope": "Independent isolated diagnostic only, not acceptance",
+      "pending": {
+        "revision": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
+        "run": 47538747500,
+        "jobName": "guest (imu-transport-le)"
+      }
+    },
+    {
+      "stage": "S05",
+      "id": "imu-transport-be",
+      "state": "pending_ci",
+      "next": "Verify synthetic big-endian FIFO through IOM4 backend",
+      "blocker": "Physical sensor timing and identity unknown",
+      "scope": "Independent isolated diagnostic only, not acceptance",
+      "pending": {
+        "revision": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
+        "run": 47538747500,
+        "jobName": "guest (imu-transport-be)"
       }
     }
   ]
