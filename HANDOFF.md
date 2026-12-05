@@ -97,3 +97,6 @@ Actual 47523899143 / 145685993620 passed all 11 checks per exact /38 and /45 (16
 
 ## GPIO guest prelude correction
 Actual 47524629282 / 145688239984: host OOM resolved, machine aborted and paused with one rejected read, zero sentinel, but instructions=0; strict gate failed. Preflight passed. Lab 9e85d9f892022a88ba946bf01aabb925399d1257 adds completed guest readiness/flag prelude and instruction proof before abort, retains exact counters and zero post-access sentinel. Run 47525046571 queued. No actual firmware or board changes. Continue hardware qualification; no H020 until H016/H017 verified.
+
+## Sequential hardware qualification plan
+Actual 47525046571 / 145689622439 succeeded: three positive GPIO reads, all four negative cases passed, prelude 10000 and final 10003 instructions, zero sentinel. Preflight 145689622684 37 tests passed; all 3 workflows green. Lab 54851ed0b7a8ae7fd1fbf1dfbeab801f3691265a adds separate stock v1 reserved-memory comparison; run 47525384665 in progress. HARDWARE_STAGES.json establishes S00–S08 sequential acceptance with machine-checked dependency and system gate. S00 evidence setup verified, S01 active; later stages not accepted, physical comparison blocked absent hardware evidence. Do not develop system H020 until all hardware gates plus H016/H017/H019 verified. No hardware or firmware changes to pass tests.

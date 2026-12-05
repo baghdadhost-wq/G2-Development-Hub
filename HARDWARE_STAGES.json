@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "policy": "Sequential hardware acceptance; later research may prepare evidence but no later stage is certified early. No feature changes to board. Unknowns block acceptance. Never auto-promote from synthetic tests. System work H020 remains locked.",
+  "stages": [
+    {
+      "id": "S00",
+      "title": "Freeze evidence and isolate behavioral fixtures",
+      "state": "verified",
+      "accept": [
+        "Preserve immutable inputs and previous failures",
+        "Separate behavioral fixtures from native hardware",
+        "Verified GPIO and guarded fallback scope recorded"
+      ],
+      "evidence": [
+        {
+          "kind": "ci",
+          "revision": "9e85d9f892022a88ba946bf01aabb925399d1257",
+          "run": 47525046571,
+          "scope": "37 host tests, 3 positive GPIO reads and 4 synthetic negative cases; not physical parity"
+        },
+        {
+          "kind": "ci",
+          "revision": "368fe19a61d816c90ab32cdbcb74ab4a1d9b2cfd",
+          "run": 47523899143,
+          "scope": "11/11 native fallback checks per exact 38/45 with reserved window guarded"
+        }
+      ],
+      "depends": []
+    },
+    {
+      "id": "S01",
+      "title": "CPU, physical memory map and storage",
+      "state": "in_progress",
+      "accept": [
+        "Identify exact SoC/board revision and both temples",
+        "Validate CPU ISA, memory aliases, protection, capacities, MRAM/NOR controller and reset persistence against documented hardware",
+        "Stock bootloader and main plus exact 38/45 guarded memory tests; boundary negative tests"
+      ],
+      "pending": [
+        {
+          "revision": "54851ed0b7a8ae7fd1fbf1dfbeab801f3691265a",
+          "run": 47525384665,
+          "scope": "Stock v1 reserved-window diagnostic"
+        }
+      ],
+      "depends": [
+        "S00"
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "Single firmware-independent board and reset",
+      "state": "pending",
+      "accept": [
+        "One board topology and address map per physical temple/revision, not per firmware",
+        "Eliminate PC-conditioned peripheral replies or mark unsupported",
+        "Identical board hash for stock and reviewed modified images, no guest state edits, reset/watchdog/interrupt tests"
+      ],
+      "depends": [
+        "S01"
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "GPU, display and both temples",
+      "state": "pending",
+      "accept": [
+        "Qualify command execution, buffers, clipping and resource exhaustion",
+        "Both lenses with real frame provenance and panel geometry",
+        "Independent physical reference, no enlargement of display area"
+      ],
+      "depends": [
+        "S02"
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "Bluetooth, inter-temple links and live transport",
+      "state": "pending",
+      "accept": [
+        "Actual controller transport and firmware ATT runtime, no synthetic success",
+        "Independent left/right identity, link loss/reconnect, error/timeout tests",
+        "H016 live native bridge with fresh frame provenance"
+      ],
+      "depends": [
+        "S03"
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "Sensors, GPIO and input",
+      "state": "pending",
+      "accept": [
+        "Independent GPIO pin mux, reset, IRQ, electrical input behavior",
+        "IMU, touch, ambient light, gesture traces matched to reference",
+        "No invented input states or read budgets"
+      ],
+      "depends": [
+        "S04"
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "Power, clocks, battery and timing",
+      "state": "pending",
+      "accept": [
+        "Measured clock rates, interrupt/timer behavior and power states",
+        "Sleep/wake, charging, low battery and reset evidence",
+        "No increased speed or synthetic battery claim"
+      ],
+      "depends": [
+        "S05"
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "Full stock boot, runtime, update and recovery",
+      "state": "pending",
+      "accept": [
+        "Native bootloader, verified exact unmodified reference firmware and full normal runtime on fixed board",
+        "Update, interruption, rejection and stock restoration in virtual device",
+        "No skipped authentication or integrity checks; no CI flashing"
+      ],
+      "depends": [
+        "S06"
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "Physical comparison and emulator acceptance",
+      "state": "blocked",
+      "accept": [
+        "Both actual temples compared against independent captured physical measurements for all prior stages",
+        "Document remaining differences, no unsupported hardware behavior in qualified scope",
+        "H016/H017 verified; exact board and evidence pinned"
+      ],
+      "blocker": "Physical reference hardware/captures and exact board measurements are not accessible in this session.",
+      "depends": [
+        "S07"
+      ]
+    }
+  ]
+}

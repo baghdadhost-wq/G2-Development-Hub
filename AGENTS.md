@@ -8,3 +8,5 @@
 - Primary goal is exact intended modified glasses firmware native execution and feature/recovery testing; prioritize H019/H016/H017/H020/H021/H022. Read FIRMWARE_GOAL.md. Companion-only or synthetic results are supporting, not completion. Do not introduce new hardware claims.
 
 - Hardware fidelity is the overriding user requirement: model actual Even G2 independently of firmware; only evidence-backed hardware corrections are permitted, never candidate-specific accommodations. New features belong in firmware or companion only. See peer HARDWARE_FIDELITY.md. Unknown hardware behavior blocks qualification, not emulated success.
+
+- Read HARDWARE_STAGES.json before development. Complete the first nonverified stage in order; do not certify later stages early. Run scripts/hardware-gate.cjs. Keep failures and immutable evidence, do not turn a missing physical reference into success. The hardware gate is an evidence record consistency check, not an independent physical certification.
