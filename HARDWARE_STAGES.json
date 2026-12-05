@@ -38,14 +38,9 @@
       ],
       "pending": [
         {
-          "revision": "449097aad40244241ad07dbc8176b7d7e3b0c091",
-          "run": 47528779271,
-          "scope": "Stock NOR retry fixes duplicate control and incorrect ArrayReads counter name; unchanged acceptance"
-        },
-        {
-          "revision": "449097aad40244241ad07dbc8176b7d7e3b0c091",
-          "run": 47528779196,
-          "scope": "Independent alias and configured virtual cadence matrix; no physical parity"
+          "revision": "80627426c8499458c4895f933eb6fa4d7c5c07c4",
+          "run": 47529095014,
+          "scope": "Parallel active-loop cadence retry, alias regression, pinned chip identity inventory"
         }
       ],
       "depends": [
@@ -111,6 +106,18 @@
           "revision": "aa820a296caef17e672713a865232cb3335d2867",
           "run": 47528042506,
           "scope": "Repeated stock reserved memory v1 control and guarded boot-to-frame 30/30 each; zero reserved access"
+        },
+        {
+          "kind": "ci",
+          "revision": "449097aad40244241ad07dbc8176b7d7e3b0c091",
+          "run": 47528779196,
+          "scope": "Alias job 145701115836 succeeded: eight guest/eight host readbacks; same backing, no TrustZone qualification. Separate timing job failed."
+        },
+        {
+          "kind": "ci",
+          "revision": "449097aad40244241ad07dbc8176b7d7e3b0c091",
+          "run": 47528779271,
+          "scope": "Stock v1 guarded control and NOR candidate 30/30 each, identical 820 reads and 357431 bytes, snapshot import unused, not physical or full guest restart"
         }
       ],
       "remaining": [

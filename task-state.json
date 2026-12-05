@@ -566,7 +566,7 @@
           "changed": 9,
           "scope": "Read-only /38 touch/wake versus exact /45; startup repeated at 80,582,187 instructions with zero observed fault and guard errors. Changed references are not presumed equivalent."
         },
-        "next": "Review both independent runs 47528779196 and 47528779271. Correct failures without weakening gates. Physical identity and timing research remains separate from virtual behavior. S02/H020 gated.",
+        "next": "Verify parallel 47529095014. Continue actual guest NOR commit/fresh restart, TrustZone alias permissions, physical chip/clock evidence. Stock NOR read comparison successful only, no production promotion. S02/H020 gated.",
         "displayNativeCandidate": {
           "revision": "5dd8c06095a8ac9bd0661877f770740bc73bee50",
           "run": 47516706103,
@@ -842,19 +842,62 @@
         "parallelS01": {
           "revision": "449097aad40244241ad07dbc8176b7d7e3b0c091",
           "run": 47528779196,
-          "status": "queued",
+          "status": "partial",
           "lanes": [
             "alias",
             "virtual cadence"
           ],
           "physicalLedger": "docs/S01_PHYSICAL_EVIDENCE.md",
-          "physicalDeviceVerified": false
+          "physicalDeviceVerified": false,
+          "alias": {
+            "status": "success",
+            "job": 145701115836,
+            "guestReadbacks": 8,
+            "hostReadbacks": 8,
+            "extraBackingBytes": 0,
+            "cfsr": 0,
+            "hfsr": 0,
+            "trustzonePermissionsVerified": false
+          },
+          "timing": {
+            "status": "failure",
+            "job": 145701116069,
+            "observations": [
+              1,
+              1
+            ],
+            "reason": "Single self-branch fixture yielded no continuing instructions."
+          }
         },
         "stockNorRetry2": {
           "revision": "449097aad40244241ad07dbc8176b7d7e3b0c091",
           "run": 47528779271,
+          "status": "success",
+          "scope": "Remove duplicate reference run; ArrayReadTransfers actual pinned property; no criterion relaxation.",
+          "job": 145701116227,
+          "hostTests": 11,
+          "controlChecks": 30,
+          "candidateChecks": 30,
+          "arrayReads": 820,
+          "arrayBytes": 357431,
+          "lastArrayAddress": 23816448,
+          "geometryUnchanged": true,
+          "reservedGuardZero": true,
+          "snapshotImportUsed": false,
+          "guestRestartVerified": false,
+          "fullBoardPromoted": false,
+          "physicalDeviceVerified": false
+        },
+        "parallelS01Retry": {
+          "revision": "80627426c8499458c4895f933eb6fa4d7c5c07c4",
+          "run": 47529095014,
           "status": "queued",
-          "scope": "Remove duplicate reference run; ArrayReadTransfers actual pinned property; no criterion relaxation."
+          "lanes": [
+            "active timing loop",
+            "alias regression",
+            "pinned board identity inventory"
+          ],
+          "physicalDeviceVerified": false
         }
       }
     },
