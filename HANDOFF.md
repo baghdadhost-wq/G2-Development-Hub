@@ -94,3 +94,6 @@ Lab b5fa281deb19c5dc0851d20b18209eecb9ff6c06 adds four isolated synthetic guest 
 
 ## Verified reserved display and GPIO diagnostic harness fix
 Actual 47523899143 / 145685993620 passed all 11 checks per exact /38 and /45 (165888 pixels each, zero reserved accesses, same fallback frame SHA). Prior 368fe19 all seven workflows green. GPIO negative run 47524222003 / 145686996102 failed after positive read checks: expected machine abort followed by redirected console host OOM, no final rejection record. Lab 50e0fcfaaefd1cea436906a60c9df41ee24f18f8 corrects console lifecycle with open stdin and bounded asynchronous paused observation; keeps exact counters, no sentinel, adds actual abort/paused evidence and OOM rejection. New run 47524629282 in progress. No guest, firmware, app or full-board change. H017/H016 open; H020 remains gated.
+
+## GPIO guest prelude correction
+Actual 47524629282 / 145688239984: host OOM resolved, machine aborted and paused with one rejected read, zero sentinel, but instructions=0; strict gate failed. Preflight passed. Lab 9e85d9f892022a88ba946bf01aabb925399d1257 adds completed guest readiness/flag prelude and instruction proof before abort, retains exact counters and zero post-access sentinel. Run 47525046571 queued. No actual firmware or board changes. Continue hardware qualification; no H020 until H016/H017 verified.

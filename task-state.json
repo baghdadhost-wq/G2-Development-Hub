@@ -566,7 +566,7 @@
           "changed": 9,
           "scope": "Read-only /38 touch/wake versus exact /45; startup repeated at 80,582,187 instructions with zero observed fault and guard errors. Changed references are not presumed equivalent."
         },
-        "next": "Check GPIO correction native run; retain failed evidence and fix harness without weakening negative gate. Then qualify stock reserved-window and measured independent pin-state/board behavior; H016/H017 gate H020.",
+        "next": "Review exact run 47525046571. Diagnose failures without relaxing execution/abort proof. Then stock reserved-memory and version-independent board peripherals. H016/H017 remain required before H020.",
         "displayNativeCandidate": {
           "revision": "5dd8c06095a8ac9bd0661877f770740bc73bee50",
           "run": 47516706103,
@@ -657,8 +657,23 @@
         "gpioNegativeCorrection": {
           "revision": "50e0fcfaaefd1cea436906a60c9df41ee24f18f8",
           "run": 47524629282,
-          "status": "in_progress",
-          "scope": "Open stdin, Docker interactive, asynchronous StartAll and bounded paused+rejection observation; actual abort, exact counters, zero sentinel, no harness errors. No changes to guest or rejection model."
+          "status": "failed: OOM resolved, actual abort observed but zero instruction counter",
+          "scope": "Open stdin, Docker interactive, asynchronous StartAll and bounded paused+rejection observation; actual abort, exact counters, zero sentinel, no harness errors. No changes to guest or rejection model.",
+          "job": 145688239984,
+          "preflightJob": 145688239694,
+          "firstUnknown": {
+            "rejectedReads": 1,
+            "rejectedWrites": 0,
+            "sentinel": 0,
+            "paused": true,
+            "instructions": 0
+          }
+        },
+        "gpioPrelude": {
+          "revision": "9e85d9f892022a88ba946bf01aabb925399d1257",
+          "run": 47525046571,
+          "status": "queued",
+          "scope": "Independent synthetic M55 readiness mailbox before abort, positive completed virtual interval and instruction count, host flag then actual abort and unchanged zero success sentinel; all four negative cases still required. No physical equivalence."
         }
       }
     },
