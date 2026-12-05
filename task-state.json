@@ -559,10 +559,21 @@
         "displayProfileCandidate": {
           "revision": "222685318a759406abbb11cd6ac899d8a06102c4",
           "run": 47516234480,
-          "scope": "read-only inventory of 38 touch/wake code anchors versus /45, never automatic approval",
-          "status": "pending"
+          "job": 145662292029,
+          "status": "inventory verified; full profile reuse blocked",
+          "anchors": 59,
+          "matched": 50,
+          "changed": 9,
+          "scope": "Read-only /38 touch/wake versus exact /45; startup repeated at 80,582,187 instructions with zero observed fault and guard errors. Changed references are not presumed equivalent."
         },
-        "next": "Qualify 45-specific post-hold input/wake/GPU observer contract; compare changed injected hooks from source and real execution. Diagnose missing memory/peripheral models. Do not merely rewrite old hash."
+        "next": "Inspect exact display run evidence; if failure, diagnose native model gap without forcing guest PC, fabricating framebuffer, or weakening fault checks. Full native boot, custom features and recovery remain separate.",
+        "displayNativeCandidate": {
+          "revision": "5dd8c06095a8ac9bd0661877f770740bc73bee50",
+          "run": 47516706103,
+          "job": 145663748937,
+          "status": "in_progress",
+          "scope": "Same native scenario and reviewed observation subset on exact /38 and /45. Retired obsolete trace-only references and unused alternate scenario metadata, preserved original gate and callback, unchanged guest code/register path; require native frame equality with stopped SRAM, exact mapped hash, valid touch/wake/GPU evidence and fault checks."
+        }
       }
     },
     {
