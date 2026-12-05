@@ -153,6 +153,14 @@
           "sha256": "f845c9ba999b0811fa3121d1eccff0879985d245d43eac887fb99206c3daefa3",
           "fontAndLicenseIncluded": true,
           "scope": "native simulator tests, unsigned device build and validated IPA archive; no signed install, real glasses or optical proof"
+        },
+        "latestNativeRun": {
+          "run": 47514249332,
+          "job": 145656119036,
+          "revision": "35821573380445408b1bd51b4cb47ddf9a6a0ae5",
+          "artifact": 15930578730,
+          "conclusion": "success",
+          "scope": "unsigned IPA build and native simulator/device compilation only; not firmware or physical qualification"
         }
       }
     },
@@ -481,7 +489,7 @@
         "H004",
         "H019"
       ],
-      "state": "pending",
+      "state": "ready",
       "note": "Reuse verified offline native-frame interchange and pinned scenarios. Inspect supported execution/transport APIs; prove bounded live bidirectional exchange, reset and fresh framebuffer provenance. Not another snapshot importer.",
       "evidence": {
         "labRevision": "f4e08d69038e97b3926c60ec5e1dc2fe82654f71",
@@ -515,9 +523,47 @@
       "depends": [
         "H019"
       ],
-      "state": "pending",
+      "state": "ready",
       "note": "Reuse verified stock normal/rejection and Faceclaw/38 main-reset scopes; identify required peripheral gaps from execution evidence. No arbitrary firmware or whole-device claim.",
-      "priority": 15
+      "priority": 15,
+      "evidence": {
+        "startup": {
+          "labRevision": "a96b2623bbf089df1bf62e9d88ccfb5259634550",
+          "appRevision": "35821573380445408b1bd51b4cb47ddf9a6a0ae5",
+          "g2flashRevision": "f6fdd42389563af9954c4e5321cdeaa02d9ff286",
+          "run": 47516036158,
+          "job": 145661685528,
+          "hostTests": 6,
+          "patchOperations": 50,
+          "anchors": 82,
+          "anchorsMatched": 82,
+          "baseline": {
+            "bytes": 3829832,
+            "sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+            "instructions": 80457407,
+            "pc": 5375086
+          },
+          "target": {
+            "bytes": 3829744,
+            "sha256": "c7b97cdaa82d1a0614cb1e6d5027a63885f6ec14be2675a777f457dea52b0e58",
+            "instructions": 80582187,
+            "pc": 5375086
+          },
+          "cfsr": 0,
+          "hfsr": 0,
+          "memoryViolations": 0,
+          "guardAccesses": 0,
+          "observerDropped": 0,
+          "scope": "Exact app-required /45 native ARM main-reset to original activation hold, actual mapped byte hash verified after stable pause; /38 control also passed. Not full boot, native HUD, new user feature firmware or physical qualification."
+        },
+        "displayProfileCandidate": {
+          "revision": "222685318a759406abbb11cd6ac899d8a06102c4",
+          "run": 47516234480,
+          "scope": "read-only inventory of 38 touch/wake code anchors versus /45, never automatic approval",
+          "status": "pending"
+        },
+        "next": "Qualify 45-specific post-hold input/wake/GPU observer contract; compare changed injected hooks from source and real execution. Diagnose missing memory/peripheral models. Do not merely rewrite old hash."
+      }
     },
     {
       "id": "H018",
@@ -535,13 +581,36 @@
       "project": "lab",
       "title": "Qualify actual app-required Faceclaw/45 ARM firmware on the reviewed native startup model",
       "depends": [],
-      "state": "ready",
+      "state": "verified",
       "priority": 1,
       "evidence": {
-        "labRevision": "142fe51a45721ba7b38ce743cf7078999b590109",
+        "labRevision": "a96b2623bbf089df1bf62e9d88ccfb5259634550",
         "appRevision": "35821573380445408b1bd51b4cb47ddf9a6a0ae5",
         "g2flashRevision": "f6fdd42389563af9954c4e5321cdeaa02d9ff286",
-        "scope": "new target-firmware workflow reconstructs exact 45 and compares 38 anchors, actual mapped main hash and startup hold; actual CI pending"
+        "run": 47516036158,
+        "job": 145661685528,
+        "hostTests": 6,
+        "patchOperations": 50,
+        "anchors": 82,
+        "anchorsMatched": 82,
+        "baseline": {
+          "bytes": 3829832,
+          "sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+          "instructions": 80457407,
+          "pc": 5375086
+        },
+        "target": {
+          "bytes": 3829744,
+          "sha256": "c7b97cdaa82d1a0614cb1e6d5027a63885f6ec14be2675a777f457dea52b0e58",
+          "instructions": 80582187,
+          "pc": 5375086
+        },
+        "cfsr": 0,
+        "hfsr": 0,
+        "memoryViolations": 0,
+        "guardAccesses": 0,
+        "observerDropped": 0,
+        "scope": "Exact app-required /45 native ARM main-reset to original activation hold, actual mapped byte hash verified after stable pause; /38 control also passed. Not full boot, native HUD, new user feature firmware or physical qualification."
       },
       "note": "Do not treat Faceclaw/38 or synthetic host tests as the target firmware. Diagnose incompatible anchors/guard failures, qualify native startup without forced PC or bypassing checks."
     },

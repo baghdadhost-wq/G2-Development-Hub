@@ -252,6 +252,35 @@
       "labRevision": "58b8a682dc7f3f82fbe0561b0c4ca26b1ddbf525",
       "result": "BUILD SUCCESSFUL; required LIVE_LAB_HOST_SESSION_VERIFIED marker check succeeded; fresh contract 14/14",
       "scope": "actual production GlassesSessionCore with test-only FakeLink stock/control fixtures, persistent independent Node renderer, 2 synthetic frames * 2 lenses * 2048 pixels equal, real compressed private stream and lab-generated ACKs. Connection/discovery/subscription host gates; no real BLE or hardware auth."
+    },
+    "exactTargetStartup": {
+      "labRevision": "a96b2623bbf089df1bf62e9d88ccfb5259634550",
+      "appRevision": "35821573380445408b1bd51b4cb47ddf9a6a0ae5",
+      "g2flashRevision": "f6fdd42389563af9954c4e5321cdeaa02d9ff286",
+      "run": 47516036158,
+      "job": 145661685528,
+      "hostTests": 6,
+      "patchOperations": 50,
+      "anchors": 82,
+      "anchorsMatched": 82,
+      "baseline": {
+        "bytes": 3829832,
+        "sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+        "instructions": 80457407,
+        "pc": 5375086
+      },
+      "target": {
+        "bytes": 3829744,
+        "sha256": "c7b97cdaa82d1a0614cb1e6d5027a63885f6ec14be2675a777f457dea52b0e58",
+        "instructions": 80582187,
+        "pc": 5375086
+      },
+      "cfsr": 0,
+      "hfsr": 0,
+      "memoryViolations": 0,
+      "guardAccesses": 0,
+      "observerDropped": 0,
+      "scope": "Exact app-required /45 native ARM main-reset to original activation hold, actual mapped byte hash verified after stable pause; /38 control also passed. Not full boot, native HUD, new user feature firmware or physical qualification."
     }
   }
 }
