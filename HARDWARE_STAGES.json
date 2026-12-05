@@ -38,9 +38,14 @@
       ],
       "pending": [
         {
-          "revision": "d3075fe66d90ba4c1d142bb12a4a6b6befcebee3",
-          "run": 47532575948,
-          "scope": "Official stock guarded candidate boot twice transferring only committed NOR, import before guest execution; distinguish boot success and durable writes from application consumption"
+          "revision": "9419fd7af2373d275a5105e3a0745d2ea65d34da",
+          "run": 47533405134,
+          "scope": "Conservative guest FIFO origin counts before first successful storage mutation, no payload logging; positive restored non-erased read required"
+        },
+        {
+          "revision": "9419fd7af2373d275a5105e3a0745d2ea65d34da",
+          "run": 47533405448,
+          "scope": "Combined alias/NOR/guard candidate on exact /38 and /45 main reset to touch/wake/fallback frame; not complete boot or physical proof"
         }
       ],
       "depends": [
@@ -166,6 +171,12 @@
           "revision": "5fa370233deb5f03574b5b5a25bbfbb8086d06a5",
           "run": 47532275687,
           "scope": "Combined alias/NOR stock v1 candidate and guarded control 30/30 each, matching 820 reads and 357431 bytes, no physical or TrustZone qualification"
+        },
+        {
+          "kind": "ci",
+          "revision": "d3075fe66d90ba4c1d142bb12a4a6b6befcebee3",
+          "run": 47532575948,
+          "scope": "Official stock v1 both guarded boots 30/30; first guest durable writes observed 283 programs and 5675 non-erased bytes, only committed NOR transferred to fresh process; application consumption unverified"
         }
       ],
       "remaining": [
