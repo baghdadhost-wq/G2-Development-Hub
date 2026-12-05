@@ -60,7 +60,18 @@
         "run": 47508461054,
         "job": 145638019098,
         "revision": "6c132caab013cb3683a8e577b4437b50603e58b2",
-        "result": "Kotlin 2.4.20 BUILD SUCCESSFUL without version downgrade; repeated success 47508831928"
+        "result": "Kotlin 2.4.20 BUILD SUCCESSFUL without version downgrade; repeated success 47508831928",
+        "regressionRun": 47510008466,
+        "failedJob": 145642881797,
+        "rerunJob": 145643848888,
+        "rerun": "failed",
+        "latestRecovery": {
+          "run": 47510529939,
+          "job": 145644521048,
+          "revision": "433788a596af35597a7e695d641b10b897892f60",
+          "result": "BUILD SUCCESSFUL using unchanged Kotlin 2.4.20"
+        },
+        "note": "Intermittent dependency/build failures remain; newest revision must be requalified."
       }
     },
     {
@@ -81,7 +92,18 @@
         "passed": 10,
         "failed": 0,
         "skipped": 0,
-        "scope": "fresh Kotlin recording/wire, compiled RTL and wrap; synthetic font pixels only; new candidate rerun required"
+        "scope": "fresh Kotlin recording/wire, compiled RTL and wrap; synthetic font pixels only; new candidate rerun required",
+        "latestVerified": {
+          "run": 47510529939,
+          "job": 145644521048,
+          "appRevision": "433788a596af35597a7e695d641b10b897892f60",
+          "labRevision": "2fe5843bcc1f6456000e51960348b88363fadad5",
+          "passed": 10,
+          "failed": 0,
+          "skipped": 0,
+          "scope": "14 synthetic visual-order vectors, 10 wrap vectors, fresh Kotlin wire/recording comparison"
+        },
+        "currentRun": 47510994820
       }
     },
     {
@@ -105,8 +127,11 @@
         "deviceBuild": "passed",
         "simulatorTests": "failed compiling JVM-only toSortedMap in commonTest",
         "fix": "entries.sortedBy { it.key }",
-        "newRun": 47510008460,
-        "previousRetryRun": 47509505571
+        "newRun": 47510994839,
+        "previousRetryRun": 47510008460,
+        "previousRetryJob": 145642881654,
+        "previousRetryStatus": "reached native iOS simulator tests, result not yet available",
+        "scope": "new candidate requires verified Amiri font/license inside built IPA"
       }
     },
     {
@@ -117,7 +142,32 @@
         "H004"
       ],
       "state": "pending",
-      "source": "F006/F007"
+      "source": "F006/F007",
+      "evidence": {
+        "appRevision": "433788a596af35597a7e695d641b10b897892f60",
+        "hostRun": 47510529939,
+        "hostJob": 145644521225,
+        "js": {
+          "tests": 1543,
+          "passed": 1539,
+          "failed": 0,
+          "skipped": 4
+        },
+        "fontAudit": {
+          "artifact": 15928877133,
+          "files": 33,
+          "allMissingPresentationForms": true,
+          "requiredPresentationForms": 151,
+          "scope": "static bundled TTF/BDF; LVGL, runtime fallback, real mark positioning excluded"
+        },
+        "fontCandidate": {
+          "revision": "eb85bda3d0c584edf4a734936b2011f4ce7c4ff5",
+          "family": "Amiri Regular",
+          "source": "google/fonts@39d11bc313031c9f68e21a297ce5e4a15cc5365e",
+          "status": "build-time immutable font and license retrieval, selectable, coverage and IPA inclusion pending"
+        },
+        "next": "Verify font candidate then contextual line reshaping, native mark placement and bitmap parity"
+      }
     },
     {
       "id": "H007",
@@ -129,17 +179,26 @@
       "state": "pending",
       "source": "F008",
       "evidence": {
-        "labRevision": "feb8d13b6c67bafa1ad38dffb2800bcb9439ee3a",
-        "labRun": 47509339684,
-        "labJob": 145640769699,
+        "labRevision": "7d0d771cf4c48438b0606c962ac67d0c5e7d9423",
+        "labRun": 47510687551,
+        "labJob": 145645012141,
         "virtualWindowTests": {
           "passed": 6,
           "failed": 0
         },
-        "scope": "independent virtual ACK ledger; not actual relay, hardware window or exact companion replay",
-        "appRevision": "2f5061026def09fab6d7e200830fcadb37fae334",
+        "scope": "standalone companion logical ACK reference verified; latest fresh Kotlin outcomes pending; actual relay ingress, ordered replay and firmware capability handshake still not proven",
+        "appRevision": "20824f4b6bbc5b9a165e795186e8bba506637377",
         "sourceAudit": "docs/per-eye-transport-audit.md",
-        "next": "differential actual stream/ingress/required-mask policy and capability evidence before opt-in features"
+        "next": "differential actual stream/ingress/required-mask policy and capability evidence before opt-in features",
+        "standalone": {
+          "tests": 201,
+          "passed": 199,
+          "failed": 0,
+          "skipped": 2,
+          "newPolicyTests": 3
+        },
+        "productionPolicyFixture": "CrossLabWireTest.kt / cross-wire.json ackPolicy; 4 deadlines, 6 admission cases, 10 ACK steps",
+        "freshRun": 47510994820
       }
     },
     {
@@ -201,7 +260,7 @@
           "cross-spawn (critical, dev)"
         ],
         "candidateRun": 47509781988,
-        "status": "Exact candidate lock adopted; full post-merge tests and audit pending; remaining dev advisories open",
+        "status": "Targeted mitigation verified by post-merge audit, host regressions passed; 18 app and 5 EvenHub full-tree advisories remain; not release-cleared.",
         "previousCandidateRun": 47509505559,
         "previousCandidateJob": 145641390283,
         "previousCandidateFailure": "unrelated npm optional metadata normalization; rejected, original lock unchanged",
@@ -216,7 +275,26 @@
           "candidateProduction": 0,
           "candidateCritical": 0
         },
-        "postMergeAudit": 47510008482
+        "postMergeAudit": 47510008482,
+        "postMergeVerified": {
+          "run": 47510008482,
+          "job": 145642881694,
+          "revision": "42e007d09b6f367643d1914d1d8a93d9f1c333ba",
+          "app": {
+            "all": 18,
+            "production": 0,
+            "critical": 0
+          },
+          "evenhub": {
+            "all": 5,
+            "production": 0
+          },
+          "stats": {
+            "all": 0,
+            "production": 0
+          }
+        },
+        "latestAuditRun": 47510994793
       }
     },
     {
