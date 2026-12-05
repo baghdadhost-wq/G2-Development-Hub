@@ -6,15 +6,16 @@
       "project": "hub",
       "title": "Central orchestration and read-only exact-commit evidence",
       "depends": [],
-      "state": "implemented",
+      "state": "verified",
       "evidence": {
-        "priorRun": 47508940179,
-        "job": 145639505785,
+        "run": 47509657064,
+        "job": 145641823121,
+        "revision": "d7b03d89d079a63c5c21a47ac7c88c488a942731",
         "unitTests": {
-          "passed": 7,
+          "passed": 8,
           "failed": 0
         },
-        "failure": "Public GitHub API 403 fetching peer secret-scan; new batched exact-SHA query, read-only ephemeral token/public fallback, explicit incomplete evidence report"
+        "scope": "central read-only exact-SHA status retrieval and artifact passed; unified manual release qualification not claimed"
       }
     },
     {
@@ -104,7 +105,8 @@
         "deviceBuild": "passed",
         "simulatorTests": "failed compiling JVM-only toSortedMap in commonTest",
         "fix": "entries.sortedBy { it.key }",
-        "newRun": 47509505571
+        "newRun": 47509781913,
+        "previousRetryRun": 47509505571
       }
     },
     {
@@ -198,8 +200,12 @@
           "source-map-js (high, production)",
           "cross-spawn (critical, dev)"
         ],
-        "candidateRun": 47509505559,
-        "status": "targeted lock candidate pending; no automatic package changes"
+        "candidateRun": 47509781988,
+        "status": "reconstructed targeted candidate plus npm ci and audits pending; no lock update yet",
+        "previousCandidateRun": 47509505559,
+        "previousCandidateJob": 145641390283,
+        "previousCandidateFailure": "unrelated npm optional metadata normalization; rejected, original lock unchanged",
+        "appRevision": "ae70fb1171b04e3bc197d68b4a49311ed08837f4"
       }
     },
     {
