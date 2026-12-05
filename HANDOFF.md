@@ -106,3 +106,6 @@ Stock run 47525384665 / 145690689986 passed 14 host tests, 30/30 control and gua
 
 ## S01 RAM endpoints verified and isolated MRAM protection candidate
 Actual run 47525902778 / 145692267338 succeeded with 6 guest and 6 host readbacks, zero CFSR/HFSR. Preflight 145692267615 40 tests passed, all three workflows green. Lab 2e64fdb7d7e482458f344227b2c27aed793ea7bc adds isolated reproduction of pinned Blackwall direct-store protection (six STR/STRB/STRH cases; unchanged complete fixture SHA, no ROM/program calls); run 47526189273 queued. No stock/modified firmware or full-board changes. S01 open, physical SoC identification and protection, aliases, NOR/storage, reset persistence and timing still unverified.
+
+## S01 MRAM protection verified and frozen NOR test
+Actual MRAM 47526189273 / 145693155281 passed six isolated direct-store tests, entire 4 MiB synthetic fixture unchanged, zero ROM/programmed bytes/CFSR/HFSR; all four workflows green. Lab 51870550d04288a7749cf701fb2f318eb2d21844 adds exact pinned shared NOR component test using upstream public 31-check driver and six bit/reset/erase checks; run 47526569224 in progress. Frozen class lacks later snapshot import; fresh-process persistence and actual guest SPI path remain open. No full board/firmware changes. S01 remains active and system work gated.

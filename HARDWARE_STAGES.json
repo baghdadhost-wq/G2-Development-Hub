@@ -38,9 +38,9 @@
       ],
       "pending": [
         {
-          "revision": "2e64fdb7d7e482458f344227b2c27aed793ea7bc",
-          "run": 47526189273,
-          "scope": "Reproduce six pinned Blackwall isolated MRAM direct-store protection tests with whole-fixture SHA validation"
+          "revision": "51870550d04288a7749cf701fb2f318eb2d21844",
+          "run": 47526569224,
+          "scope": "Exact shared frozen NOR class, 31 upstream and six new bit/reset/erase managed-component checks"
         }
       ],
       "depends": [
@@ -58,6 +58,12 @@
           "revision": "0efa6ece12dcac17c0145bcac849d066c293ff0e",
           "run": 47525902778,
           "scope": "Six guest and six host RAM boundary readbacks, CFSR/HFSR zero; canonical reference model, not measured physical capacity"
+        },
+        {
+          "kind": "ci",
+          "revision": "2e64fdb7d7e482458f344227b2c27aed793ea7bc",
+          "run": 47526189273,
+          "scope": "Six pinned isolated protected MRAM direct-store cases, zero modified bytes in 4 MiB synthetic fixture; not full-board physical protection"
         }
       ],
       "remaining": [
