@@ -566,7 +566,7 @@
           "changed": 9,
           "scope": "Read-only /38 touch/wake versus exact /45; startup repeated at 80,582,187 instructions with zero observed fault and guard errors. Changed references are not presumed equivalent."
         },
-        "next": "Follow HARDWARE_STAGES.json in order. Check stock reserved-window result, close CPU/memory/boot evidence gaps; then shared board and remaining peripheral gates. Do not skip a blocked prerequisite, claim physical parity or start H020.",
+        "next": "S01: inspect run 47525902778, fix any failure without altering reference capacity. Continue RAM aliases/protection and documented MRAM/NOR/reset persistence. Preserve sequential hardware gate; no H020.",
         "displayNativeCandidate": {
           "revision": "5dd8c06095a8ac9bd0661877f770740bc73bee50",
           "run": 47516706103,
@@ -687,8 +687,20 @@
         "stockReserved": {
           "revision": "54851ed0b7a8ae7fd1fbf1dfbeab801f3691265a",
           "run": 47525384665,
-          "status": "in_progress",
-          "scope": "Separate stock v1 baseline and guarded diagnostic, exact original boot and main, all original semantic gates plus explicit zero reserved access. Historical timed v2 unchanged."
+          "status": "success",
+          "scope": "Separate stock v1 baseline and guarded diagnostic, exact original boot and main, all original semantic gates plus explicit zero reserved access. Historical timed v2 unchanged.",
+          "job": 145690689986,
+          "hostTests": 14,
+          "controlChecks": 30,
+          "strictChecks": 30,
+          "reservedGuardZero": true,
+          "physicalDeviceVerified": false
+        },
+        "ramBoundary": {
+          "revision": "0efa6ece12dcac17c0145bcac849d066c293ff0e",
+          "run": 47525902778,
+          "status": "queued",
+          "scope": "Actual M55 synthetic guest writes and reads first/last aligned words of ITCM/DTCM/system SRAM; host readback and separate guest mailbox, fault registers. Not physical capacity/alias proof."
         }
       }
     },

@@ -38,13 +38,27 @@
       ],
       "pending": [
         {
-          "revision": "54851ed0b7a8ae7fd1fbf1dfbeab801f3691265a",
-          "run": 47525384665,
-          "scope": "Stock v1 reserved-window diagnostic"
+          "revision": "0efa6ece12dcac17c0145bcac849d066c293ff0e",
+          "run": 47525902778,
+          "scope": "Native isolated M55 canonical RAM endpoint stores and loads, six independent words and mailbox evidence"
         }
       ],
       "depends": [
         "S00"
+      ],
+      "evidence": [
+        {
+          "kind": "ci",
+          "revision": "54851ed0b7a8ae7fd1fbf1dfbeab801f3691265a",
+          "run": 47525384665,
+          "scope": "Stock v1 control and guarded bootloader-to-frame 30/30 each, zero reserved accesses; not silicon parity"
+        }
+      ],
+      "remaining": [
+        "Exact board and SoC revision/temple measurements",
+        "RAM aliases/protection and negative boundaries",
+        "MRAM/NOR geometry, controller behavior and reset persistence",
+        "Measured CPU timing"
       ]
     },
     {
