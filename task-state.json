@@ -566,7 +566,7 @@
           "changed": 9,
           "scope": "Read-only /38 touch/wake versus exact /45; startup repeated at 80,582,187 instructions with zero observed fault and guard errors. Changed references are not presumed equivalent."
         },
-        "next": "Review both independent CI 47530523375 and 47530523382; physical identification, TrustZone, real timing and actual guest-driven NOR restart still open. Keep stage acceptance gated.",
+        "next": "Review both independent jobs 47530893185, preserve any failures and qualify only observed behavior. Remaining: actual original guest persistence across restart, TrustZone permissions, physical identity and timing. Keep S02 and H020 gated.",
         "displayNativeCandidate": {
           "revision": "5dd8c06095a8ac9bd0661877f770740bc73bee50",
           "run": 47516706103,
@@ -923,14 +923,41 @@
         "stockAliasCandidate": {
           "revision": "f1c67cfec48ad036461620040f462f21666b87d7",
           "run": 47530523375,
-          "status": "queued",
-          "scope": "Only two shared alias declaration substitutions in separate guarded stock candidate; actual official boot semantic audit; no TrustZone or physical qualification."
+          "status": "success",
+          "scope": "Only two shared alias declaration substitutions in separate guarded stock candidate; actual official boot semantic audit; no TrustZone or physical qualification.",
+          "job": 145706431190,
+          "hostTests": 9,
+          "controlChecks": 30,
+          "candidateChecks": 30,
+          "extraBackingBytes": 0,
+          "reservedGuardZero": true,
+          "trustzonePermissionsVerified": false,
+          "fullBoardPromoted": false
         },
         "norController": {
           "revision": "f1c67cfec48ad036461620040f462f21666b87d7",
           "run": 47530523382,
+          "status": "success",
+          "scope": "Exact frozen stock controller host MMIO, synthetic CPU advances virtual time, pending/commit/reset persistence; no original guest writes or physical timing.",
+          "job": 145706431291,
+          "hostTests": 9,
+          "cases": 2,
+          "committedBytesRetained": 7,
+          "cancelledPendingBytes": 0,
+          "cfsr": 0,
+          "hfsr": 0,
+          "guards": 0,
+          "guestMmioVerified": false
+        },
+        "guestHardware": {
+          "revision": "869e3c97f0897598a9115ba6d51e5ea1cb2dc98d",
+          "run": 47530893185,
           "status": "queued",
-          "scope": "Exact frozen stock controller host MMIO, synthetic CPU advances virtual time, pending/commit/reset persistence; no original guest writes or physical timing."
+          "lanes": [
+            "synthetic guest MSPI commands and FIFO/status, host ready/clock fixture",
+            "synthetic guest SysTick ISR cadence at 10/167 virtual MIPS"
+          ],
+          "physicalDeviceVerified": false
         }
       }
     },

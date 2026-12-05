@@ -38,14 +38,9 @@
       ],
       "pending": [
         {
-          "revision": "f1c67cfec48ad036461620040f462f21666b87d7",
-          "run": 47530523375,
-          "scope": "Guarded stock boot comparison with two shared RAM alias mappings only, no TrustZone proof"
-        },
-        {
-          "revision": "f1c67cfec48ad036461620040f462f21666b87d7",
-          "run": 47530523382,
-          "scope": "Frozen stock MSPI host-driven MMIO program/reset completion comparison, synthetic CPU virtual timing only"
+          "revision": "869e3c97f0897598a9115ba6d51e5ea1cb2dc98d",
+          "run": 47530893185,
+          "scope": "Independent synthetic guest-driven MSPI program/status and SysTick virtual cadence matrix"
         }
       ],
       "depends": [
@@ -129,6 +124,18 @@
           "revision": "80627426c8499458c4895f933eb6fa4d7c5c07c4",
           "run": 47529095014,
           "scope": "Three parallel jobs succeeded: shared alias regression, virtual cadence exact 10000/167000 instructions/ms, pinned identity inventory identical; no TrustZone/physical qualification"
+        },
+        {
+          "kind": "ci",
+          "revision": "f1c67cfec48ad036461620040f462f21666b87d7",
+          "run": 47530523375,
+          "scope": "Stock alias candidate and guarded reference each passed 30/30 boot-to-frame, no additional backing, TrustZone unverified"
+        },
+        {
+          "kind": "ci",
+          "revision": "f1c67cfec48ad036461620040f462f21666b87d7",
+          "run": 47530523382,
+          "scope": "Frozen controller host-MMIO two cases passed, seven committed bytes retained after reset, pending cancelled without change, zero faults/guards"
         }
       ],
       "remaining": [
