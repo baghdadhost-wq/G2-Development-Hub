@@ -38,9 +38,9 @@
       ],
       "pending": [
         {
-          "revision": "b2185a51aaa0a52e87bec4da9db7f4f635b78eca",
-          "run": 47526859034,
-          "scope": "Pinned upstream M55 architectural synthetic smoke with M4F negative control, LLVM 18 recorded"
+          "revision": "522480346ce180cce6205540ff57d42bae91af44",
+          "run": 47527136822,
+          "scope": "Positive writable region and negative read-only MPU access fault with unchanged memory"
         }
       ],
       "depends": [
@@ -70,6 +70,12 @@
           "revision": "51870550d04288a7749cf701fb2f318eb2d21844",
           "run": 47526569224,
           "scope": "Identical frozen NOR class, 37 component checks passed, reset retention; not fresh-process or guest SPI"
+        },
+        {
+          "kind": "ci",
+          "revision": "b2185a51aaa0a52e87bec4da9db7f4f635b78eca",
+          "run": 47526859034,
+          "scope": "Synthetic M55 architectural smoke and negative M4F control passed, MPU enable/disable only"
         }
       ],
       "remaining": [

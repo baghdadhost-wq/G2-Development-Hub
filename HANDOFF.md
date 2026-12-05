@@ -112,3 +112,6 @@ Actual MRAM 47526189273 / 145693155281 passed six isolated direct-store tests, e
 
 ## S01 NOR verified and architecture probe queued
 Actual NOR 47526569224 / 145694318866 passed 37 managed-component tests, identical frozen class SHA 984f16651be3ae0cd95fa3184125ec38318f4f7320f6600bb3651d13eeb6b769. All four workflows green. Fresh-process persistence and guest SPI remain open. Lab b2185a51aaa0a52e87bec4da9db7f4f635b78eca adds pinned upstream synthetic architectural probe with explicitly recorded LLVM 18 compiler, exact M55 and negative M4F mailboxes; run 47526859034 queued. No actual board or system changes. S01 open; S02/H020 gated.
+
+## S01 architectural smoke verified; MPU access-permission diagnostic
+Actual architecture 47526859034 / 145695216868 passed M55 and M4F negative with exact mailboxes, LLVM 18.1.3 and ELF SHA recorded. All four workflows green. Lab 522480346ce180cce6205540ff57d42bae91af44 adds native guest-configured read-write/read-only MPU test, requires real MemManage exception, CFSR/MMFAR and unchanged target; run 47527136822 queued. This is isolated architectural diagnostic, no actual board or firmware modifications. S01 remains active; fresh-process storage, full controller, timing and physical identity still open.
