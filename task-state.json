@@ -566,7 +566,7 @@
           "changed": 9,
           "scope": "Read-only /38 touch/wake versus exact /45; startup repeated at 80,582,187 instructions with zero observed fault and guard errors. Changed references are not presumed equivalent."
         },
-        "next": "S01: inspect run 47525902778, fix any failure without altering reference capacity. Continue RAM aliases/protection and documented MRAM/NOR/reset persistence. Preserve sequential hardware gate; no H020.",
+        "next": "S01: verify 47526189273 logs, fix genuine failures without relaxing checks. Continue evidence-backed storage geometry, reset persistence and RAM aliases/protection. Keep S02 and H020 gated.",
         "displayNativeCandidate": {
           "revision": "5dd8c06095a8ac9bd0661877f770740bc73bee50",
           "run": 47516706103,
@@ -699,8 +699,22 @@
         "ramBoundary": {
           "revision": "0efa6ece12dcac17c0145bcac849d066c293ff0e",
           "run": 47525902778,
+          "status": "success",
+          "scope": "Actual M55 synthetic guest writes and reads first/last aligned words of ITCM/DTCM/system SRAM; host readback and separate guest mailbox, fault registers. Not physical capacity/alias proof.",
+          "job": 145692267338,
+          "preflightJob": 145692267615,
+          "hostTests": 40,
+          "guestReadbacks": 6,
+          "hostReadbacks": 6,
+          "cfsr": 0,
+          "hfsr": 0,
+          "physicalDeviceVerified": false
+        },
+        "mramProtection": {
+          "revision": "2e64fdb7d7e482458f344227b2c27aed793ea7bc",
+          "run": 47526189273,
           "status": "queued",
-          "scope": "Actual M55 synthetic guest writes and reads first/last aligned words of ITCM/DTCM/system SRAM; host readback and separate guest mailbox, fault registers. Not physical capacity/alias proof."
+          "scope": "Six synthetic upstream protected-MRAM byte/half/word direct-store cases; exact pinned runner and fixture; 4 MiB test fixture unchanged, no ROM or programmed bytes. Not full-board or silicon protection."
         }
       }
     },

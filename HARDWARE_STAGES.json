@@ -38,9 +38,9 @@
       ],
       "pending": [
         {
-          "revision": "0efa6ece12dcac17c0145bcac849d066c293ff0e",
-          "run": 47525902778,
-          "scope": "Native isolated M55 canonical RAM endpoint stores and loads, six independent words and mailbox evidence"
+          "revision": "2e64fdb7d7e482458f344227b2c27aed793ea7bc",
+          "run": 47526189273,
+          "scope": "Reproduce six pinned Blackwall isolated MRAM direct-store protection tests with whole-fixture SHA validation"
         }
       ],
       "depends": [
@@ -52,6 +52,12 @@
           "revision": "54851ed0b7a8ae7fd1fbf1dfbeab801f3691265a",
           "run": 47525384665,
           "scope": "Stock v1 control and guarded bootloader-to-frame 30/30 each, zero reserved accesses; not silicon parity"
+        },
+        {
+          "kind": "ci",
+          "revision": "0efa6ece12dcac17c0145bcac849d066c293ff0e",
+          "run": 47525902778,
+          "scope": "Six guest and six host RAM boundary readbacks, CFSR/HFSR zero; canonical reference model, not measured physical capacity"
         }
       ],
       "remaining": [

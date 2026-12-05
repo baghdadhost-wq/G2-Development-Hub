@@ -103,3 +103,6 @@ Actual 47525046571 / 145689622439 succeeded: three positive GPIO reads, all four
 
 ## S01 verified stock diagnostic and native RAM endpoint candidate
 Stock run 47525384665 / 145690689986 passed 14 host tests, 30/30 control and guarded stock v1 bootloader-to-frame checks, zero reserved access. All four workflows at lab 54851ed0b7a8ae7fd1fbf1dfbeab801f3691265a succeeded. Lab 0efa6ece12dcac17c0145bcac849d066c293ff0e adds isolated canonical RAM endpoints native synthetic guest test, run 47525902778 queued. S01 remains in progress: physical board/SoC identification, aliases/protection, MRAM/NOR and timing open. No changes to actual guest or full board. S02 and system H020 remain gated.
+
+## S01 RAM endpoints verified and isolated MRAM protection candidate
+Actual run 47525902778 / 145692267338 succeeded with 6 guest and 6 host readbacks, zero CFSR/HFSR. Preflight 145692267615 40 tests passed, all three workflows green. Lab 2e64fdb7d7e482458f344227b2c27aed793ea7bc adds isolated reproduction of pinned Blackwall direct-store protection (six STR/STRB/STRH cases; unchanged complete fixture SHA, no ROM/program calls); run 47526189273 queued. No stock/modified firmware or full-board changes. S01 open, physical SoC identification and protection, aliases, NOR/storage, reset persistence and timing still unverified.
