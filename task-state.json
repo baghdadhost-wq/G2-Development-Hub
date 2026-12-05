@@ -566,7 +566,7 @@
           "changed": 9,
           "scope": "Read-only /38 touch/wake versus exact /45; startup repeated at 80,582,187 instructions with zero observed fault and guard errors. Changed references are not presumed equivalent."
         },
-        "next": "Review both independent jobs 47530893185, preserve any failures and qualify only observed behavior. Remaining: actual original guest persistence across restart, TrustZone permissions, physical identity and timing. Keep S02 and H020 gated.",
+        "next": "Review all five jobs independently, preserve failures. Continue original guest persistence across restart, TrustZone permissions, physical identity and timing. No production board promotion or stage advancement without evidence.",
         "displayNativeCandidate": {
           "revision": "5dd8c06095a8ac9bd0661877f770740bc73bee50",
           "run": 47516706103,
@@ -952,10 +952,41 @@
         "guestHardware": {
           "revision": "869e3c97f0897598a9115ba6d51e5ea1cb2dc98d",
           "run": 47530893185,
-          "status": "queued",
+          "status": "success",
           "lanes": [
             "synthetic guest MSPI commands and FIFO/status, host ready/clock fixture",
             "synthetic guest SysTick ISR cadence at 10/167 virtual MIPS"
+          ],
+          "physicalDeviceVerified": false,
+          "jobs": {
+            "nor": 145707610200,
+            "systick": 145707610516
+          },
+          "guestPhases": 6,
+          "committedBytes": 7,
+          "guestStatusRead": 64,
+          "systickCounts": [
+            5,
+            10,
+            15,
+            20
+          ],
+          "ratesMips": [
+            10,
+            167
+          ],
+          "originalFirmwareVerified": false
+        },
+        "guestExpanded": {
+          "revision": "bdfc416ee28c0d02d4138f536d27d104ff04d7b0",
+          "run": 47531245238,
+          "status": "queued",
+          "lanes": [
+            "nor",
+            "systick",
+            "nor-cancel",
+            "nor-erase",
+            "systick-switch"
           ],
           "physicalDeviceVerified": false
         }

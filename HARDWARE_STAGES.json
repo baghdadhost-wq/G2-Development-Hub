@@ -38,9 +38,9 @@
       ],
       "pending": [
         {
-          "revision": "869e3c97f0897598a9115ba6d51e5ea1cb2dc98d",
-          "run": 47530893185,
-          "scope": "Independent synthetic guest-driven MSPI program/status and SysTick virtual cadence matrix"
+          "revision": "bdfc416ee28c0d02d4138f536d27d104ff04d7b0",
+          "run": 47531245238,
+          "scope": "Five independent guest matrix jobs: previous NOR and SysTick regressions plus pending-write cancellation, sector erase with programmed neighbor sentinels, live virtual cadence transitions"
         }
       ],
       "depends": [
@@ -136,6 +136,12 @@
           "revision": "f1c67cfec48ad036461620040f462f21666b87d7",
           "run": 47530523382,
           "scope": "Frozen controller host-MMIO two cases passed, seven committed bytes retained after reset, pending cancelled without change, zero faults/guards"
+        },
+        {
+          "kind": "ci",
+          "revision": "869e3c97f0897598a9115ba6d51e5ea1cb2dc98d",
+          "run": 47530893185,
+          "scope": "Both synthetic guest hardware jobs passed: six guest MSPI commands, seven retained committed bytes; 20 SysTick interrupts per 20 virtual ms at both rates; no physical proof"
         }
       ],
       "remaining": [
