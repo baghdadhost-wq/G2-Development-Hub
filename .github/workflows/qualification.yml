@@ -1,6 +1,12 @@
 name: Unified pinned qualification
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'projects.lock.json'
+      - 'integration-audit.json'
+      - '.github/workflows/qualification.yml'
 permissions:
   contents: read
   actions: read
@@ -19,6 +25,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Validate hub graph, lock and audit evidence
+        run: node --test scripts/core.test.cjs
       - name: Checkout locked project revisions
         run: node scripts/checkout.cjs "$RUNNER_TEMP/peers"
       - name: Simulator behavioral tests

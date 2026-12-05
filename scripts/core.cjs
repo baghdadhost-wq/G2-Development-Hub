@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
-const expected={lab:{repository:'baghdadhost-wq/G2-Virtual-Lab',license:'MIT',workflows:['tests.yml','emulation.yml','peer-compatibility.yml']},app:{repository:'baghdadhost-wq/Faceclaw-Extended',license:'GPL-3.0',workflows:['tests.yml','secret-scan.yml','extended-ios.yml']}};
+const expected={lab:{repository:'baghdadhost-wq/G2-Virtual-Lab',license:'MIT',workflows:['tests.yml','emulation.yml','peer-compatibility.yml']},app:{repository:'baghdadhost-wq/Faceclaw-Extended',license:'GPL-3.0',workflows:['tests.yml','secret-scan.yml','extended-ios.yml','dependency-audit.yml']}};
 function validateLock(lock){
  if(lock.schema!==1||Object.keys(lock.projects||{}).sort().join(',')!=='app,lab')throw Error('invalid lock schema');
  for(const [key,ex] of Object.entries(expected)){const p=lock.projects[key];if(p.repository!==ex.repository||p.branch!=='main'||p.license!==ex.license||!/^[a-f0-9]{40}$/.test(p.revision)||JSON.stringify(p.workflows)!==JSON.stringify(ex.workflows))throw Error('invalid project '+key)}

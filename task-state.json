@@ -94,11 +94,11 @@
         "skipped": 0,
         "scope": "fresh Kotlin recording/wire, compiled RTL and wrap; synthetic font pixels only; new candidate rerun required",
         "latestVerified": {
-          "run": 47510994820,
-          "job": 145645978359,
-          "appRevision": "eb85bda3d0c584edf4a734936b2011f4ce7c4ff5",
-          "labRevision": "7d0d771cf4c48438b0606c962ac67d0c5e7d9423",
-          "passed": 11,
+          "run": 47511830466,
+          "job": 145648636456,
+          "appRevision": "5f5979aa349dda1e0c48deb0c5ffbe846efa6e33",
+          "labRevision": "a18f8071312f5e64bd80dee2834f29fb0e53321e",
+          "passed": 14,
           "failed": 0,
           "skipped": 0
         },
@@ -130,7 +130,7 @@
         "previousRetryRun": 47510008460,
         "previousRetryJob": 145642881654,
         "previousRetryStatus": "reached native iOS simulator tests, result not yet available",
-        "scope": "older exact revision, unsigned IPA; new Amiri asset revision still awaiting full iOS qualification",
+        "scope": "native simulator tests, unsigned device build and validated IPA archive; no signed install, real glasses or optical proof",
         "verifiedRun": 47509505571,
         "verifiedJob": 145641320727,
         "verifiedRevision": "2f5061026def09fab6d7e200830fcadb37fae334",
@@ -138,7 +138,16 @@
         "ipaSha256": "6ead5882a6ce551735be30dfbc342abd93ef6bc6c45bd29713c5235178f84260",
         "nativeSimulatorAndDeviceCompilation": "passed",
         "priorFontBuildRun": 47510994839,
-        "priorFontBuildStatus": "native framework built, preparing NativeScript project"
+        "priorFontBuildStatus": "native framework built, preparing NativeScript project",
+        "latestVerified": {
+          "run": 47511830459,
+          "job": 145648636278,
+          "revision": "5f5979aa349dda1e0c48deb0c5ffbe846efa6e33",
+          "artifact": 15929284286,
+          "sha256": "f845c9ba999b0811fa3121d1eccff0879985d245d43eac887fb99206c3daefa3",
+          "fontAndLicenseIncluded": true,
+          "scope": "native simulator tests, unsigned device build and validated IPA archive; no signed install, real glasses or optical proof"
+        }
       }
     },
     {
@@ -199,6 +208,32 @@
           },
           "scope": "Teleprompter RTL visual spans, hard-wrap contextual forms, mark clusters, mixed numbers, unchanged LTR-only layout, Arabic transcript normalization. Not a native recognizer or native glyph placement proof.",
           "freshRun": 47511830466
+        },
+        "verifiedLayout": {
+          "run": 47511830466,
+          "job": 145648636456,
+          "appRevision": "5f5979aa349dda1e0c48deb0c5ffbe846efa6e33",
+          "labRevision": "a18f8071312f5e64bd80dee2834f29fb0e53321e",
+          "passed": 14,
+          "failed": 0,
+          "skipped": 0,
+          "hostJob": 145648636211,
+          "js": {
+            "tests": 1548,
+            "passed": 1544,
+            "failed": 0,
+            "skipped": 4
+          },
+          "scope": "Arabic teleprompter contextual layout, token identities and static font gate; native accent placement, actual rendering and Slides still open"
+        },
+        "ipa": {
+          "run": 47511830459,
+          "job": 145648636278,
+          "revision": "5f5979aa349dda1e0c48deb0c5ffbe846efa6e33",
+          "artifact": 15929284286,
+          "sha256": "f845c9ba999b0811fa3121d1eccff0879985d245d43eac887fb99206c3daefa3",
+          "fontAndLicenseIncluded": true,
+          "scope": "native simulator tests, unsigned device build and validated IPA archive; no signed install, real glasses or optical proof"
         }
       }
     },
@@ -222,7 +257,7 @@
         "scope": "standalone companion logical ACK reference verified; latest fresh Kotlin outcomes pending; actual relay ingress, ordered replay and firmware capability handshake still not proven",
         "appRevision": "5f5979aa349dda1e0c48deb0c5ffbe846efa6e33",
         "sourceAudit": "docs/per-eye-transport-audit.md",
-        "next": "Verify fresh ordered policy + ingress tests; investigate firmware capability handshake before opt-in routing",
+        "next": "Verify real firmware capability/version evidence and integrate existing transport in live host adapter H015; no duplicate ACK model",
         "standalone": {
           "tests": 204,
           "passed": 201,
@@ -234,14 +269,14 @@
         "productionPolicyFixture": "CrossLabWireTest.kt / cross-wire.json ackPolicy; 4 deadlines, 6 admission cases, 10 ACK steps",
         "freshRun": 47510994820,
         "freshVerified": {
-          "run": 47510762694,
-          "job": 145645251927,
-          "appRevision": "20824f4b6bbc5b9a165e795186e8bba506637377",
-          "labRevision": "7d0d771cf4c48438b0606c962ac67d0c5e7d9423",
-          "passed": 11,
+          "run": 47511830466,
+          "job": 145648636456,
+          "appRevision": "5f5979aa349dda1e0c48deb0c5ffbe846efa6e33",
+          "labRevision": "a18f8071312f5e64bd80dee2834f29fb0e53321e",
+          "passed": 14,
           "failed": 0,
           "skipped": 0,
-          "scope": "fresh Kotlin outcomes match independent policy reference; actual ingress, ordered replay and capability handshake remain open"
+          "scope": "orderedPolicy and direct synthetic Kotlin relay ingress test passed; real device capability handshake still open"
         },
         "orderedPolicy": {
           "scope": "6 production window outcomes exported; synthetic direct GlassesSessionCore ingress regression rejects wrong arm and accepts relayed opposite logical lens; ordered head blocks tails; tests authored, fresh Kotlin pending",
@@ -342,7 +377,8 @@
             "production": 0
           }
         },
-        "latestAuditRun": 47511830462
+        "latestAuditRun": 47511830462,
+        "latestAuditConclusion": "success (evidence workflow, not zero advisories)"
       }
     },
     {
@@ -353,7 +389,16 @@
         "H004"
       ],
       "state": "pending",
-      "source": "F013"
+      "source": "F013",
+      "evidence": {
+        "capture": {
+          "revision": "5f5979aa349dda1e0c48deb0c5ffbe846efa6e33",
+          "run": 47511830466,
+          "job": 145648636211,
+          "scope": "existing explicit full/crop companion PNG, locked/inactive guard, native snapshot dimensions and host regressions; old lab overlay already migrated"
+        },
+        "remaining": "device share UI, audio/RPC privacy, physical capture and native transport"
+      }
     },
     {
       "id": "H013",
@@ -379,6 +424,36 @@
       ],
       "state": "deferred",
       "note": "User explicitly deferred until core project completion. Separate design; no hardware impersonation or full firmware claim."
+    },
+    {
+      "id": "H015",
+      "project": "both",
+      "title": "Live host virtual SessionLink/GATT adapter using existing session and codec",
+      "depends": [
+        "H004"
+      ],
+      "state": "ready",
+      "note": "Do not reimplement codec, ACK policy or SceneScreen. Host virtual service/characteristic/notification and bounded handshake/fault tests via production SessionLink; no physical BLE impersonation or auth bypass. Acceptance: production companion session exchanges commands, ACKs and pixels with lab in one running test."
+    },
+    {
+      "id": "H016",
+      "project": "lab",
+      "title": "Live pinned Renode/Blackwall firmware-to-display bridge",
+      "depends": [
+        "H004"
+      ],
+      "state": "ready",
+      "note": "Reuse verified offline native-frame interchange and pinned scenarios. Inspect supported execution/transport APIs; prove bounded live bidirectional exchange, reset and fresh framebuffer provenance. Not another snapshot importer."
+    },
+    {
+      "id": "H017",
+      "project": "lab",
+      "title": "Qualify missing peripheral/resource models and bounded custom boot",
+      "depends": [
+        "H016"
+      ],
+      "state": "pending",
+      "note": "Reuse verified stock normal/rejection and Faceclaw/38 main-reset scopes; identify required peripheral gaps from execution evidence. No arbitrary firmware or whole-device claim."
     }
   ]
 }

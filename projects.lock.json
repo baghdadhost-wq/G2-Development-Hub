@@ -20,9 +20,10 @@
       "workflows": [
         "tests.yml",
         "secret-scan.yml",
-        "extended-ios.yml"
+        "extended-ios.yml",
+        "dependency-audit.yml"
       ]
     }
   },
-  "note": "Candidate pair: contextual teleprompter layout and companion ordered replay/relay regression. Exact fresh Kotlin and native iOS pending. No physical, signed or release qualification."
+  "note": "Exact fully green audited code pair. Peer main documentation-only audit commits intentionally not substituted for reviewed code revisions; see INTEGRATION_AUDIT.md. All four app workflow conclusions required, audit success is not absence of advisories."
 }

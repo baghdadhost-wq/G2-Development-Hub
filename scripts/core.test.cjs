@@ -42,3 +42,21 @@ test('batch workflow evidence is selected by exact workflow path and SHA',()=>{
  a.equal(selectWorkflowRun(runs,'pin','missing.yml'),null);
  const r=report();r.evidenceErrors=['rate limited'];a.equal(gate(r),false);
 });
+
+test('integration audit uses exact locked code and scoped evidence, no duplicate or invented gap IDs',()=>{
+ const audit=read('integration-audit.json'),lock=read('projects.lock.json'),graph=read('task-state.json');
+ a.equal(audit.schema,1);
+ for(const key of ['lab','app']){
+  a.equal(audit.auditedCode[key],lock.projects[key].revision);
+  a.match(audit.documentationUpdates[key],/^[a-f0-9]{40}$/);
+ }
+ a.equal(audit.fresh.appRevision,audit.auditedCode.app);
+ a.equal(audit.fresh.labRevision,audit.auditedCode.lab);
+ a.equal(audit.fresh.failed,0);a.equal(audit.fresh.skipped,0);
+ a.equal(audit.ios.revision,audit.auditedCode.app);
+ a.match(audit.ios.sha256,/^[a-f0-9]{64}$/);
+ a.equal(new Set(audit.evidence.map(e=>e.id)).size,audit.evidence.length);
+ for(const e of audit.evidence){a.equal(e.state,'verified');a.ok(Number.isSafeInteger(e.run)&&Number.isSafeInteger(e.job)&&e.result&&e.limit&&e.source);}
+ a.equal(new Set(audit.gaps.map(e=>e.task)).size,audit.gaps.length);
+ for(const gap of audit.gaps){const task=graph.tasks.find(t=>t.id===gap.task);a.ok(task&&task.state!=='verified'&&gap.reuse&&gap.remaining);}
+});
