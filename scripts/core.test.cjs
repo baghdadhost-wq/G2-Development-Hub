@@ -1,5 +1,5 @@
 'use strict';
-const {test}=require('node:test'),a=require('node:assert/strict'),{validateLock,validateTasks,nextTasks,selectRun,gate,read}=require('./core.cjs');
+const {test}=require('node:test'),a=require('node:assert/strict'),{validateLock,validateTasks,nextTasks,selectRun,selectWorkflowRun,gate,read}=require('./core.cjs');
 const fixture=()=>({schema:1,tasks:[
  {id:'H900',project:'app',title:'base',state:'ready',depends:[]},
  {id:'H901',project:'both',title:'dependent',state:'pending',depends:['H900']},
@@ -34,4 +34,11 @@ test('gate fails closed for missing, queued, failed, wrong-SHA or duplicate work
   r=>r.projects={},
   r=>r.projects.app.repository='other/repo'
  ]){const r=report();change(r);a.equal(gate(r),false);}
+});
+
+test('batch workflow evidence is selected by exact workflow path and SHA',()=>{
+ const runs=[{id:6,path:'.github/workflows/tests.yml',head_sha:'other'},{id:5,path:'.github/workflows/secret-scan.yml',head_sha:'pin'},{id:4,path:'.github/workflows/tests.yml',head_sha:'pin'}];
+ a.equal(selectWorkflowRun(runs,'pin','tests.yml').id,4);
+ a.equal(selectWorkflowRun(runs,'pin','missing.yml'),null);
+ const r=report();r.evidenceErrors=['rate limited'];a.equal(gate(r),false);
 });

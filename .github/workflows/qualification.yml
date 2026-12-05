@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   qualification:
     runs-on: ubuntu-24.04
@@ -25,7 +26,7 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/peers/lab"
           node test.cjs
-          node --test protocol.test.cjs advanced.test.cjs scene.test.cjs session.test.cjs browser-protocol.test.cjs scene-replay.test.cjs browser-replay.test.cjs animation.test.cjs drawing-extended.test.cjs compressed-session.test.cjs native-frame.test.cjs features.test.cjs browser-features.test.cjs apps.test.cjs browser-apps.test.cjs arabic-contract.test.cjs
+          node --test protocol.test.cjs advanced.test.cjs scene.test.cjs session.test.cjs ack-window.test.cjs browser-protocol.test.cjs scene-replay.test.cjs browser-replay.test.cjs animation.test.cjs drawing-extended.test.cjs compressed-session.test.cjs native-frame.test.cjs features.test.cjs browser-features.test.cjs apps.test.cjs browser-apps.test.cjs arabic-contract.test.cjs
           python3 -m unittest emulation.test_native_frame -v
           node build-browser.cjs --check
           node check-browser.cjs
@@ -54,4 +55,6 @@ jobs:
           node "$lab/cross-check.cjs" "$app" "$(git -C "$app" rev-parse HEAD)" "$RUNNER_TEMP/fresh" "$app/tests/kotlin/build/screen-recording-cross-wire.json"
       - name: Verify separate pinned workflow evidence
         if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: node scripts/status.cjs --require-green

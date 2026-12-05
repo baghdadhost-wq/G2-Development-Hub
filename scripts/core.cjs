@@ -16,7 +16,9 @@ function validateTasks(graph){
 }
 function nextTasks(graph){validateTasks(graph);const done=new Set(graph.tasks.filter(t=>t.state==='verified').map(t=>t.id));return graph.tasks.filter(t=>['ready','pending'].includes(t.state)&&t.depends.every(d=>done.has(d)))}
 function selectRun(runs,sha){return runs.filter(r=>r.head_sha===sha).sort((a,b)=>b.id-a.id||b.run_attempt-a.run_attempt)[0]||null}
+function selectWorkflowRun(runs,sha,file){return selectRun(runs.filter(r=>r.path==='.github/workflows/'+file),sha)}
 function gate(report){
+ if(report?.evidenceErrors?.length)return false;
  const projects=report?.projects;
  if(!projects||Object.keys(projects).sort().join(',')!=='app,lab')return false;
  return Object.entries(expected).every(([key,ex])=>{
@@ -28,4 +30,4 @@ function gate(report){
  });
 }
 function read(name){return JSON.parse(fs.readFileSync(path.join(__dirname,'..',name),'utf8'))}
-module.exports={validateLock,validateTasks,nextTasks,selectRun,gate,read};
+module.exports={validateLock,validateTasks,nextTasks,selectRun,selectWorkflowRun,gate,read};

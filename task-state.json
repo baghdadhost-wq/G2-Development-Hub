@@ -8,9 +8,13 @@
       "depends": [],
       "state": "implemented",
       "evidence": {
-        "previousRun": 47508514567,
-        "previousJob": 145638188359,
-        "failure": "test assumed static initial eligible task IDs; changed to state-independent tests and synthetic transition fixtures; gate now rejects missing/wrong-workflow/wrong-SHA evidence"
+        "priorRun": 47508940179,
+        "job": 145639505785,
+        "unitTests": {
+          "passed": 7,
+          "failed": 0
+        },
+        "failure": "Public GitHub API 403 fetching peer secret-scan; new batched exact-SHA query, read-only ephemeral token/public fallback, explicit incomplete evidence report"
       }
     },
     {
@@ -48,16 +52,14 @@
       "project": "app",
       "title": "Re-run pinned Kotlin dependency resolution; diagnose Gradle plugin 2.4.20 failure if repeated",
       "depends": [],
-      "state": "ready",
+      "state": "verified",
       "source": "F003/F006",
       "evidence": {
-        "previousRun": 47507066935,
-        "previousJob": 145633692666,
-        "failure": "Kotlin 2.4.20 plugin artifact not resolved from Google/Maven Central/Plugin Portal",
-        "retryRun": 47508461054,
-        "retryJob": 145638019098,
-        "status": "still running on previous candidate; current candidate run 47508831928",
-        "newCandidateRetryRun": 47508461054
+        "previousFailure": 47507066935,
+        "run": 47508461054,
+        "job": 145638019098,
+        "revision": "6c132caab013cb3683a8e577b4437b50603e58b2",
+        "result": "Kotlin 2.4.20 BUILD SUCCESSFUL without version downgrade; repeated success 47508831928"
       }
     },
     {
@@ -68,18 +70,17 @@
         "H002",
         "H003"
       ],
-      "state": "pending",
+      "state": "verified",
       "source": "F006/F016",
       "evidence": {
+        "run": 47508831928,
+        "job": 145639180489,
+        "appRevision": "caa43939ef77a3524d04cfee1508a14eac9371df",
         "labRevision": "c2f29e4c891f44a97ebc50173c0456e9055e2d05",
-        "labRuns": [
-          47508734537,
-          47508734526,
-          47508734615
-        ],
-        "labConclusion": "all passed; old app pin for committed mode",
-        "freshRun": 47508831928,
-        "scope": "fixture integrity validated; exact peer compiled modules required for fresh mode; fresh Kotlin pending"
+        "passed": 10,
+        "failed": 0,
+        "skipped": 0,
+        "scope": "fresh Kotlin recording/wire, compiled RTL and wrap; synthetic font pixels only; new candidate rerun required"
       }
     },
     {
@@ -92,12 +93,18 @@
       "state": "pending",
       "source": "F003/F004",
       "evidence": {
-        "previousRun": 47508461056,
+        "run": 47508461056,
         "job": 145638018932,
         "revision": "6c132caab013cb3683a8e577b4437b50603e58b2",
-        "hostRegression": "passed",
-        "nativeFramework": "in_progress",
-        "latestRun": 47508831856
+        "unsignedIPA": {
+          "artifact": 15927094922,
+          "sha256": "b656c72e81e2dab06a1a78767855baceb0c9d0b8fb393e24d55d6c1dd64d456a",
+          "validated": true
+        },
+        "deviceBuild": "passed",
+        "simulatorTests": "failed compiling JVM-only toSortedMap in commonTest",
+        "fix": "entries.sortedBy { it.key }",
+        "newRun": 47509505571
       }
     },
     {
@@ -118,7 +125,20 @@
         "H004"
       ],
       "state": "pending",
-      "source": "F008"
+      "source": "F008",
+      "evidence": {
+        "labRevision": "feb8d13b6c67bafa1ad38dffb2800bcb9439ee3a",
+        "labRun": 47509339684,
+        "labJob": 145640769699,
+        "virtualWindowTests": {
+          "passed": 6,
+          "failed": 0
+        },
+        "scope": "independent virtual ACK ledger; not actual relay, hardware window or exact companion replay",
+        "appRevision": "2f5061026def09fab6d7e200830fcadb37fae334",
+        "sourceAudit": "docs/per-eye-transport-audit.md",
+        "next": "differential actual stream/ingress/required-mask policy and capability evidence before opt-in features"
+      }
     },
     {
       "id": "H008",
@@ -159,12 +179,27 @@
       "state": "ready",
       "source": "F015",
       "evidence": {
-        "run": 47507066935,
-        "job": 145633692666,
-        "observed": "npm ci reported 20 vulnerabilities (1 low, 4 moderate, 14 high, 1 critical); no advisory names, exposure or fix verified. Need full and runtime-only npm audit JSON, review dependency paths; no forced upgrade.",
+        "run": 47508831854,
+        "artifact": 15928260420,
         "revision": "caa43939ef77a3524d04cfee1508a14eac9371df",
-        "auditRun": 47508831854,
-        "scope": "read-only npm lockfile audits, full and omit-dev for 3 projects; advisory exposure/mitigations not verified"
+        "app": {
+          "all": 20,
+          "production": 1
+        },
+        "evenhub": {
+          "all": 5,
+          "production": 0
+        },
+        "stats": {
+          "all": 0,
+          "production": 0
+        },
+        "targets": [
+          "source-map-js (high, production)",
+          "cross-spawn (critical, dev)"
+        ],
+        "candidateRun": 47509505559,
+        "status": "targeted lock candidate pending; no automatic package changes"
       }
     },
     {
