@@ -38,9 +38,9 @@
       ],
       "pending": [
         {
-          "revision": "342c6f1ee29aa0859144a536efa9d2557af6b4a7",
-          "run": 47527385531,
-          "scope": "Retain both MPU data cases and add execute-allowed/XN comparison with actual IACCVIOL"
+          "revision": "af7e84b618904c44a001b5ba937eb34fa6e0ef22",
+          "run": 47527752885,
+          "scope": "Public pinned upstream NOR snapshot candidate; separate Renode processes, 8192 bytes of synthetic retained images, 37 prior and 37 snapshot checks"
         }
       ],
       "depends": [
@@ -82,6 +82,12 @@
           "revision": "522480346ce180cce6205540ff57d42bae91af44",
           "run": 47527136822,
           "scope": "Synthetic privileged MPU data permission control and actual MemManage fault: read-only store denied and target unchanged; not full MPU or silicon qualification"
+        },
+        {
+          "kind": "ci",
+          "revision": "342c6f1ee29aa0859144a536efa9d2557af6b4a7",
+          "run": 47527385531,
+          "scope": "Four isolated native MPU permission cases passed including XN IACCVIOL and actual executable control; not full MPU/physical qualification"
         }
       ],
       "remaining": [

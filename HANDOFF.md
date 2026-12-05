@@ -118,3 +118,6 @@ Actual architecture 47526859034 / 145695216868 passed M55 and M4F negative with 
 
 ## S01 MPU data permissions verified; XN diagnostic queued
 Actual 47527136822 / 145696090747 passed both data cases, RO MemManage exception 4, CFSR 0x82, MMFAR 0x20001000 and unchanged target; RW control wrote expected value. All four workflows green. Lab 342c6f1ee29aa0859144a536efa9d2557af6b4a7 extends the same runner with execute-allowed and execute-never synthetic cases, requiring true IACCVIOL and no function result in XN, unchanged code. Run 47527385531 queued. No hardware or system change, S01 remains active.
+
+## S01 MPU XN verified; public NOR snapshot candidate queued
+Actual 47527385531 / 145696841887 passed all four synthetic MPU cases and two host tests, XN MemManage 4/CFSR=1, no function return, unchanged code, executable control returned 42. All four workflows green. Lab af7e84b618904c44a001b5ba937eb34fa6e0ef22 extracts exact public candidate NOR storage class from pinned tools/renode-mspi1-pio.cs (not frozen class); runs 37 regression plus 37 snapshot policy checks and separate fresh Renode processes transferring only 8192 synthetic committed bytes. Run 47527752885 queued. No board or firmware changes, no physical or guest SPI claims. S01 remains active; S02/H020 gated.

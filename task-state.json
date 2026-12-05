@@ -566,7 +566,7 @@
           "changed": 9,
           "scope": "Read-only /38 touch/wake versus exact /45; startup repeated at 80,582,187 instructions with zero observed fault and guard errors. Changed references are not presumed equivalent."
         },
-        "next": "S01: inspect 47527385531 actual logs; qualify remaining MPU privilege/region constraints and actual storage controller/fresh-process persistence. Do not relax failed evidence or alter hardware. Keep S02 and H020 gated.",
+        "next": "S01: verify actual 47527752885; fix any harness failure without relaxing criteria. Then investigate native guest storage-controller persistence and MPU privilege/region constraints, physical map and timing. Do not integrate candidate into full boards without evidence or advance S02/H020 prematurely.",
         "displayNativeCandidate": {
           "revision": "5dd8c06095a8ac9bd0661877f770740bc73bee50",
           "run": 47516706103,
@@ -767,8 +767,23 @@
         "mpuExecute": {
           "revision": "342c6f1ee29aa0859144a536efa9d2557af6b4a7",
           "run": 47527385531,
+          "status": "success",
+          "scope": "Guest-configured MPU XN and executable control, same Thumb function and unchanged code, actual MemManage IACCVIOL, both prior data cases retained",
+          "job": 145696841887,
+          "hostTests": 2,
+          "cases": 4,
+          "executeAllowedReturn": 42,
+          "xnException": 4,
+          "xnCfsr": 1,
+          "xnReturn": 0,
+          "codeUnchanged": true,
+          "physicalDeviceVerified": false
+        },
+        "norPersistenceCandidate": {
+          "revision": "af7e84b618904c44a001b5ba937eb34fa6e0ef22",
+          "run": 47527752885,
           "status": "queued",
-          "scope": "Guest-configured MPU XN and executable control, same Thumb function and unchanged code, actual MemManage IACCVIOL, both prior data cases retained"
+          "scope": "Exact later public upstream storage class with LoadCommittedImage, not frozen model. Two fresh isolated Renode processes with only synthetic committed window images transferred, full byte equality; existing regression and snapshot policy tests. No guest SPI, no full board or physical claim."
         }
       }
     },
