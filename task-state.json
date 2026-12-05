@@ -566,7 +566,7 @@
           "changed": 9,
           "scope": "Read-only /38 touch/wake versus exact /45; startup repeated at 80,582,187 instructions with zero observed fault and guard errors. Changed references are not presumed equivalent."
         },
-        "next": "S01: inspect actual stock NOR retry 47528324532, isolate exact failed observation and fix only evidence-supported issues. Continue guest storage persistence, memory map/aliases and physical timing/identity. Keep S02 and H020 gated.",
+        "next": "Review both independent runs 47528779196 and 47528779271. Correct failures without weakening gates. Physical identity and timing research remains separate from virtual behavior. S02/H020 gated.",
         "displayNativeCandidate": {
           "revision": "5dd8c06095a8ac9bd0661877f770740bc73bee50",
           "run": 47516706103,
@@ -810,8 +810,12 @@
         "stockNorRetry": {
           "revision": "cfffc0aad4d0c930d84d76835a6ed5bc5fe3456c",
           "run": 47528324532,
-          "status": "queued",
-          "scope": "Both independent semantic runs and allowlisted bounded observation/failure codes, no gate relaxation or private data."
+          "status": "failure",
+          "scope": "Both independent semantic runs and allowlisted bounded observation/failure codes, no gate relaxation or private data.",
+          "job": 145699716173,
+          "hostTests": 11,
+          "controlChecks": 30,
+          "reason": "FileExistsError from duplicate control execution in retry wrapper; incorrect public counter also identified by source review."
         },
         "mpuPrivilege": {
           "revision": "4f4b3f946e50a551df591fd6011a00ed784b8042",
@@ -834,6 +838,23 @@
           "controlChecks": 30,
           "strictChecks": 30,
           "reservedGuardZero": true
+        },
+        "parallelS01": {
+          "revision": "449097aad40244241ad07dbc8176b7d7e3b0c091",
+          "run": 47528779196,
+          "status": "queued",
+          "lanes": [
+            "alias",
+            "virtual cadence"
+          ],
+          "physicalLedger": "docs/S01_PHYSICAL_EVIDENCE.md",
+          "physicalDeviceVerified": false
+        },
+        "stockNorRetry2": {
+          "revision": "449097aad40244241ad07dbc8176b7d7e3b0c091",
+          "run": 47528779271,
+          "status": "queued",
+          "scope": "Remove duplicate reference run; ArrayReadTransfers actual pinned property; no criterion relaxation."
         }
       }
     },

@@ -38,9 +38,14 @@
       ],
       "pending": [
         {
-          "revision": "cfffc0aad4d0c930d84d76835a6ed5bc5fe3456c",
-          "run": 47528324532,
-          "scope": "Stock NOR control/candidate repeat with bounded observer failure diagnostics, criteria unchanged"
+          "revision": "449097aad40244241ad07dbc8176b7d7e3b0c091",
+          "run": 47528779271,
+          "scope": "Stock NOR retry fixes duplicate control and incorrect ArrayReads counter name; unchanged acceptance"
+        },
+        {
+          "revision": "449097aad40244241ad07dbc8176b7d7e3b0c091",
+          "run": 47528779196,
+          "scope": "Independent alias and configured virtual cadence matrix; no physical parity"
         }
       ],
       "depends": [
@@ -113,7 +118,16 @@
         "RAM aliases/protection and negative boundaries",
         "MRAM/NOR geometry, controller behavior and reset persistence",
         "Measured CPU timing"
-      ]
+      ],
+      "parallel_execution": {
+        "policy": "Independent lanes run concurrently, fail-fast false; stage approval remains sequential and evidence-gated",
+        "lanes": [
+          "alias shared backing and security constraints",
+          "virtual cadence and physical timing evidence",
+          "physical chip identity research",
+          "stock NOR controller comparison"
+        ]
+      }
     },
     {
       "id": "S02",
