@@ -297,14 +297,14 @@
         "id": "reset",
         "scope": "CPU reset baseline defect and reset-aware candidate",
         "jobs": [
-          "watchdog-gate"
+          "firmware-coupling-audit"
         ],
-        "state": "tested",
+        "state": "in_progress",
         "dependsOnAccepted": [
           "S00"
         ],
-        "revision": "78da8bc97a9fd5bfe8321ad417f23f76969db11d",
-        "run": 47536740878,
+        "revision": "7dbfe324b9b896d44b4be3acaa59eaee84eefe21",
+        "run": 47539126707,
         "evidence": [
           {
             "stage": "S02",
@@ -387,8 +387,8 @@
         "dependsOnAccepted": [
           "S00"
         ],
-        "revision": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
-        "run": 47538747500,
+        "revision": "7dbfe324b9b896d44b4be3acaa59eaee84eefe21",
+        "run": 47539126740,
         "evidence": [
           {
             "stage": "S04",
@@ -449,6 +449,36 @@
             "conclusion": "success",
             "scope": "49 virtual timeout checks, not measured baud",
             "physicalVerified": false
+          },
+          {
+            "stage": "S04",
+            "id": "uart-cpu1",
+            "revision": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
+            "run": 47538747500,
+            "job": 145731992206,
+            "conclusion": "failure",
+            "scope": "No IRQ entries, TX or mailbox result; guest instruction progress unknown",
+            "physicalVerified": false
+          },
+          {
+            "stage": "S04",
+            "id": "uart-cpu2",
+            "revision": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
+            "run": 47538747500,
+            "job": 145731992386,
+            "conclusion": "failure",
+            "scope": "No IRQ entries, TX or mailbox result; guest instruction progress unknown",
+            "physicalVerified": false
+          },
+          {
+            "stage": "S04",
+            "id": "uart-cpu3",
+            "revision": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
+            "run": 47538747500,
+            "job": 145731992400,
+            "conclusion": "failure",
+            "scope": "No IRQ entries, TX or mailbox result; guest instruction progress unknown",
+            "physicalVerified": false
           }
         ]
       },
@@ -460,7 +490,7 @@
           "imu-transport-le",
           "imu-transport-be"
         ],
-        "state": "in_progress",
+        "state": "tested",
         "dependsOnAccepted": [
           "S00"
         ],
@@ -515,6 +545,26 @@
             "job": 145729609103,
             "conclusion": "success",
             "scope": "27 synthetic threshold/IOM checks on frozen public stock model",
+            "physicalVerified": false
+          },
+          {
+            "stage": "S05",
+            "id": "imu-transport-le",
+            "revision": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
+            "run": 47538747500,
+            "job": 145731992445,
+            "conclusion": "success",
+            "scope": "176 synthetic little endian IOM4 FIFO checks",
+            "physicalVerified": false
+          },
+          {
+            "stage": "S05",
+            "id": "imu-transport-be",
+            "revision": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
+            "run": 47538747500,
+            "job": 145731992582,
+            "conclusion": "success",
+            "scope": "176 synthetic big endian IOM4 FIFO checks",
             "physicalVerified": false
           }
         ]

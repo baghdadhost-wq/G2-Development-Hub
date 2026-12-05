@@ -566,7 +566,7 @@
           "changed": 9,
           "scope": "Read-only /38 touch/wake versus exact /45; startup repeated at 80,582,187 instructions with zero observed fault and guard errors. Changed references are not presumed equivalent."
         },
-        "next": "Review six actual jobs at 47538747500; preserve power miscount failure and corrected retry. Review docs/PHYSICAL_COMPARISON.md for physical evidence gaps. No Even-G2 changes, no early acceptance.",
+        "next": "Review 47539126740 and 47539126707 actual CI, diagnose UART progress/faults, classify coupling before shared-board integration. Never modify Even-G2. No early acceptance.",
         "displayNativeCandidate": {
           "revision": "5dd8c06095a8ac9bd0661877f770740bc73bee50",
           "run": 47516706103,
@@ -1396,7 +1396,7 @@
         "parallelFifth": {
           "revision": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
           "run": 47538747500,
-          "status": "queued",
+          "status": "partial",
           "jobs": [
             "recovery-power",
             "imu-transport-le",
@@ -1404,6 +1404,85 @@
             "uart-cpu1",
             "uart-cpu2",
             "uart-cpu3"
+          ],
+          "physicalDeviceVerified": false,
+          "passedJobs": 3,
+          "failedJobs": 3,
+          "results": [
+            {
+              "stage": "S05",
+              "id": "imu-transport-le",
+              "revision": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
+              "run": 47538747500,
+              "job": 145731992445,
+              "conclusion": "success",
+              "scope": "176 synthetic little endian IOM4 FIFO checks",
+              "physicalVerified": false
+            },
+            {
+              "stage": "S05",
+              "id": "imu-transport-be",
+              "revision": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
+              "run": 47538747500,
+              "job": 145731992582,
+              "conclusion": "success",
+              "scope": "176 synthetic big endian IOM4 FIFO checks",
+              "physicalVerified": false
+            },
+            {
+              "stage": "S07",
+              "id": "recovery-power",
+              "revision": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
+              "run": 47538747500,
+              "job": 145731992504,
+              "conclusion": "success",
+              "scope": "24 isolated power lifecycle checks; not full recovery",
+              "physicalVerified": false
+            },
+            {
+              "stage": "S04",
+              "id": "uart-cpu1",
+              "revision": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
+              "run": 47538747500,
+              "job": 145731992206,
+              "conclusion": "failure",
+              "scope": "No IRQ entries, TX or mailbox result; guest instruction progress unknown",
+              "physicalVerified": false
+            },
+            {
+              "stage": "S04",
+              "id": "uart-cpu2",
+              "revision": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
+              "run": 47538747500,
+              "job": 145731992386,
+              "conclusion": "failure",
+              "scope": "No IRQ entries, TX or mailbox result; guest instruction progress unknown",
+              "physicalVerified": false
+            },
+            {
+              "stage": "S04",
+              "id": "uart-cpu3",
+              "revision": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
+              "run": 47538747500,
+              "job": 145731992400,
+              "conclusion": "failure",
+              "scope": "No IRQ entries, TX or mailbox result; guest instruction progress unknown",
+              "physicalVerified": false
+            }
+          ]
+        },
+        "parallelSixth": {
+          "revision": "7dbfe324b9b896d44b4be3acaa59eaee84eefe21",
+          "runs": [
+            47539126740,
+            47539126707
+          ],
+          "status": "queued",
+          "jobs": [
+            "uart-cpu1",
+            "uart-cpu2",
+            "uart-cpu3",
+            "firmware-coupling-audit"
           ],
           "physicalDeviceVerified": false
         }

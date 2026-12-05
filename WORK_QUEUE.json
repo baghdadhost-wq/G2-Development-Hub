@@ -13,14 +13,15 @@
     "parallel": "Independent component and research lanes; serialize shared-board changes; acceptance sequential"
   },
   "checkpoint": {
-    "reviewedLab": "0ebe1a3046dfd4e3918c20ac1d45358fd84f2b94",
-    "latestLab": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
-    "reviewedRun": 47537978192,
+    "reviewedLab": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
+    "latestLab": "7dbfe324b9b896d44b4be3acaa59eaee84eefe21",
+    "reviewedRun": 47538747500,
     "pendingRuns": [
-      47538747500,
-      47538747566,
-      47538747520,
-      47538747491
+      47539126740,
+      47539126707,
+      47539126656,
+      47539126649,
+      47539126627
     ],
     "acceptedStages": [
       "S00"
@@ -28,11 +29,11 @@
     "acceptanceStage": "S01",
     "physicalParity": false,
     "reviewedRegressionRuns": [
-      47537978312,
-      47537978195,
-      47537978193
+      47538747566,
+      47538747520,
+      47538747491
     ],
-    "reviewedHubRun": 47538069462
+    "reviewedHubRun": 47538856137
   },
   "completedScoped": [
     {
@@ -243,6 +244,66 @@
       "job": 145729609388,
       "conclusion": "failure",
       "scope": "Native suite marker 24 successful assertions, wrapper miscount 23; exact source count 4+15+1+2+2=24; retry required",
+      "physicalVerified": false
+    },
+    {
+      "stage": "S05",
+      "id": "imu-transport-le",
+      "revision": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
+      "run": 47538747500,
+      "job": 145731992445,
+      "conclusion": "success",
+      "scope": "176 synthetic little endian IOM4 FIFO checks",
+      "physicalVerified": false
+    },
+    {
+      "stage": "S05",
+      "id": "imu-transport-be",
+      "revision": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
+      "run": 47538747500,
+      "job": 145731992582,
+      "conclusion": "success",
+      "scope": "176 synthetic big endian IOM4 FIFO checks",
+      "physicalVerified": false
+    },
+    {
+      "stage": "S07",
+      "id": "recovery-power",
+      "revision": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
+      "run": 47538747500,
+      "job": 145731992504,
+      "conclusion": "success",
+      "scope": "24 isolated power lifecycle checks; not full recovery",
+      "physicalVerified": false
+    },
+    {
+      "stage": "S04",
+      "id": "uart-cpu1",
+      "revision": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
+      "run": 47538747500,
+      "job": 145731992206,
+      "conclusion": "failure",
+      "scope": "No IRQ entries, TX or mailbox result; guest instruction progress unknown",
+      "physicalVerified": false
+    },
+    {
+      "stage": "S04",
+      "id": "uart-cpu2",
+      "revision": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
+      "run": 47538747500,
+      "job": 145731992386,
+      "conclusion": "failure",
+      "scope": "No IRQ entries, TX or mailbox result; guest instruction progress unknown",
+      "physicalVerified": false
+    },
+    {
+      "stage": "S04",
+      "id": "uart-cpu3",
+      "revision": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
+      "run": 47538747500,
+      "job": 145731992400,
+      "conclusion": "failure",
+      "scope": "No IRQ entries, TX or mailbox result; guest instruction progress unknown",
       "physicalVerified": false
     }
   ],
@@ -550,36 +611,41 @@
     {
       "stage": "S07",
       "id": "recovery-power",
-      "state": "pending_ci",
-      "next": "Review exact 24-assertion power lifecycle retry",
+      "state": "verified_scoped",
+      "next": "Retain scoped result; integration requires independently qualified board and physical behavior.",
       "blocker": "No full recovery or physical power proof",
       "scope": "Independent isolated diagnostic only, not acceptance",
       "evidence": {
         "stage": "S07",
         "id": "recovery-power",
-        "revision": "0ebe1a3046dfd4e3918c20ac1d45358fd84f2b94",
-        "run": 47537978192,
-        "job": 145729609388,
-        "conclusion": "failure",
-        "scope": "Native suite marker 24 successful assertions, wrapper miscount 23; exact source count 4+15+1+2+2=24; retry required",
-        "physicalVerified": false
-      },
-      "pending": {
         "revision": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
         "run": 47538747500,
-        "jobName": "guest (recovery-power)"
+        "job": 145731992504,
+        "conclusion": "success",
+        "scope": "24 isolated power lifecycle checks; not full recovery",
+        "physicalVerified": false
       }
     },
     {
       "stage": "S04",
       "id": "uart-cpu1",
       "state": "pending_ci",
-      "next": "Verify actual synthetic Cortex-M55 IRQ16 handling and TX byte",
-      "blocker": "Physical transport and baud unknown",
+      "next": "Review deterministic 10ms virtual execution retry, positive instructions, fault/guard and unchanged IRQ assertions",
+      "blocker": "Original guest UART test returned zero results; root cause not established",
       "scope": "Independent isolated diagnostic only, not acceptance",
-      "pending": {
+      "evidence": {
+        "stage": "S04",
+        "id": "uart-cpu1",
         "revision": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
         "run": 47538747500,
+        "job": 145731992206,
+        "conclusion": "failure",
+        "scope": "No IRQ entries, TX or mailbox result; guest instruction progress unknown",
+        "physicalVerified": false
+      },
+      "pending": {
+        "revision": "7dbfe324b9b896d44b4be3acaa59eaee84eefe21",
+        "run": 47539126740,
         "jobName": "guest (uart-cpu1)"
       }
     },
@@ -587,12 +653,22 @@
       "stage": "S04",
       "id": "uart-cpu2",
       "state": "pending_ci",
-      "next": "Verify actual synthetic Cortex-M55 IRQ17 handling and TX byte",
-      "blocker": "Physical transport and baud unknown",
+      "next": "Review deterministic 10ms virtual execution retry, positive instructions, fault/guard and unchanged IRQ assertions",
+      "blocker": "Original guest UART test returned zero results; root cause not established",
       "scope": "Independent isolated diagnostic only, not acceptance",
-      "pending": {
+      "evidence": {
+        "stage": "S04",
+        "id": "uart-cpu2",
         "revision": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
         "run": 47538747500,
+        "job": 145731992386,
+        "conclusion": "failure",
+        "scope": "No IRQ entries, TX or mailbox result; guest instruction progress unknown",
+        "physicalVerified": false
+      },
+      "pending": {
+        "revision": "7dbfe324b9b896d44b4be3acaa59eaee84eefe21",
+        "run": 47539126740,
         "jobName": "guest (uart-cpu2)"
       }
     },
@@ -600,39 +676,72 @@
       "stage": "S04",
       "id": "uart-cpu3",
       "state": "pending_ci",
-      "next": "Verify actual synthetic Cortex-M55 IRQ18 handling and TX byte",
-      "blocker": "Physical transport and baud unknown",
+      "next": "Review deterministic 10ms virtual execution retry, positive instructions, fault/guard and unchanged IRQ assertions",
+      "blocker": "Original guest UART test returned zero results; root cause not established",
       "scope": "Independent isolated diagnostic only, not acceptance",
-      "pending": {
+      "evidence": {
+        "stage": "S04",
+        "id": "uart-cpu3",
         "revision": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
         "run": 47538747500,
+        "job": 145731992400,
+        "conclusion": "failure",
+        "scope": "No IRQ entries, TX or mailbox result; guest instruction progress unknown",
+        "physicalVerified": false
+      },
+      "pending": {
+        "revision": "7dbfe324b9b896d44b4be3acaa59eaee84eefe21",
+        "run": 47539126740,
         "jobName": "guest (uart-cpu3)"
       }
     },
     {
       "stage": "S05",
       "id": "imu-transport-le",
-      "state": "pending_ci",
-      "next": "Verify synthetic little-endian FIFO through IOM4 backend",
+      "state": "verified_scoped",
+      "next": "Retain scoped result; integration requires independently qualified board and physical behavior.",
       "blocker": "Physical sensor timing and identity unknown",
       "scope": "Independent isolated diagnostic only, not acceptance",
-      "pending": {
+      "evidence": {
+        "stage": "S05",
+        "id": "imu-transport-le",
         "revision": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
         "run": 47538747500,
-        "jobName": "guest (imu-transport-le)"
+        "job": 145731992445,
+        "conclusion": "success",
+        "scope": "176 synthetic little endian IOM4 FIFO checks",
+        "physicalVerified": false
       }
     },
     {
       "stage": "S05",
       "id": "imu-transport-be",
-      "state": "pending_ci",
-      "next": "Verify synthetic big-endian FIFO through IOM4 backend",
+      "state": "verified_scoped",
+      "next": "Retain scoped result; integration requires independently qualified board and physical behavior.",
       "blocker": "Physical sensor timing and identity unknown",
       "scope": "Independent isolated diagnostic only, not acceptance",
-      "pending": {
+      "evidence": {
+        "stage": "S05",
+        "id": "imu-transport-be",
         "revision": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
         "run": 47538747500,
-        "jobName": "guest (imu-transport-be)"
+        "job": 145731992582,
+        "conclusion": "success",
+        "scope": "176 synthetic big endian IOM4 FIFO checks",
+        "physicalVerified": false
+      }
+    },
+    {
+      "stage": "S02",
+      "id": "firmware-coupling-audit",
+      "state": "pending_ci",
+      "scope": "Read-only lexical candidate inventory, not comprehensive or shared-board certification",
+      "next": "Review PC-address attributes and conditional sites of both frozen models, classify firmware-specific versus hardware justified",
+      "blocker": "Address-dependent responses still require semantic review",
+      "pending": {
+        "revision": "7dbfe324b9b896d44b4be3acaa59eaee84eefe21",
+        "run": 47539126707,
+        "jobName": "guest"
       }
     }
   ]
