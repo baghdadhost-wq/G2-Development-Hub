@@ -1,0 +1,8 @@
+'use strict';
+const {test}=require('node:test'),a=require('node:assert/strict'),{validateLock,validateTasks,nextTasks,selectRun,gate,read}=require('./core.cjs');
+test('real project lock and dependency graph are valid',()=>{validateLock(read('projects.lock.json'));validateTasks(read('task-state.json'));a.deepEqual(nextTasks(read('task-state.json')).map(t=>t.id),['H002','H003','H011'])});
+test('reject mutable ref and unknown repository',()=>{let l=read('projects.lock.json');l.projects.app.revision='main';a.throws(()=>validateLock(l));l=read('projects.lock.json');l.projects.lab.repository='other/repo';a.throws(()=>validateLock(l))});
+test('reject missing dependencies and cycles',()=>{let g=read('task-state.json');g.tasks[0].depends=['H999'];a.throws(()=>validateTasks(g),/unknown dependency/);g=read('task-state.json');g.tasks[0].depends=['H001'];a.throws(()=>validateTasks(g),/cycle/)});
+test('verified work must have evidence and verified dependencies',()=>{let g=read('task-state.json');g.tasks[3].state='verified';g.tasks[3].evidence='run';a.throws(()=>validateTasks(g),/unverified dependency/)});
+test('choose latest run for exact SHA only',()=>{const runs=[{id:3,head_sha:'other',conclusion:'success'},{id:1,head_sha:'pin',conclusion:'success'},{id:2,head_sha:'pin',conclusion:'failure'}];a.equal(selectRun(runs,'pin').id,2);a.equal(selectRun(runs,'missing'),null)});
+test('gate fails closed for missing, queued or failed results',()=>{const report=run=>({projects:{lab:{workflows:[{run}]},app:{workflows:[{run:{status:'completed',conclusion:'success'}}]}}});for(const x of [null,{status:'queued'},{status:'completed',conclusion:'failure'}])a.equal(gate(report(x)),false);a.equal(gate(report({status:'completed',conclusion:'success'})),true)});

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "projects": {
+    "lab": {
+      "repository": "baghdadhost-wq/G2-Virtual-Lab",
+      "branch": "main",
+      "revision": "15ca284458a8911a11af4916f986601221c1db85",
+      "license": "MIT",
+      "workflows": [
+        "tests.yml",
+        "emulation.yml",
+        "peer-compatibility.yml"
+      ]
+    },
+    "app": {
+      "repository": "baghdadhost-wq/Faceclaw-Extended",
+      "branch": "main",
+      "revision": "4ca9565d204999e2dbec342dff626962f6ecc788",
+      "license": "GPL-3.0",
+      "workflows": [
+        "tests.yml",
+        "secret-scan.yml",
+        "extended-ios.yml"
+      ]
+    }
+  },
+  "note": "Candidate pair, NOT qualified for release. Update both pins explicitly after reviewing changes. Each peer retains its own pinned compatibility workflow."
+}

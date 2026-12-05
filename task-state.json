@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "tasks": [
+    {
+      "id": "H001",
+      "project": "hub",
+      "title": "Central orchestration and read-only exact-commit evidence",
+      "depends": [],
+      "state": "implemented"
+    },
+    {
+      "id": "H002",
+      "project": "app",
+      "title": "Fix ICU-less Android compatibility: replace Unicode property escape in textwrap",
+      "depends": [],
+      "state": "ready",
+      "source": "F006",
+      "evidence": "47507066935 / 145633692677; unicode-class regression"
+    },
+    {
+      "id": "H003",
+      "project": "app",
+      "title": "Re-run pinned Kotlin dependency resolution; diagnose Gradle plugin 2.4.20 failure if repeated",
+      "depends": [],
+      "state": "ready",
+      "source": "F003/F006",
+      "evidence": "47507066935 / 145633692666"
+    },
+    {
+      "id": "H004",
+      "project": "both",
+      "title": "Requalify fresh Kotlin and Arabic order/wrap contracts",
+      "depends": [
+        "H002",
+        "H003"
+      ],
+      "state": "pending",
+      "source": "F006/F016"
+    },
+    {
+      "id": "H005",
+      "project": "app",
+      "title": "Finish device compilation, native simulator tests and unsigned IPA",
+      "depends": [
+        "H002"
+      ],
+      "state": "pending",
+      "source": "F003/F004"
+    },
+    {
+      "id": "H006",
+      "project": "both",
+      "title": "Arabic font coverage, mark placement, contextual line shaping and bitmap parity",
+      "depends": [
+        "H004"
+      ],
+      "state": "pending",
+      "source": "F006/F007"
+    },
+    {
+      "id": "H007",
+      "project": "both",
+      "title": "Investigate per-eye routing and real firmware capabilities; model ACK/window and reconnect",
+      "depends": [
+        "H004"
+      ],
+      "state": "pending",
+      "source": "F008"
+    },
+    {
+      "id": "H008",
+      "project": "both",
+      "title": "Opt-in per-eye presentation, restoration, brightness and depth",
+      "depends": [
+        "H007"
+      ],
+      "state": "pending",
+      "source": "F009/F010"
+    },
+    {
+      "id": "H009",
+      "project": "both",
+      "title": "Slides private presenter content integration",
+      "depends": [
+        "H006",
+        "H008"
+      ],
+      "state": "pending",
+      "source": "F011"
+    },
+    {
+      "id": "H010",
+      "project": "both",
+      "title": "Local app runtime feasibility and bounded lifecycle",
+      "depends": [
+        "H008"
+      ],
+      "state": "pending",
+      "source": "F012"
+    },
+    {
+      "id": "H011",
+      "project": "app",
+      "title": "Review dependency advisories and mitigate confirmed runtime risks",
+      "depends": [],
+      "state": "ready",
+      "source": "F015"
+    },
+    {
+      "id": "H012",
+      "project": "both",
+      "title": "Capture, audio/RPC privacy controls and continued native/GATT qualification",
+      "depends": [
+        "H004"
+      ],
+      "state": "pending",
+      "source": "F013"
+    },
+    {
+      "id": "H013",
+      "project": "both",
+      "title": "Signed install, physical acceptance, stock recovery",
+      "depends": [
+        "H005",
+        "H008",
+        "H009",
+        "H010",
+        "H011",
+        "H012"
+      ],
+      "state": "blocked",
+      "source": "F005/F014"
+    },
+    {
+      "id": "H014",
+      "project": "both",
+      "title": "Two-phone remote G2 emulator for iPhone 7 Plus and iPhone 15 Pro Max",
+      "depends": [
+        "H013"
+      ],
+      "state": "deferred",
+      "note": "User explicitly deferred until core project completion. Separate design; no hardware impersonation or full firmware claim."
+    }
+  ]
+}

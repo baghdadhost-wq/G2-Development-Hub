@@ -1,0 +1,27 @@
+name: Central project status
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  status:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test scripts/core.test.cjs
+      - name: Read public peer CI evidence
+        run: node scripts/status.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: project-status
+          path: reports/
+          if-no-files-found: error
+          retention-days: 14
