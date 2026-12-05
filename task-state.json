@@ -17,15 +17,18 @@
       "state": "implemented",
       "source": "F006",
       "evidence": {
-        "appRevision": "28bc38e89bc7f559b07fd7f00b46723317d88b37",
+        "appRevision": "6c132caab013cb3683a8e577b4437b50603e58b2",
         "labRevision": "6c9f786268d3aff1a355b504e04f66e7f59ff1e4",
-        "focusedTests": "10/10 independent wrapping vectors executed from reviewed code with TS annotations removed; 2501 Unicode-16 marks in 321 ranges checked; full tsc and native regression not yet verified",
-        "appRun": 47508265977,
+        "focusedTests": "10/10 after dependency-free correction; 2501 mark count; full host CI pending",
+        "appRun": 47508461054,
         "labRuns": [
           47508134487,
           47508134474,
           47508134536
-        ]
+        ],
+        "previousRun": 47508265977,
+        "previousJob": 145637414880,
+        "previousFailure": "17 existing isolated VM fixture failures from newly introduced import"
       }
     },
     {
@@ -41,7 +44,8 @@
         "failure": "Kotlin 2.4.20 plugin artifact not resolved from Google/Maven Central/Plugin Portal",
         "retryRun": 47508265977,
         "retryJob": 145637414872,
-        "status": "in_progress; unchanged version"
+        "status": "in_progress; unchanged version",
+        "newCandidateRetryRun": 47508461054
       }
     },
     {
