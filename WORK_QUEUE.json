@@ -13,20 +13,26 @@
     "parallel": "Independent component and research lanes; serialize shared-board changes; acceptance sequential"
   },
   "checkpoint": {
-    "reviewedLab": "5d9852f30157a9f2f0f102d1307dd78f7378d297",
-    "latestLab": "ff83d72090b64a4b806763bcf32f74f7869662ea",
-    "reviewedRun": 47534040560,
+    "reviewedLab": "ff83d72090b64a4b806763bcf32f74f7869662ea",
+    "latestLab": "78da8bc97a9fd5bfe8321ad417f23f76969db11d",
+    "reviewedRun": 47536293581,
     "pendingRuns": [
-      47536293581,
-      47536293607,
-      47536293552,
-      47536293544
+      47536740878,
+      47536740990,
+      47536740962,
+      47536740873
     ],
     "acceptedStages": [
       "S00"
     ],
     "acceptanceStage": "S01",
-    "physicalParity": false
+    "physicalParity": false,
+    "reviewedRegressionRuns": [
+      47536293607,
+      47536293552,
+      47536293544
+    ],
+    "reviewedHubRun": 47536394602
   },
   "completedScoped": [
     {
@@ -108,6 +114,46 @@
       "conclusion": "success",
       "scope": "4 virtual watchdog cases",
       "physicalVerified": false
+    },
+    {
+      "stage": "S04",
+      "id": "uart2-rx",
+      "revision": "ff83d72090b64a4b806763bcf32f74f7869662ea",
+      "run": 47536293581,
+      "job": 145724383500,
+      "conclusion": "success",
+      "scope": "23 isolated UART2 clean-byte FIFO checks",
+      "physicalVerified": false
+    },
+    {
+      "stage": "S05",
+      "id": "pmic-gpio",
+      "revision": "ff83d72090b64a4b806763bcf32f74f7869662ea",
+      "run": 47536293581,
+      "job": 145724383296,
+      "conclusion": "success",
+      "scope": "162 isolated PMIC GPIO configuration checks",
+      "physicalVerified": false
+    },
+    {
+      "stage": "S06",
+      "id": "watchdog-extended",
+      "revision": "ff83d72090b64a4b806763bcf32f74f7869662ea",
+      "run": 47536293581,
+      "job": 145724383630,
+      "conclusion": "success",
+      "scope": "4 additional nominal virtual counter/divider cases",
+      "physicalVerified": false
+    },
+    {
+      "stage": "S04",
+      "id": "uart-rx",
+      "revision": "ff83d72090b64a4b806763bcf32f74f7869662ea",
+      "run": 47536293581,
+      "job": 145724383552,
+      "conclusion": "failure",
+      "scope": "Old UART0 suite expects UART2 rejection; current exact pinned controller permits interrupt-enabled UART0/2. No controller defect established",
+      "physicalVerified": false
     }
   ],
   "priorEvidence": [
@@ -176,26 +222,41 @@
       "stage": "S04",
       "id": "uart-rx",
       "state": "pending_ci",
-      "next": "Inspect failed marker retry and keep exact negative conditions",
-      "blocker": "Previous runner failure unclassified",
+      "next": "Review corrected test with UART2 positive and UART1/3, interrupts-off negative checks; no model change",
+      "blocker": "Corrected expectation still needs actual CI",
       "scope": "Independent research/diagnostic only, not acceptance",
-      "pending": {
+      "evidence": {
+        "stage": "S04",
+        "id": "uart-rx",
         "revision": "ff83d72090b64a4b806763bcf32f74f7869662ea",
         "run": 47536293581,
+        "job": 145724383552,
+        "conclusion": "failure",
+        "scope": "Old UART0 suite expects UART2 rejection; current exact pinned controller permits interrupt-enabled UART0/2. No controller defect established",
+        "physicalVerified": false
+      },
+      "pending": {
+        "revision": "78da8bc97a9fd5bfe8321ad417f23f76969db11d",
+        "run": 47536740878,
         "jobName": "guest (uart-rx)"
       }
     },
     {
       "stage": "S04",
       "id": "uart2-rx",
-      "state": "pending_ci",
-      "next": "Review isolated UART2 FIFO report",
+      "state": "verified_scoped",
+      "next": "Retain scoped evidence; proceed with dependent integration only after hardware acceptance prerequisites.",
       "blocker": "Not physical FPC evidence",
       "scope": "Independent research/diagnostic only, not acceptance",
-      "pending": {
+      "evidence": {
+        "stage": "S04",
+        "id": "uart2-rx",
         "revision": "ff83d72090b64a4b806763bcf32f74f7869662ea",
         "run": 47536293581,
-        "jobName": "guest (uart2-rx)"
+        "job": 145724383500,
+        "conclusion": "success",
+        "scope": "23 isolated UART2 clean-byte FIFO checks",
+        "physicalVerified": false
       }
     },
     {
@@ -209,14 +270,19 @@
     {
       "stage": "S05",
       "id": "pmic-gpio",
-      "state": "pending_ci",
-      "next": "Inspect GPIO configuration and rejection report",
+      "state": "verified_scoped",
+      "next": "Retain scoped evidence; proceed with dependent integration only after hardware acceptance prerequisites.",
       "blocker": "Electrical input/output and IRQ wiring unknown",
       "scope": "Independent research/diagnostic only, not acceptance",
-      "pending": {
+      "evidence": {
+        "stage": "S05",
+        "id": "pmic-gpio",
         "revision": "ff83d72090b64a4b806763bcf32f74f7869662ea",
         "run": 47536293581,
-        "jobName": "guest (pmic-gpio)"
+        "job": 145724383296,
+        "conclusion": "success",
+        "scope": "162 isolated PMIC GPIO configuration checks",
+        "physicalVerified": false
       }
     },
     {
@@ -230,14 +296,19 @@
     {
       "stage": "S06",
       "id": "watchdog-extended",
-      "state": "pending_ci",
-      "next": "Check counter and divider cases, preserve failure logs",
+      "state": "verified_scoped",
+      "next": "Retain scoped evidence; proceed with dependent integration only after hardware acceptance prerequisites.",
       "blocker": "Not measured oscillator or physical reset",
       "scope": "Independent research/diagnostic only, not acceptance",
-      "pending": {
+      "evidence": {
+        "stage": "S06",
+        "id": "watchdog-extended",
         "revision": "ff83d72090b64a4b806763bcf32f74f7869662ea",
         "run": 47536293581,
-        "jobName": "guest (watchdog-extended)"
+        "job": 145724383630,
+        "conclusion": "success",
+        "scope": "4 additional nominal virtual counter/divider cases",
+        "physicalVerified": false
       }
     },
     {
@@ -263,6 +334,58 @@
       "next": "Prepare redacted physical comparison checklist and provenance manifest",
       "blocker": "No physical device evidence yet",
       "scope": "Independent research/diagnostic only, not acceptance"
+    },
+    {
+      "stage": "S04",
+      "id": "uart-timeout",
+      "state": "pending_ci",
+      "next": "Verify opt-in UART0 nominal virtual timeout and cancellation",
+      "blocker": "Physical baud and timing unknown",
+      "scope": "Independent isolated diagnostic only, not acceptance",
+      "pending": {
+        "revision": "78da8bc97a9fd5bfe8321ad417f23f76969db11d",
+        "run": 47536740878,
+        "jobName": "guest (uart-timeout)"
+      }
+    },
+    {
+      "stage": "S05",
+      "id": "pmic-interrupt",
+      "state": "pending_ci",
+      "next": "Verify idle PMIC W1S/W1C event and enable registers",
+      "blocker": "No physical IRQ wiring",
+      "scope": "Independent isolated diagnostic only, not acceptance",
+      "pending": {
+        "revision": "78da8bc97a9fd5bfe8321ad417f23f76969db11d",
+        "run": 47536740878,
+        "jobName": "guest (pmic-interrupt)"
+      }
+    },
+    {
+      "stage": "S06",
+      "id": "watchdog-pending",
+      "state": "pending_ci",
+      "next": "Verify pending interrupt, mask, restart and software-pending semantics",
+      "blocker": "Physical clock and IRQ behavior unknown",
+      "scope": "Independent isolated diagnostic only, not acceptance",
+      "pending": {
+        "revision": "78da8bc97a9fd5bfe8321ad417f23f76969db11d",
+        "run": 47536740878,
+        "jobName": "guest (watchdog-pending)"
+      }
+    },
+    {
+      "stage": "S02",
+      "id": "watchdog-gate",
+      "state": "pending_ci",
+      "next": "Verify watchdog request gating in reset-controller fixture",
+      "blocker": "Actual reset delivery and physical gate unknown",
+      "scope": "Independent isolated diagnostic only, not acceptance",
+      "pending": {
+        "revision": "78da8bc97a9fd5bfe8321ad417f23f76969db11d",
+        "run": 47536740878,
+        "jobName": "guest (watchdog-gate)"
+      }
     }
   ]
 }

@@ -30,11 +30,13 @@ async function main(){
  report.pinnedWorkflowGate=gate(report);
  report.releaseReady=false;
  report.hardware=require('./hardware-gate.cjs').current();
+ report.workQueue=require('./work-queue.cjs').current();
  const rows=['# G2 Development Hub — exact-commit status','','Pinned workflow gate: '+(report.pinnedWorkflowGate?'PASS':'NOT QUALIFIED'),'','This is CI evidence, not signed installation or physical qualification.','','| Project | Pinned SHA | Main drift | Workflow | Result |','|---|---|---|---|---|'];
  for(const p of Object.values(projects))for(const w of p.workflows)rows.push('| '+p.repository.split('/')[1]+' | '+p.revision.slice(0,8)+' | '+(p.drift===null?'unknown':p.drift?'yes':'no')+' | '+w.file+' | '+(w.run?'['+(w.run.conclusion||w.run.status)+']('+w.run.url+')':'no exact run')+' |');
  if(evidenceErrors.length)rows.push('','## Evidence retrieval failures',...evidenceErrors.map(e=>'- '+e));
  rows.push('','## Hardware qualification','Gate: '+(report.hardware.hardwareGate?'recorded pass':'BLOCKED'),'Next stage: '+(report.hardware.nextStage||'none'),...report.hardware.stages.map(s=>'- '+s.id+' — '+s.title+': '+s.state));
  rows.push('','## Independent implementation lanes (not acceptance)',...report.hardware.parallelWork.map(l=>'- '+l.stage+' — '+l.scope+': '+l.state+' (run '+l.run+')'));
+ rows.push('','## Durable work queue (scoped evidence only)','Tasks: '+report.workQueue.tasks,'Historical successful jobs: '+report.workQueue.historicalSuccess,'Historical failed jobs: '+report.workQueue.historicalFailure,...report.workQueue.pending.map(t=>'- Pending '+t.stage+' '+t.id+' (run '+t.run+')'),...report.workQueue.ready.map(t=>'- Ready '+t.stage+' '+t.id+': '+t.next));
  rows.push('','## Eligible work',...report.next.map(t=>'- '+t.id+' — '+t.title),'','No automatic release or cross-repo writes.');
  const md=rows.join('\n')+'\n';
  fs.mkdirSync('reports',{recursive:true});fs.writeFileSync('reports/status.json',JSON.stringify(report,null,2)+'\n');fs.writeFileSync('reports/status.md',md);if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,md);

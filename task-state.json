@@ -566,7 +566,7 @@
           "changed": 9,
           "scope": "Read-only /38 touch/wake versus exact /45; startup repeated at 80,582,187 instructions with zero observed fault and guard errors. Changed references are not presumed equivalent."
         },
-        "next": "Read RESUME.md and WORK_QUEUE.json. Reconcile actual four jobs and three regression workflows at ff83d720. Advance independent ready lanes without repeating verified scoped work; no stage acceptance early. Never modify Even-G2.",
+        "next": "Review all five actual jobs at 47536740878 and queue validation. Continue independent tasks in WORK_QUEUE.json; no early acceptance, no Even-G2 writes.",
         "displayNativeCandidate": {
           "revision": "5dd8c06095a8ac9bd0661877f770740bc73bee50",
           "run": 47516706103,
@@ -1214,12 +1214,69 @@
         "parallelExpansion": {
           "revision": "ff83d72090b64a4b806763bcf32f74f7869662ea",
           "run": 47536293581,
-          "status": "queued",
+          "status": "partial",
           "jobs": [
             "uart-rx",
             "uart2-rx",
             "pmic-gpio",
             "watchdog-extended"
+          ],
+          "physicalDeviceVerified": false,
+          "passedJobs": 3,
+          "failedJobs": 1,
+          "results": [
+            {
+              "stage": "S04",
+              "id": "uart2-rx",
+              "revision": "ff83d72090b64a4b806763bcf32f74f7869662ea",
+              "run": 47536293581,
+              "job": 145724383500,
+              "conclusion": "success",
+              "scope": "23 isolated UART2 clean-byte FIFO checks",
+              "physicalVerified": false
+            },
+            {
+              "stage": "S05",
+              "id": "pmic-gpio",
+              "revision": "ff83d72090b64a4b806763bcf32f74f7869662ea",
+              "run": 47536293581,
+              "job": 145724383296,
+              "conclusion": "success",
+              "scope": "162 isolated PMIC GPIO configuration checks",
+              "physicalVerified": false
+            },
+            {
+              "stage": "S06",
+              "id": "watchdog-extended",
+              "revision": "ff83d72090b64a4b806763bcf32f74f7869662ea",
+              "run": 47536293581,
+              "job": 145724383630,
+              "conclusion": "success",
+              "scope": "4 additional nominal virtual counter/divider cases",
+              "physicalVerified": false
+            },
+            {
+              "stage": "S04",
+              "id": "uart-rx",
+              "revision": "ff83d72090b64a4b806763bcf32f74f7869662ea",
+              "run": 47536293581,
+              "job": 145724383552,
+              "conclusion": "failure",
+              "scope": "Old UART0 suite expects UART2 rejection; current exact pinned controller permits interrupt-enabled UART0/2. No controller defect established",
+              "physicalVerified": false
+            }
+          ]
+        },
+        "parallelNext": {
+          "revision": "78da8bc97a9fd5bfe8321ad417f23f76969db11d",
+          "run": 47536740878,
+          "status": "queued",
+          "jobs": [
+            "uart-rx",
+            "uart-timeout",
+            "pmic-interrupt",
+            "watchdog-pending",
+            "watchdog-gate"
           ],
           "physicalDeviceVerified": false
         }
