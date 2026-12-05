@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "policy": "Sequential hardware acceptance; later research may prepare evidence but no later stage is certified early. No feature changes to board. Unknowns block acceptance. Never auto-promote from synthetic tests. System work H020 remains locked.",
+  "policy": "User-approved parallel implementation and isolated testing across S01-S06; sequential stage acceptance remains mandatory. Later component work requires explicit scoped prerequisites; no physical or full-board claim from synthetic evidence. No new hardware features. Unknowns block acceptance. H020-H022 remain locked until hardware gate.",
   "stages": [
     {
       "id": "S00",
@@ -36,18 +36,7 @@
         "Validate CPU ISA, memory aliases, protection, capacities, MRAM/NOR controller and reset persistence against documented hardware",
         "Stock bootloader and main plus exact 38/45 guarded memory tests; boundary negative tests"
       ],
-      "pending": [
-        {
-          "revision": "9419fd7af2373d275a5105e3a0745d2ea65d34da",
-          "run": 47533405134,
-          "scope": "Conservative guest FIFO origin counts before first successful storage mutation, no payload logging; positive restored non-erased read required"
-        },
-        {
-          "revision": "9419fd7af2373d275a5105e3a0745d2ea65d34da",
-          "run": 47533405448,
-          "scope": "Combined alias/NOR/guard candidate on exact /38 and /45 main reset to touch/wake/fallback frame; not complete boot or physical proof"
-        }
-      ],
+      "pending": [],
       "depends": [
         "S00"
       ],
@@ -177,6 +166,18 @@
           "revision": "d3075fe66d90ba4c1d142bb12a4a6b6befcebee3",
           "run": 47532575948,
           "scope": "Official stock v1 both guarded boots 30/30; first guest durable writes observed 283 programs and 5675 non-erased bytes, only committed NOR transferred to fresh process; application consumption unverified"
+        },
+        {
+          "kind": "ci",
+          "revision": "9419fd7af2373d275a5105e3a0745d2ea65d34da",
+          "run": 47533405134,
+          "scope": "Restored stock guest read 61920 FIFO bytes including 3978 non-erased byte occurrences before first storage mutation; not application semantics."
+        },
+        {
+          "kind": "ci",
+          "revision": "9419fd7af2373d275a5105e3a0745d2ea65d34da",
+          "run": 47533405448,
+          "scope": "Combined alias/NOR/guard candidate passed exact /38 and /45 each 11/11 native fallback checks, identical 165888 pixels; not full boot or physical parity."
         }
       ],
       "remaining": [
@@ -287,5 +288,83 @@
         "S07"
       ]
     }
-  ]
+  ],
+  "parallelWork": {
+    "policy": "Independent component implementation and test lanes; acceptance state is separate and stays sequential. No feature changes or hardware promotion.",
+    "lanes": [
+      {
+        "stage": "S02",
+        "id": "reset",
+        "scope": "CPU reset baseline defect and reset-aware candidate",
+        "jobs": [
+          "reset-baseline",
+          "reset-aware"
+        ],
+        "state": "in_progress",
+        "dependsOnAccepted": [
+          "S00"
+        ],
+        "revision": "5d9852f30157a9f2f0f102d1307dd78f7378d297",
+        "run": 47534040560
+      },
+      {
+        "stage": "S03",
+        "id": "gpu",
+        "scope": "GPU packing and texture policies, not panel or live guest",
+        "jobs": [
+          "gpu"
+        ],
+        "state": "in_progress",
+        "dependsOnAccepted": [
+          "S00"
+        ],
+        "revision": "5d9852f30157a9f2f0f102d1307dd78f7378d297",
+        "run": 47534040560
+      },
+      {
+        "stage": "S04",
+        "id": "transport",
+        "scope": "UART TX/RX; BLE ATT and physical FPC still open",
+        "jobs": [
+          "uart",
+          "uart-rx"
+        ],
+        "state": "in_progress",
+        "dependsOnAccepted": [
+          "S00"
+        ],
+        "revision": "5d9852f30157a9f2f0f102d1307dd78f7378d297",
+        "run": 47534040560
+      },
+      {
+        "stage": "S05",
+        "id": "sensors",
+        "scope": "IMU raw FIFO 16/32 bytes, synthetic only",
+        "jobs": [
+          "imu16",
+          "imu32"
+        ],
+        "state": "in_progress",
+        "dependsOnAccepted": [
+          "S00"
+        ],
+        "revision": "5d9852f30157a9f2f0f102d1307dd78f7378d297",
+        "run": 47534040560
+      },
+      {
+        "stage": "S06",
+        "id": "timing",
+        "scope": "Watchdog virtual clock, interrupt and restart",
+        "jobs": [
+          "watchdog"
+        ],
+        "state": "in_progress",
+        "dependsOnAccepted": [
+          "S00"
+        ],
+        "revision": "5d9852f30157a9f2f0f102d1307dd78f7378d297",
+        "run": 47534040560
+      }
+    ]
+  }
 }

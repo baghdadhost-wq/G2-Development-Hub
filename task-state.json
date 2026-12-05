@@ -566,7 +566,7 @@
           "changed": 9,
           "scope": "Read-only /38 touch/wake versus exact /45; startup repeated at 80,582,187 instructions with zero observed fault and guard errors. Changed references are not presumed equivalent."
         },
-        "next": "Review independent runs 47533405134 and 47533405448 and triggered regression workflows. Preserve failures and scope. TrustZone, physical identity/timing and application semantics remain open; S02/H020 gated.",
+        "next": "Develop all independent S01-S06 lanes concurrently. Inspect all eight 47534040560 jobs and record scoped actual evidence. Keep sequential acceptance and H020 gate, TrustZone and physical evidence unresolved.",
         "displayNativeCandidate": {
           "revision": "5dd8c06095a8ac9bd0661877f770740bc73bee50",
           "run": 47516706103,
@@ -1090,14 +1090,42 @@
         "stockNorOrigin": {
           "revision": "9419fd7af2373d275a5105e3a0745d2ea65d34da",
           "run": 47533405134,
-          "status": "queued",
-          "scope": "Observation-only aggregate CPU FIFO reads before first program/erase completion; distinguish positive non-erased restored bytes from application semantics"
+          "status": "success",
+          "scope": "Observation-only aggregate CPU FIFO reads before first program/erase completion; distinguish positive non-erased restored bytes from application semantics",
+          "job": 145715423661,
+          "restoredFifoWords": 15480,
+          "restoredFifoBytes": 61920,
+          "restoredNonErasedBytes": 3978,
+          "restoredNonErasedGuestReadVerified": true,
+          "applicationDataConsumptionVerified": false
         },
         "combinedNativeDisplay": {
           "revision": "9419fd7af2373d275a5105e3a0745d2ea65d34da",
           "run": 47533405448,
+          "status": "success",
+          "scope": "Exact /38 and /45 main reset/touch/wake/fallback frame with same diagnostic two shared aliases, reserved guard and candidate NOR class; no TrustZone or full boot claim",
+          "job": 145715424498,
+          "controlChecks": 11,
+          "targetChecks": 11,
+          "pixelsCompared": 165888,
+          "frameSha256": "5bed2a24ac17aa73a627552376d35af5c27988fd57e60e12faa7c29b55403501",
+          "physicalDeviceVerified": false
+        },
+        "parallelStages": {
+          "revision": "5d9852f30157a9f2f0f102d1307dd78f7378d297",
+          "run": 47534040560,
           "status": "queued",
-          "scope": "Exact /38 and /45 main reset/touch/wake/fallback frame with same diagnostic two shared aliases, reserved guard and candidate NOR class; no TrustZone or full boot claim"
+          "jobs": [
+            "reset-baseline",
+            "reset-aware",
+            "gpu",
+            "uart",
+            "uart-rx",
+            "imu16",
+            "imu32",
+            "watchdog"
+          ],
+          "scope": "S02-S06 independent component development/testing, no acceptance promotion."
         }
       }
     },
