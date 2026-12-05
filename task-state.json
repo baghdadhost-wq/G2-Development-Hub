@@ -566,7 +566,7 @@
           "changed": 9,
           "scope": "Read-only /38 touch/wake versus exact /45; startup repeated at 80,582,187 instructions with zero observed fault and guard errors. Changed references are not presumed equivalent."
         },
-        "next": "Inspect exact strict-display run 47523899143 and negative GPIO run 47524222003. Diagnose native failures without weakening checks. Then qualify stock reserved-window and independently observed board input behavior; H016/H017 gate H020.",
+        "next": "Check GPIO correction native run; retain failed evidence and fix harness without weakening negative gate. Then qualify stock reserved-window and measured independent pin-state/board behavior; H016/H017 gate H020.",
         "displayNativeCandidate": {
           "revision": "5dd8c06095a8ac9bd0661877f770740bc73bee50",
           "run": 47516706103,
@@ -634,8 +634,15 @@
         "strictDisplay": {
           "revision": "368fe19a61d816c90ab32cdbcb74ab4a1d9b2cfd",
           "run": 47523899143,
-          "status": "in_progress",
-          "scope": "Same exact /38 and /45 native touch/wake/fallback tests with isolated reserved 64 KiB window inaccessible; require 10 prior checks plus zero extra guard access. No physical bus fault or whole-board parity claim."
+          "status": "success",
+          "scope": "Same exact /38 and /45 native touch/wake/fallback tests with isolated reserved 64 KiB window inaccessible; require 10 prior checks plus zero extra guard access. No physical bus fault or whole-board parity claim.",
+          "job": 145685993620,
+          "checksPerImage": 11,
+          "pixelsPerImage": 165888,
+          "frameSha256": "5bed2a24ac17aa73a627552376d35af5c27988fd57e60e12faa7c29b55403501",
+          "reservedGuardZero": true,
+          "fullBootVerified": false,
+          "physicalDeviceVerified": false
         },
         "gpioNegative": {
           "revision": "b5fa281deb19c5dc0851d20b18209eecb9ff6c06",
@@ -643,8 +650,15 @@
           "job": 145686996102,
           "preflightJob": 145686996282,
           "preflight": "success",
-          "status": "native in_progress",
-          "scope": "Four isolated actual synthetic M55 guest diagnostics for unknown and partial input, reset-cleared input, unsupported write. Mandatory rejection counters and no subsequent success sentinel; positive read test preserved. Not silicon fault equivalence or full-board integration."
+          "status": "failed: expected machine abort followed by host console OutOfMemoryException before evidence",
+          "scope": "Four isolated actual synthetic M55 guest diagnostics for unknown and partial input, reset-cleared input, unsupported write. Mandatory rejection counters and no subsequent success sentinel; positive read test preserved. Not silicon fault equivalence or full-board integration.",
+          "positiveReadsPassed": true
+        },
+        "gpioNegativeCorrection": {
+          "revision": "50e0fcfaaefd1cea436906a60c9df41ee24f18f8",
+          "run": 47524629282,
+          "status": "in_progress",
+          "scope": "Open stdin, Docker interactive, asynchronous StartAll and bounded paused+rejection observation; actual abort, exact counters, zero sentinel, no harness errors. No changes to guest or rejection model."
         }
       }
     },
