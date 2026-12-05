@@ -566,7 +566,7 @@
           "changed": 9,
           "scope": "Read-only /38 touch/wake versus exact /45; startup repeated at 80,582,187 instructions with zero observed fault and guard errors. Changed references are not presumed equivalent."
         },
-        "next": "Review reserved-memory native diagnostic. If access occurs, identify actual guest access and independently documented physical address semantics; never restore RAM solely to pass. Then investigate firmware-PC-conditioned peripheral behavior, memory aliases/protection and native dual-temple qualification.",
+        "next": "Inspect native GPIO test, add negative actual bus tests and qualify full board with independent pin-state evidence; qualify strict reserved-memory beyond startup, including stock boot/display. No unsupported values or firmware-specific accommodations.",
         "displayNativeCandidate": {
           "revision": "5dd8c06095a8ac9bd0661877f770740bc73bee50",
           "run": 47516706103,
@@ -600,11 +600,28 @@
           "revision": "6a09406f089c341b61d2635a4a93989df3a816aa",
           "run": 47521540205,
           "preflightRun": 47521540262,
-          "state": "pending CI",
+          "state": "success",
           "source": "Ambiq Apollo510B DS-A510B-1p1p0 June 2026 Table 4 p34",
           "address": "0x21000000",
           "removedWritableBytes": 65536,
-          "scope": "Isolated strict abort diagnostic on both exact /38 and /45, original native board and historical results unchanged. Not physical bus-fault equivalence."
+          "scope": "Isolated strict abort diagnostic on both exact /38 and /45, original native board and historical results unchanged. Not physical bus-fault equivalence.",
+          "job": 145678787610,
+          "hostTests": 13,
+          "referenceInstructions": 80457407,
+          "targetInstructions": 80582187,
+          "guardAccesses": 0,
+          "memoryViolations": 0,
+          "cfsr": 0,
+          "hfsr": 0,
+          "diagnosticBoardSha256": "468c2944228df5fbcdb8bb969b4280e9ce5f5813f343a8117c7d504104b2e073",
+          "fullBootVerified": false,
+          "physicalDeviceVerified": false
+        },
+        "gpioCandidate": {
+          "revision": "4c957edbd2782ad79af5bedac5448bd57e58f9aa",
+          "run": 47521844966,
+          "status": "pending native CI",
+          "scope": "Independent C# RD0–RD4 known-mask model, no guest-PC or read-budget dependency. Synthetic M55 probe only; physical pin states, full pin configuration, IRQ and actual temple identity unqualified."
         }
       }
     },
