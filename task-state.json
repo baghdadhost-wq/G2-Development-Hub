@@ -566,7 +566,7 @@
           "changed": 9,
           "scope": "Read-only /38 touch/wake versus exact /45; startup repeated at 80,582,187 instructions with zero observed fault and guard errors. Changed references are not presumed equivalent."
         },
-        "next": "Replace firmware-PC-conditioned hardware responses only from independently documented or measured peripheral evidence; establish fixed shared native board, validate actual two-temple memory, clocks, peripheral semantics, display, live I/O, failure/reset/recovery and physical reference comparison. No candidate-specific model changes.",
+        "next": "Review reserved-memory native diagnostic. If access occurs, identify actual guest access and independently documented physical address semantics; never restore RAM solely to pass. Then investigate firmware-PC-conditioned peripheral behavior, memory aliases/protection and native dual-temple qualification.",
         "displayNativeCandidate": {
           "revision": "5dd8c06095a8ac9bd0661877f770740bc73bee50",
           "run": 47516706103,
@@ -595,6 +595,16 @@
           "sharedBoardQualification": "blocked",
           "physicalParity": "unverified",
           "scope": "Exact upstream REPL byte identity and read-only declaration inventory; native synthetic job also passed. Not physical parity."
+        },
+        "reservedMemoryDiagnostic": {
+          "revision": "6a09406f089c341b61d2635a4a93989df3a816aa",
+          "run": 47521540205,
+          "preflightRun": 47521540262,
+          "state": "pending CI",
+          "source": "Ambiq Apollo510B DS-A510B-1p1p0 June 2026 Table 4 p34",
+          "address": "0x21000000",
+          "removedWritableBytes": 65536,
+          "scope": "Isolated strict abort diagnostic on both exact /38 and /45, original native board and historical results unchanged. Not physical bus-fault equivalence."
         }
       }
     },
