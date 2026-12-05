@@ -60,3 +60,5 @@ test('integration audit uses exact locked code and scoped evidence, no duplicate
  a.equal(new Set(audit.gaps.map(e=>e.task)).size,audit.gaps.length);
  for(const gap of audit.gaps){const task=graph.tasks.find(t=>t.id===gap.task);a.ok(task&&gap.reuse&&gap.remaining);if(task.state==='verified'){a.equal(gap.task,'H015');a.deepEqual(audit.followup.liveHostVerified,task.evidence.liveHostVerified);a.ok(task.evidence.liveHostVerified.run>0);}}
 });
+
+ test('eligible firmware-first tasks are prioritized without bypassing dependencies',()=>{const g=fixture();g.tasks[0].priority=20;g.tasks[1].priority=1;g.tasks[3].priority=2;a.deepEqual(nextTasks(g).map(t=>t.id),['H903','H900']);g.tasks[0].state='verified';g.tasks[0].evidence='actual run';a.deepEqual(nextTasks(g).map(t=>t.id),['H901','H903']);});

@@ -20,3 +20,6 @@ In Actions, **Central project status** produces a report on each main push or ma
 هذا هو مركز إدارة المشروعين. يبدأ التطوير من HANDOFF.md، وتبقى الأكواد والاختبارات الأصلية في المستودعين. لا يتم اعتماد أي إصدار قبل التحقق من نتائج فعلية للإصدار المحدد.
 ## Integration audit
 Read [INTEGRATION_AUDIT.md](INTEGRATION_AUDIT.md) and [integration-audit.json](integration-audit.json) for scoped verified work, evidence and gaps. Unified pinned qualification also runs on changes to lock, audit manifest or workflow. It requires the separate dependency audit workflow to be green (not zero vulnerabilities). Exact audited code pins intentionally precede documentation-only peer commits.
+
+## Primary firmware goal
+[FIRMWARE_GOAL.md](FIRMWARE_GOAL.md) is the acceptance contract and current priority; native exact candidate execution comes before companion-only feature expansion.

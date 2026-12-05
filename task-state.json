@@ -241,7 +241,8 @@
           "fontAndLicenseIncluded": true,
           "scope": "native simulator tests, unsigned device build and validated IPA archive; no signed install, real glasses or optical proof"
         }
-      }
+      },
+      "priority": 90
     },
     {
       "id": "H007",
@@ -288,7 +289,8 @@
           "scope": "6 production window outcomes exported; synthetic direct GlassesSessionCore ingress regression rejects wrong arm and accepts relayed opposite logical lens; ordered head blocks tails; tests authored, fresh Kotlin pending",
           "freshRun": 47511830466
         }
-      }
+      },
+      "priority": 90
     },
     {
       "id": "H008",
@@ -298,7 +300,8 @@
         "H007"
       ],
       "state": "pending",
-      "source": "F009/F010"
+      "source": "F009/F010",
+      "priority": 90
     },
     {
       "id": "H009",
@@ -309,7 +312,8 @@
         "H008"
       ],
       "state": "pending",
-      "source": "F011"
+      "source": "F011",
+      "priority": 90
     },
     {
       "id": "H010",
@@ -319,7 +323,8 @@
         "H008"
       ],
       "state": "pending",
-      "source": "F012"
+      "source": "F012",
+      "priority": 90
     },
     {
       "id": "H011",
@@ -385,7 +390,8 @@
         },
         "latestAuditRun": 47511830462,
         "latestAuditConclusion": "success (evidence workflow, not zero advisories)"
-      }
+      },
+      "priority": 90
     },
     {
       "id": "H012",
@@ -404,7 +410,8 @@
           "scope": "existing explicit full/crop companion PNG, locked/inactive guard, native snapshot dimensions and host regressions; old lab overlay already migrated"
         },
         "remaining": "device share UI, audio/RPC privacy, physical capture and native transport"
-      }
+      },
+      "priority": 90
     },
     {
       "id": "H013",
@@ -416,7 +423,8 @@
         "H009",
         "H010",
         "H011",
-        "H012"
+        "H012",
+        "H022"
       ],
       "state": "blocked",
       "source": "F005/F014"
@@ -470,9 +478,10 @@
       "project": "lab",
       "title": "Live pinned Renode/Blackwall firmware-to-display bridge",
       "depends": [
-        "H004"
+        "H004",
+        "H019"
       ],
-      "state": "ready",
+      "state": "pending",
       "note": "Reuse verified offline native-frame interchange and pinned scenarios. Inspect supported execution/transport APIs; prove bounded live bidirectional exchange, reset and fresh framebuffer provenance. Not another snapshot importer.",
       "evidence": {
         "labRevision": "f4e08d69038e97b3926c60ec5e1dc2fe82654f71",
@@ -496,17 +505,19 @@
         "singleProcess": true,
         "scope": "actual Renode ARM64 interactive synthetic Cortex-M55 monitor proof; dependent bidirectional requests with guest computation. No original firmware, live framebuffer or real ATT backend in this path.",
         "next": "reuse pinned Blackwall native ATT ingress and pause/provenance interfaces; live real firmware frame + reset/control qualification still open. H017 dependency unchanged."
-      }
+      },
+      "priority": 20
     },
     {
       "id": "H017",
       "project": "lab",
       "title": "Qualify missing peripheral/resource models and bounded custom boot",
       "depends": [
-        "H016"
+        "H019"
       ],
       "state": "pending",
-      "note": "Reuse verified stock normal/rejection and Faceclaw/38 main-reset scopes; identify required peripheral gaps from execution evidence. No arbitrary firmware or whole-device claim."
+      "note": "Reuse verified stock normal/rejection and Faceclaw/38 main-reset scopes; identify required peripheral gaps from execution evidence. No arbitrary firmware or whole-device claim.",
+      "priority": 15
     },
     {
       "id": "H018",
@@ -516,7 +527,60 @@
         "H015"
       ],
       "state": "ready",
-      "note": "Reuse verified persistent host endpoint and Kotlin seam; fault injection during live session, bounded dropped/corrupt ACK, reconnect/rebuild and subscription/characteristic coverage. Stock/auth/control fixtures must remain explicit; no production bypass or BLE impersonation."
+      "note": "Reuse verified persistent host endpoint and Kotlin seam; fault injection during live session, bounded dropped/corrupt ACK, reconnect/rebuild and subscription/characteristic coverage. Stock/auth/control fixtures must remain explicit; no production bypass or BLE impersonation.",
+      "priority": 80
+    },
+    {
+      "id": "H019",
+      "project": "lab",
+      "title": "Qualify actual app-required Faceclaw/45 ARM firmware on the reviewed native startup model",
+      "depends": [],
+      "state": "ready",
+      "priority": 1,
+      "evidence": {
+        "labRevision": "142fe51a45721ba7b38ce743cf7078999b590109",
+        "appRevision": "35821573380445408b1bd51b4cb47ddf9a6a0ae5",
+        "g2flashRevision": "f6fdd42389563af9954c4e5321cdeaa02d9ff286",
+        "scope": "new target-firmware workflow reconstructs exact 45 and compares 38 anchors, actual mapped main hash and startup hold; actual CI pending"
+      },
+      "note": "Do not treat Faceclaw/38 or synthetic host tests as the target firmware. Diagnose incompatible anchors/guard failures, qualify native startup without forced PC or bypassing checks."
+    },
+    {
+      "id": "H020",
+      "project": "both",
+      "title": "Build reproducible actual custom firmware for user-approved features, retain exact source and image identity",
+      "depends": [
+        "H019",
+        "H017"
+      ],
+      "state": "pending",
+      "priority": 25,
+      "note": "Current user repo has companion additions, not a completed novel firmware image. Build separate reviewed firmware source/patch layer with immutable upstream and exact manifest; identify on-device vs companion features. Never publish proprietary images or signing secrets."
+    },
+    {
+      "id": "H021",
+      "project": "both",
+      "title": "Execute exact custom candidate in native emulator and qualify boot/display/input/runtime features",
+      "depends": [
+        "H016",
+        "H017",
+        "H020"
+      ],
+      "state": "pending",
+      "priority": 5,
+      "note": "Actual firmware binary, original guest execution, real feature-specific assertions plus negative controls, persistent virtual input/transport and native framebuffer provenance. Synthetic UI or host tests alone do not pass. Bootloader path and reset faults separately identified."
+    },
+    {
+      "id": "H022",
+      "project": "lab",
+      "title": "Verify virtual update/restart/recovery and stock restoration for exact custom candidate",
+      "depends": [
+        "H021"
+      ],
+      "state": "pending",
+      "priority": 10,
+      "note": "Qualify virtual bootloader/update and interruption/restore with exact candidate and stock images, preserving checks. Physical safety separately blocked; no flash from CI."
     }
-  ]
+  ],
+  "primaryGoal": "Execute the exact modified G2 firmware binary intended for the glasses in a native virtual board and test its real features, errors, resets and recovery before any physical installation. Companion/behavioral tests are supporting only."
 }

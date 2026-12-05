@@ -14,7 +14,7 @@ function validateTasks(graph){
  for(const t of map.values()){walk(t.id,new Set());if(t.state==='verified'&&(!t.evidence||!t.depends.every(d=>map.get(d).state==='verified')))throw Error('unverified dependency/evidence '+t.id)}
  return graph;
 }
-function nextTasks(graph){validateTasks(graph);const done=new Set(graph.tasks.filter(t=>t.state==='verified').map(t=>t.id));return graph.tasks.filter(t=>['ready','pending'].includes(t.state)&&t.depends.every(d=>done.has(d)))}
+function nextTasks(graph){validateTasks(graph);const done=new Set(graph.tasks.filter(t=>t.state==='verified').map(t=>t.id));return graph.tasks.filter(t=>['ready','pending'].includes(t.state)&&t.depends.every(d=>done.has(d))).sort((a,b)=>(a.priority??100)-(b.priority??100))}
 function selectRun(runs,sha){return runs.filter(r=>r.head_sha===sha).sort((a,b)=>b.id-a.id||b.run_attempt-a.run_attempt)[0]||null}
 function selectWorkflowRun(runs,sha,file){return selectRun(runs.filter(r=>r.path==='.github/workflows/'+file),sha)}
 function gate(report){
