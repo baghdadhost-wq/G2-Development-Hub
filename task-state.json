@@ -566,7 +566,7 @@
           "changed": 9,
           "scope": "Read-only /38 touch/wake versus exact /45; startup repeated at 80,582,187 instructions with zero observed fault and guard errors. Changed references are not presumed equivalent."
         },
-        "next": "Inspect native GPIO test, add negative actual bus tests and qualify full board with independent pin-state evidence; qualify strict reserved-memory beyond startup, including stock boot/display. No unsupported values or firmware-specific accommodations.",
+        "next": "Check strict-display actual CI; diagnose real access or missing guard evidence without weakening tests. Continue independent GPIO negative tests, stock reserved-window and version-independent peripheral qualification. Do not start H020 until emulator hardware gate verified.",
         "displayNativeCandidate": {
           "revision": "5dd8c06095a8ac9bd0661877f770740bc73bee50",
           "run": 47516706103,
@@ -630,6 +630,12 @@
           "hfsr": 0,
           "originalFirmwareTested": false,
           "physicalDeviceVerified": false
+        },
+        "strictDisplay": {
+          "revision": "368fe19a61d816c90ab32cdbcb74ab4a1d9b2cfd",
+          "run": 47523899143,
+          "status": "in_progress",
+          "scope": "Same exact /38 and /45 native touch/wake/fallback tests with isolated reserved 64 KiB window inaccessible; require 10 prior checks plus zero extra guard access. No physical bus fault or whole-board parity claim."
         }
       }
     },
