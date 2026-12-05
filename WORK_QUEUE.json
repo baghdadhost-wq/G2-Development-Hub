@@ -1,0 +1,268 @@
+{
+  "schema": 1,
+  "policy": {
+    "writable": [
+      "baghdadhost-wq/G2-Virtual-Lab",
+      "baghdadhost-wq/G2-Development-Hub",
+      "baghdadhost-wq/Faceclaw-Extended"
+    ],
+    "forbidden": [
+      "baghdadhost-wq/Even-G2"
+    ],
+    "systemWork": "H020-H022 gated by hardware acceptance",
+    "parallel": "Independent component and research lanes; serialize shared-board changes; acceptance sequential"
+  },
+  "checkpoint": {
+    "reviewedLab": "5d9852f30157a9f2f0f102d1307dd78f7378d297",
+    "latestLab": "ff83d72090b64a4b806763bcf32f74f7869662ea",
+    "reviewedRun": 47534040560,
+    "pendingRuns": [
+      47536293581,
+      47536293607,
+      47536293552,
+      47536293544
+    ],
+    "acceptedStages": [
+      "S00"
+    ],
+    "acceptanceStage": "S01",
+    "physicalParity": false
+  },
+  "completedScoped": [
+    {
+      "stage": "S02",
+      "id": "reset-baseline",
+      "revision": "5d9852f30157a9f2f0f102d1307dd78f7378d297",
+      "run": 47534040560,
+      "job": 145717378941,
+      "conclusion": "success",
+      "scope": "7 baseline cases; reproduced cached BASEPRI defect; 11 checks",
+      "physicalVerified": false
+    },
+    {
+      "stage": "S02",
+      "id": "reset-aware",
+      "revision": "5d9852f30157a9f2f0f102d1307dd78f7378d297",
+      "run": 47534040560,
+      "job": 145717378816,
+      "conclusion": "success",
+      "scope": "7 candidate cases; 12 checks; isolated reset only",
+      "physicalVerified": false
+    },
+    {
+      "stage": "S03",
+      "id": "gpu",
+      "revision": "5d9852f30157a9f2f0f102d1307dd78f7378d297",
+      "run": 47534040560,
+      "job": 145717378835,
+      "conclusion": "success",
+      "scope": "1539 packing and 459 texture assertions; no live rendering",
+      "physicalVerified": false
+    },
+    {
+      "stage": "S04",
+      "id": "uart",
+      "revision": "5d9852f30157a9f2f0f102d1307dd78f7378d297",
+      "run": 47534040560,
+      "job": 145717378611,
+      "conclusion": "success",
+      "scope": "117 isolated UART checks, not FPC/BLE",
+      "physicalVerified": false
+    },
+    {
+      "stage": "S04",
+      "id": "uart-rx",
+      "revision": "5d9852f30157a9f2f0f102d1307dd78f7378d297",
+      "run": 47534040560,
+      "job": 145717378944,
+      "conclusion": "failure",
+      "scope": "Missing expected marker; root cause unknown",
+      "physicalVerified": false
+    },
+    {
+      "stage": "S05",
+      "id": "imu16",
+      "revision": "5d9852f30157a9f2f0f102d1307dd78f7378d297",
+      "run": 47534040560,
+      "job": 145717378919,
+      "conclusion": "success",
+      "scope": "228 isolated FIFO assertions",
+      "physicalVerified": false
+    },
+    {
+      "stage": "S05",
+      "id": "imu32",
+      "revision": "5d9852f30157a9f2f0f102d1307dd78f7378d297",
+      "run": 47534040560,
+      "job": 145717379097,
+      "conclusion": "success",
+      "scope": "70 isolated FIFO assertions",
+      "physicalVerified": false
+    },
+    {
+      "stage": "S06",
+      "id": "watchdog",
+      "revision": "5d9852f30157a9f2f0f102d1307dd78f7378d297",
+      "run": 47534040560,
+      "job": 145717378878,
+      "conclusion": "success",
+      "scope": "4 virtual watchdog cases",
+      "physicalVerified": false
+    }
+  ],
+  "priorEvidence": [
+    "HARDWARE_STAGES.json",
+    "task-state.json",
+    "G2-Virtual-Lab:emulation/evidence.json"
+  ],
+  "tasks": [
+    {
+      "stage": "S01",
+      "id": "trustzone",
+      "state": "ready",
+      "next": "Investigate documented security attribution and isolated positive/negative access; no assumed security mode",
+      "blocker": "Exact G2 security configuration remains unknown",
+      "scope": "Independent research/diagnostic only, not acceptance"
+    },
+    {
+      "stage": "S01",
+      "id": "physical-memory",
+      "state": "blocked",
+      "next": "Collect authorized device identification and memory/clock observations",
+      "blocker": "Physical measurements unavailable",
+      "scope": "Independent research/diagnostic only, not acceptance"
+    },
+    {
+      "stage": "S01",
+      "id": "storage-semantics",
+      "state": "ready",
+      "next": "Trace restored record consumption at application boundary without payload logging",
+      "blocker": "Restored byte reads proven, application semantics unverified",
+      "scope": "Independent research/diagnostic only, not acceptance"
+    },
+    {
+      "stage": "S02",
+      "id": "reset",
+      "state": "ready",
+      "next": "Compare reset-aware candidate against frozen stock reset behavior, no promotion",
+      "blocker": "Shared board and actual reset semantics unknown",
+      "scope": "Independent research/diagnostic only, not acceptance"
+    },
+    {
+      "stage": "S02",
+      "id": "board",
+      "state": "ready",
+      "next": "Inventory PC-conditioned behavior and independent component contracts",
+      "blocker": "Cannot promote firmware-specific profiles",
+      "scope": "Independent research/diagnostic only, not acceptance"
+    },
+    {
+      "stage": "S03",
+      "id": "gpu-live",
+      "state": "ready",
+      "next": "Qualify isolated command execution with bounded memory and actual guest submission",
+      "blocker": "Functional packing and textures only proven",
+      "scope": "Independent research/diagnostic only, not acceptance"
+    },
+    {
+      "stage": "S03",
+      "id": "panel",
+      "state": "ready",
+      "next": "Separate optical geometry from SDK canvas and investigate both-panel frame provenance",
+      "blocker": "Physical interface and panel timing unavailable",
+      "scope": "Independent research/diagnostic only, not acceptance"
+    },
+    {
+      "stage": "S04",
+      "id": "uart-rx",
+      "state": "pending_ci",
+      "next": "Inspect failed marker retry and keep exact negative conditions",
+      "blocker": "Previous runner failure unclassified",
+      "scope": "Independent research/diagnostic only, not acceptance",
+      "pending": {
+        "revision": "ff83d72090b64a4b806763bcf32f74f7869662ea",
+        "run": 47536293581,
+        "jobName": "guest (uart-rx)"
+      }
+    },
+    {
+      "stage": "S04",
+      "id": "uart2-rx",
+      "state": "pending_ci",
+      "next": "Review isolated UART2 FIFO report",
+      "blocker": "Not physical FPC evidence",
+      "scope": "Independent research/diagnostic only, not acceptance",
+      "pending": {
+        "revision": "ff83d72090b64a4b806763bcf32f74f7869662ea",
+        "run": 47536293581,
+        "jobName": "guest (uart2-rx)"
+      }
+    },
+    {
+      "stage": "S04",
+      "id": "ble-fpc",
+      "state": "ready",
+      "next": "Research native ATT bridge and explicit FPC interface contracts; no synthetic ACK",
+      "blocker": "Real wiring and BLE controller traces missing",
+      "scope": "Independent research/diagnostic only, not acceptance"
+    },
+    {
+      "stage": "S05",
+      "id": "pmic-gpio",
+      "state": "pending_ci",
+      "next": "Inspect GPIO configuration and rejection report",
+      "blocker": "Electrical input/output and IRQ wiring unknown",
+      "scope": "Independent research/diagnostic only, not acceptance",
+      "pending": {
+        "revision": "ff83d72090b64a4b806763bcf32f74f7869662ea",
+        "run": 47536293581,
+        "jobName": "guest (pmic-gpio)"
+      }
+    },
+    {
+      "stage": "S05",
+      "id": "imu-touch",
+      "state": "ready",
+      "next": "Investigate IOM sensor integration and explicit touch/IMU observations",
+      "blocker": "FIFO unit success not sensor or wiring proof",
+      "scope": "Independent research/diagnostic only, not acceptance"
+    },
+    {
+      "stage": "S06",
+      "id": "watchdog-extended",
+      "state": "pending_ci",
+      "next": "Check counter and divider cases, preserve failure logs",
+      "blocker": "Not measured oscillator or physical reset",
+      "scope": "Independent research/diagnostic only, not acceptance",
+      "pending": {
+        "revision": "ff83d72090b64a4b806763bcf32f74f7869662ea",
+        "run": 47536293581,
+        "jobName": "guest (watchdog-extended)"
+      }
+    },
+    {
+      "stage": "S06",
+      "id": "power",
+      "state": "ready",
+      "next": "Research bounded sleep/wake, power states and battery observations",
+      "blocker": "Physical charging and power traces unavailable",
+      "scope": "Independent research/diagnostic only, not acceptance"
+    },
+    {
+      "stage": "S07",
+      "id": "stock-recovery-prep",
+      "state": "ready",
+      "next": "Prepare isolated update/recovery evidence checklist and exact image integrity tests",
+      "blocker": "Full shared-board acceptance remains gated",
+      "scope": "Independent research/diagnostic only, not acceptance"
+    },
+    {
+      "stage": "S08",
+      "id": "physical-prep",
+      "state": "ready",
+      "next": "Prepare redacted physical comparison checklist and provenance manifest",
+      "blocker": "No physical device evidence yet",
+      "scope": "Independent research/diagnostic only, not acceptance"
+    }
+  ]
+}

@@ -300,12 +300,34 @@
           "reset-baseline",
           "reset-aware"
         ],
-        "state": "in_progress",
+        "state": "tested",
         "dependsOnAccepted": [
           "S00"
         ],
         "revision": "5d9852f30157a9f2f0f102d1307dd78f7378d297",
-        "run": 47534040560
+        "run": 47534040560,
+        "evidence": [
+          {
+            "stage": "S02",
+            "id": "reset-baseline",
+            "revision": "5d9852f30157a9f2f0f102d1307dd78f7378d297",
+            "run": 47534040560,
+            "job": 145717378941,
+            "conclusion": "success",
+            "scope": "7 baseline cases; reproduced cached BASEPRI defect; 11 checks",
+            "physicalVerified": false
+          },
+          {
+            "stage": "S02",
+            "id": "reset-aware",
+            "revision": "5d9852f30157a9f2f0f102d1307dd78f7378d297",
+            "run": 47534040560,
+            "job": 145717378816,
+            "conclusion": "success",
+            "scope": "7 candidate cases; 12 checks; isolated reset only",
+            "physicalVerified": false
+          }
+        ]
       },
       {
         "stage": "S03",
@@ -314,56 +336,123 @@
         "jobs": [
           "gpu"
         ],
-        "state": "in_progress",
+        "state": "tested",
         "dependsOnAccepted": [
           "S00"
         ],
         "revision": "5d9852f30157a9f2f0f102d1307dd78f7378d297",
-        "run": 47534040560
+        "run": 47534040560,
+        "evidence": [
+          {
+            "stage": "S03",
+            "id": "gpu",
+            "revision": "5d9852f30157a9f2f0f102d1307dd78f7378d297",
+            "run": 47534040560,
+            "job": 145717378835,
+            "conclusion": "success",
+            "scope": "1539 packing and 459 texture assertions; no live rendering",
+            "physicalVerified": false
+          }
+        ]
       },
       {
         "stage": "S04",
         "id": "transport",
         "scope": "UART TX/RX; BLE ATT and physical FPC still open",
         "jobs": [
-          "uart",
-          "uart-rx"
+          "uart-rx",
+          "uart2-rx"
         ],
         "state": "in_progress",
         "dependsOnAccepted": [
           "S00"
         ],
-        "revision": "5d9852f30157a9f2f0f102d1307dd78f7378d297",
-        "run": 47534040560
+        "revision": "ff83d72090b64a4b806763bcf32f74f7869662ea",
+        "run": 47536293581,
+        "evidence": [
+          {
+            "stage": "S04",
+            "id": "uart",
+            "revision": "5d9852f30157a9f2f0f102d1307dd78f7378d297",
+            "run": 47534040560,
+            "job": 145717378611,
+            "conclusion": "success",
+            "scope": "117 isolated UART checks, not FPC/BLE",
+            "physicalVerified": false
+          },
+          {
+            "stage": "S04",
+            "id": "uart-rx",
+            "revision": "5d9852f30157a9f2f0f102d1307dd78f7378d297",
+            "run": 47534040560,
+            "job": 145717378944,
+            "conclusion": "failure",
+            "scope": "Missing expected marker; root cause unknown",
+            "physicalVerified": false
+          }
+        ]
       },
       {
         "stage": "S05",
         "id": "sensors",
         "scope": "IMU raw FIFO 16/32 bytes, synthetic only",
         "jobs": [
-          "imu16",
-          "imu32"
+          "pmic-gpio"
         ],
         "state": "in_progress",
         "dependsOnAccepted": [
           "S00"
         ],
-        "revision": "5d9852f30157a9f2f0f102d1307dd78f7378d297",
-        "run": 47534040560
+        "revision": "ff83d72090b64a4b806763bcf32f74f7869662ea",
+        "run": 47536293581,
+        "evidence": [
+          {
+            "stage": "S05",
+            "id": "imu16",
+            "revision": "5d9852f30157a9f2f0f102d1307dd78f7378d297",
+            "run": 47534040560,
+            "job": 145717378919,
+            "conclusion": "success",
+            "scope": "228 isolated FIFO assertions",
+            "physicalVerified": false
+          },
+          {
+            "stage": "S05",
+            "id": "imu32",
+            "revision": "5d9852f30157a9f2f0f102d1307dd78f7378d297",
+            "run": 47534040560,
+            "job": 145717379097,
+            "conclusion": "success",
+            "scope": "70 isolated FIFO assertions",
+            "physicalVerified": false
+          }
+        ]
       },
       {
         "stage": "S06",
         "id": "timing",
         "scope": "Watchdog virtual clock, interrupt and restart",
         "jobs": [
-          "watchdog"
+          "watchdog-extended"
         ],
         "state": "in_progress",
         "dependsOnAccepted": [
           "S00"
         ],
-        "revision": "5d9852f30157a9f2f0f102d1307dd78f7378d297",
-        "run": 47534040560
+        "revision": "ff83d72090b64a4b806763bcf32f74f7869662ea",
+        "run": 47536293581,
+        "evidence": [
+          {
+            "stage": "S06",
+            "id": "watchdog",
+            "revision": "5d9852f30157a9f2f0f102d1307dd78f7378d297",
+            "run": 47534040560,
+            "job": 145717378878,
+            "conclusion": "success",
+            "scope": "4 virtual watchdog cases",
+            "physicalVerified": false
+          }
+        ]
       }
     ]
   }
