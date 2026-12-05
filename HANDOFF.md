@@ -115,3 +115,6 @@ Actual NOR 47526569224 / 145694318866 passed 37 managed-component tests, identic
 
 ## S01 architectural smoke verified; MPU access-permission diagnostic
 Actual architecture 47526859034 / 145695216868 passed M55 and M4F negative with exact mailboxes, LLVM 18.1.3 and ELF SHA recorded. All four workflows green. Lab 522480346ce180cce6205540ff57d42bae91af44 adds native guest-configured read-write/read-only MPU test, requires real MemManage exception, CFSR/MMFAR and unchanged target; run 47527136822 queued. This is isolated architectural diagnostic, no actual board or firmware modifications. S01 remains active; fresh-process storage, full controller, timing and physical identity still open.
+
+## S01 MPU data permissions verified; XN diagnostic queued
+Actual 47527136822 / 145696090747 passed both data cases, RO MemManage exception 4, CFSR 0x82, MMFAR 0x20001000 and unchanged target; RW control wrote expected value. All four workflows green. Lab 342c6f1ee29aa0859144a536efa9d2557af6b4a7 extends the same runner with execute-allowed and execute-never synthetic cases, requiring true IACCVIOL and no function result in XN, unchanged code. Run 47527385531 queued. No hardware or system change, S01 remains active.

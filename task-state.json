@@ -566,7 +566,7 @@
           "changed": 9,
           "scope": "Read-only /38 touch/wake versus exact /45; startup repeated at 80,582,187 instructions with zero observed fault and guard errors. Changed references are not presumed equivalent."
         },
-        "next": "S01: check 47527136822; record engine limitations honestly if MPU permissions are not enforced. Investigate fresh-process persistence and guest controller paths. Keep S02 and H020 gated.",
+        "next": "S01: inspect 47527385531 actual logs; qualify remaining MPU privilege/region constraints and actual storage controller/fresh-process persistence. Do not relax failed evidence or alter hardware. Keep S02 and H020 gated.",
         "displayNativeCandidate": {
           "revision": "5dd8c06095a8ac9bd0661877f770740bc73bee50",
           "run": 47516706103,
@@ -754,8 +754,21 @@
         "mpuPermission": {
           "revision": "522480346ce180cce6205540ff57d42bae91af44",
           "run": 47527136822,
+          "status": "success",
+          "scope": "Guest-configured ARMv8-M MPU read-write and read-only 32-byte regions; expected MemManage, CFSR/MMFAR, exact unchanged memory; no host state edits or physical proof",
+          "job": 145696090747,
+          "cases": 2,
+          "readOnlyFault": 4,
+          "cfsr": 130,
+          "mmfar": "0x20001000",
+          "readOnlyTargetUnchanged": true,
+          "physicalDeviceVerified": false
+        },
+        "mpuExecute": {
+          "revision": "342c6f1ee29aa0859144a536efa9d2557af6b4a7",
+          "run": 47527385531,
           "status": "queued",
-          "scope": "Guest-configured ARMv8-M MPU read-write and read-only 32-byte regions; expected MemManage, CFSR/MMFAR, exact unchanged memory; no host state edits or physical proof"
+          "scope": "Guest-configured MPU XN and executable control, same Thumb function and unchanged code, actual MemManage IACCVIOL, both prior data cases retained"
         }
       }
     },

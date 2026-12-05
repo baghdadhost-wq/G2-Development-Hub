@@ -38,9 +38,9 @@
       ],
       "pending": [
         {
-          "revision": "522480346ce180cce6205540ff57d42bae91af44",
-          "run": 47527136822,
-          "scope": "Positive writable region and negative read-only MPU access fault with unchanged memory"
+          "revision": "342c6f1ee29aa0859144a536efa9d2557af6b4a7",
+          "run": 47527385531,
+          "scope": "Retain both MPU data cases and add execute-allowed/XN comparison with actual IACCVIOL"
         }
       ],
       "depends": [
@@ -76,6 +76,12 @@
           "revision": "b2185a51aaa0a52e87bec4da9db7f4f635b78eca",
           "run": 47526859034,
           "scope": "Synthetic M55 architectural smoke and negative M4F control passed, MPU enable/disable only"
+        },
+        {
+          "kind": "ci",
+          "revision": "522480346ce180cce6205540ff57d42bae91af44",
+          "run": 47527136822,
+          "scope": "Synthetic privileged MPU data permission control and actual MemManage fault: read-only store denied and target unchanged; not full MPU or silicon qualification"
         }
       ],
       "remaining": [
