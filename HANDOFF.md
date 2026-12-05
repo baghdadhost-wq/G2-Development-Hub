@@ -88,3 +88,6 @@ GPIO native candidate verified at exact lab 4c957edbd2782ad79af5bedac5448bd57e58
 
 ## Strict reserved memory display qualification
 Lab 368fe19a61d816c90ab32cdbcb74ab4a1d9b2cfd adds an isolated strict-display path on both exact /38 and /45, retaining all ten previous display checks and requiring the explicit extra reserved-window guard counter to equal zero. Actual run 47523899143 in progress at checkpoint. H017 not verified; H020 remains gated on H016/H017. Native board baseline and system unchanged. Continue hardware-only work.
+
+## GPIO negative native diagnostics
+Lab b5fa281deb19c5dc0851d20b18209eecb9ff6c06 adds four isolated synthetic guest rejection cases (unknown/partial/reset-cleared inputs and write), exact rejection counters, execution and absence of success sentinel. Actual preflight job 145686996282 passed; native 145686996102 in progress, run 47524222003. Previous strict-display 47523899143 still running; startup requalification 47523899134 and reserved startup 47523899106 passed. No system, full-board or physical modification; H020 remains blocked pending H016/H017.
