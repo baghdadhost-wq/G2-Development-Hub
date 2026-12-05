@@ -15,7 +15,7 @@
     "app": {
       "repository": "baghdadhost-wq/Faceclaw-Extended",
       "branch": "main",
-      "revision": "ae70fb1171b04e3bc197d68b4a49311ed08837f4",
+      "revision": "42e007d09b6f367643d1914d1d8a93d9f1c333ba",
       "license": "GPL-3.0",
       "workflows": [
         "tests.yml",

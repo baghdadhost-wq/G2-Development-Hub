@@ -105,7 +105,7 @@
         "deviceBuild": "passed",
         "simulatorTests": "failed compiling JVM-only toSortedMap in commonTest",
         "fix": "entries.sortedBy { it.key }",
-        "newRun": 47509781913,
+        "newRun": 47510008460,
         "previousRetryRun": 47509505571
       }
     },
@@ -182,7 +182,7 @@
       "source": "F015",
       "evidence": {
         "run": 47508831854,
-        "artifact": 15928260420,
+        "artifact": 15928147182,
         "revision": "caa43939ef77a3524d04cfee1508a14eac9371df",
         "app": {
           "all": 20,
@@ -201,11 +201,22 @@
           "cross-spawn (critical, dev)"
         ],
         "candidateRun": 47509781988,
-        "status": "reconstructed targeted candidate plus npm ci and audits pending; no lock update yet",
+        "status": "Exact candidate lock adopted; full post-merge tests and audit pending; remaining dev advisories open",
         "previousCandidateRun": 47509505559,
         "previousCandidateJob": 145641390283,
         "previousCandidateFailure": "unrelated npm optional metadata normalization; rejected, original lock unchanged",
-        "appRevision": "ae70fb1171b04e3bc197d68b4a49311ed08837f4"
+        "appRevision": "42e007d09b6f367643d1914d1d8a93d9f1c333ba",
+        "remediationRun": 47509781988,
+        "remediationJob": 145642255363,
+        "lockGitBlob": "6788d0c6358cc7294cf7be58beb90371af41af5f",
+        "remediation": {
+          "sourceMapJs": "1.2.1 -> 1.3.0",
+          "crossSpawn": "7.0.6 -> 7.1.2",
+          "candidateAll": 18,
+          "candidateProduction": 0,
+          "candidateCritical": 0
+        },
+        "postMergeAudit": 47510008482
       }
     },
     {
