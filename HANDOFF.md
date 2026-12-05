@@ -169,3 +169,6 @@ Actual 47537978192 and 47537978343: threshold 27, watchdog negative 3, ring life
 
 ## Native UART execution and shared-board coupling checkpoint
 Actual 47538747500: IMU endian transfer 176+176 and isolated recovery power 24 passed. Three guest UART jobs failed zero entries/TX/mailbox; load and machine start/pause observed, no instruction witness, root cause unknown. Lab 7dbfe324b9b896d44b4be3acaa59eaee84eefe21 replaces wall-clock sleep with bounded 10ms virtual RunFor and adds strict CPU execution/fault/guard gate; 47539126740 three retry jobs pending. 47539126707 read-only lexical inventory of frozen stock and faceclaw PC-dependent attributes/conditions; no shared-board certification. 30 tracked tasks and 27 historical results. Prior three regressions and hub 47538856137 green. No Even-G2, Faceclaw or hardware/firmware modifications.
+
+
+Latest checkpoint: Lab 39c73f3fc40cfa19e9d234f071263d37dfe3a491; reviewed 7dbfe324b9b896d44b4be3acaa59eaee84eefe21: 47539126740 UART1/2/3 failed after 100000 guest instructions each, no CFSR/HFSR/guard errors, no IRQ/TX; 47539126707 coupling inventory passed (lexical only). Regression runs 47539126656/649/627 all jobs passed. New isolated UART state diagnostic committed; CI run ID not yet visible at checkpoint, discover exact revision before marking pending/success. No physical qualification or production board changes.

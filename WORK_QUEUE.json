@@ -13,16 +13,10 @@
     "parallel": "Independent component and research lanes; serialize shared-board changes; acceptance sequential"
   },
   "checkpoint": {
-    "reviewedLab": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
-    "latestLab": "7dbfe324b9b896d44b4be3acaa59eaee84eefe21",
-    "reviewedRun": 47538747500,
-    "pendingRuns": [
-      47539126740,
-      47539126707,
-      47539126656,
-      47539126649,
-      47539126627
-    ],
+    "reviewedLab": "7dbfe324b9b896d44b4be3acaa59eaee84eefe21",
+    "latestLab": "39c73f3fc40cfa19e9d234f071263d37dfe3a491",
+    "reviewedRun": 47539126740,
+    "pendingRuns": [],
     "acceptedStages": [
       "S00"
     ],
@@ -31,9 +25,13 @@
     "reviewedRegressionRuns": [
       47538747566,
       47538747520,
-      47538747491
+      47538747491,
+      47539126656,
+      47539126649,
+      47539126627
     ],
-    "reviewedHubRun": 47538856137
+    "reviewedHubRun": 47538856137,
+    "unassignedCIRevision": "39c73f3fc40cfa19e9d234f071263d37dfe3a491"
   },
   "completedScoped": [
     {
@@ -304,6 +302,46 @@
       "job": 145731992400,
       "conclusion": "failure",
       "scope": "No IRQ entries, TX or mailbox result; guest instruction progress unknown",
+      "physicalVerified": false
+    },
+    {
+      "stage": "S04",
+      "id": "uart-cpu1",
+      "revision": "7dbfe324b9b896d44b4be3acaa59eaee84eefe21",
+      "run": 47539126740,
+      "job": 145733174421,
+      "conclusion": "failure",
+      "scope": "100000 instructions, PC 0x438100, zero CFSR/HFSR/guards, no IRQ entry or TX",
+      "physicalVerified": false
+    },
+    {
+      "stage": "S04",
+      "id": "uart-cpu2",
+      "revision": "7dbfe324b9b896d44b4be3acaa59eaee84eefe21",
+      "run": 47539126740,
+      "job": 145733174677,
+      "conclusion": "failure",
+      "scope": "100000 instructions, PC 0x438104, zero CFSR/HFSR/guards, no IRQ entry or TX",
+      "physicalVerified": false
+    },
+    {
+      "stage": "S04",
+      "id": "uart-cpu3",
+      "revision": "7dbfe324b9b896d44b4be3acaa59eaee84eefe21",
+      "run": 47539126740,
+      "job": 145733174745,
+      "conclusion": "failure",
+      "scope": "100000 instructions, PC 0x438108, zero CFSR/HFSR/guards, no IRQ entry or TX",
+      "physicalVerified": false
+    },
+    {
+      "stage": "S02",
+      "id": "firmware-coupling-audit",
+      "revision": "7dbfe324b9b896d44b4be3acaa59eaee84eefe21",
+      "run": 47539126707,
+      "job": 145733173736,
+      "conclusion": "success",
+      "scope": "Lexical inventory of both pinned public models passed; not exhaustive and does not establish independent board",
       "physicalVerified": false
     }
   ],
@@ -629,70 +667,55 @@
     {
       "stage": "S04",
       "id": "uart-cpu1",
-      "state": "pending_ci",
-      "next": "Review deterministic 10ms virtual execution retry, positive instructions, fault/guard and unchanged IRQ assertions",
-      "blocker": "Original guest UART test returned zero results; root cause not established",
+      "state": "ready",
+      "next": "Review new read-only UART adapter and NVIC before/after witness in lab 39c73f3fc40cfa19e9d234f071263d37dfe3a491; no assertion relaxation.",
+      "blocker": "IRQ never asserted; guest progress proven, root cause not established",
       "scope": "Independent isolated diagnostic only, not acceptance",
       "evidence": {
         "stage": "S04",
         "id": "uart-cpu1",
-        "revision": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
-        "run": 47538747500,
-        "job": 145731992206,
-        "conclusion": "failure",
-        "scope": "No IRQ entries, TX or mailbox result; guest instruction progress unknown",
-        "physicalVerified": false
-      },
-      "pending": {
         "revision": "7dbfe324b9b896d44b4be3acaa59eaee84eefe21",
         "run": 47539126740,
-        "jobName": "guest (uart-cpu1)"
+        "job": 145733174421,
+        "conclusion": "failure",
+        "scope": "100000 instructions, PC 0x438100, zero CFSR/HFSR/guards, no IRQ entry or TX",
+        "physicalVerified": false
       }
     },
     {
       "stage": "S04",
       "id": "uart-cpu2",
-      "state": "pending_ci",
-      "next": "Review deterministic 10ms virtual execution retry, positive instructions, fault/guard and unchanged IRQ assertions",
-      "blocker": "Original guest UART test returned zero results; root cause not established",
+      "state": "ready",
+      "next": "Review new read-only UART adapter and NVIC before/after witness in lab 39c73f3fc40cfa19e9d234f071263d37dfe3a491; no assertion relaxation.",
+      "blocker": "IRQ never asserted; guest progress proven, root cause not established",
       "scope": "Independent isolated diagnostic only, not acceptance",
       "evidence": {
         "stage": "S04",
         "id": "uart-cpu2",
-        "revision": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
-        "run": 47538747500,
-        "job": 145731992386,
-        "conclusion": "failure",
-        "scope": "No IRQ entries, TX or mailbox result; guest instruction progress unknown",
-        "physicalVerified": false
-      },
-      "pending": {
         "revision": "7dbfe324b9b896d44b4be3acaa59eaee84eefe21",
         "run": 47539126740,
-        "jobName": "guest (uart-cpu2)"
+        "job": 145733174677,
+        "conclusion": "failure",
+        "scope": "100000 instructions, PC 0x438104, zero CFSR/HFSR/guards, no IRQ entry or TX",
+        "physicalVerified": false
       }
     },
     {
       "stage": "S04",
       "id": "uart-cpu3",
-      "state": "pending_ci",
-      "next": "Review deterministic 10ms virtual execution retry, positive instructions, fault/guard and unchanged IRQ assertions",
-      "blocker": "Original guest UART test returned zero results; root cause not established",
+      "state": "ready",
+      "next": "Review new read-only UART adapter and NVIC before/after witness in lab 39c73f3fc40cfa19e9d234f071263d37dfe3a491; no assertion relaxation.",
+      "blocker": "IRQ never asserted; guest progress proven, root cause not established",
       "scope": "Independent isolated diagnostic only, not acceptance",
       "evidence": {
         "stage": "S04",
         "id": "uart-cpu3",
-        "revision": "7290904d5a750086fa68c619a2200a3cbb77d4c0",
-        "run": 47538747500,
-        "job": 145731992400,
-        "conclusion": "failure",
-        "scope": "No IRQ entries, TX or mailbox result; guest instruction progress unknown",
-        "physicalVerified": false
-      },
-      "pending": {
         "revision": "7dbfe324b9b896d44b4be3acaa59eaee84eefe21",
         "run": 47539126740,
-        "jobName": "guest (uart-cpu3)"
+        "job": 145733174745,
+        "conclusion": "failure",
+        "scope": "100000 instructions, PC 0x438108, zero CFSR/HFSR/guards, no IRQ entry or TX",
+        "physicalVerified": false
       }
     },
     {
@@ -734,14 +757,19 @@
     {
       "stage": "S02",
       "id": "firmware-coupling-audit",
-      "state": "pending_ci",
+      "state": "verified_scoped",
       "scope": "Read-only lexical candidate inventory, not comprehensive or shared-board certification",
-      "next": "Review PC-address attributes and conditional sites of both frozen models, classify firmware-specific versus hardware justified",
-      "blocker": "Address-dependent responses still require semantic review",
-      "pending": {
+      "next": "Classify enumerated PC coupling against independent hardware evidence before any board integration.",
+      "blocker": "Lexical inventory only; physical independent hardware evidence unavailable",
+      "evidence": {
+        "stage": "S02",
+        "id": "firmware-coupling-audit",
         "revision": "7dbfe324b9b896d44b4be3acaa59eaee84eefe21",
         "run": 47539126707,
-        "jobName": "guest"
+        "job": 145733173736,
+        "conclusion": "success",
+        "scope": "Lexical inventory of both pinned public models passed; not exhaustive and does not establish independent board",
+        "physicalVerified": false
       }
     }
   ]
