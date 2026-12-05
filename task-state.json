@@ -524,8 +524,8 @@
         "H019"
       ],
       "state": "ready",
-      "note": "Reuse verified stock normal/rejection and Faceclaw/38 main-reset scopes; identify required peripheral gaps from execution evidence. No arbitrary firmware or whole-device claim.",
-      "priority": 15,
+      "note": "Hardware-first: native emulator independent of guest firmware, physical reference parity required. Current model configurations differ; do not mark H017 verified from limited stock/38/45 scenarios or successful board audit.",
+      "priority": 1,
       "evidence": {
         "startup": {
           "labRevision": "a96b2623bbf089df1bf62e9d88ccfb5259634550",
@@ -566,13 +566,35 @@
           "changed": 9,
           "scope": "Read-only /38 touch/wake versus exact /45; startup repeated at 80,582,187 instructions with zero observed fault and guard errors. Changed references are not presumed equivalent."
         },
-        "next": "Inspect exact display run evidence; if failure, diagnose native model gap without forcing guest PC, fabricating framebuffer, or weakening fault checks. Full native boot, custom features and recovery remain separate.",
+        "next": "Replace firmware-PC-conditioned hardware responses only from independently documented or measured peripheral evidence; establish fixed shared native board, validate actual two-temple memory, clocks, peripheral semantics, display, live I/O, failure/reset/recovery and physical reference comparison. No candidate-specific model changes.",
         "displayNativeCandidate": {
           "revision": "5dd8c06095a8ac9bd0661877f770740bc73bee50",
           "run": 47516706103,
           "job": 145663748937,
-          "status": "in_progress",
-          "scope": "Same native scenario and reviewed observation subset on exact /38 and /45. Retired obsolete trace-only references and unused alternate scenario metadata, preserved original gate and callback, unchanged guest code/register path; require native frame equality with stopped SRAM, exact mapped hash, valid touch/wake/GPU evidence and fault checks."
+          "status": "success",
+          "scope": "Same native scenario and reviewed observation subset on exact /38 and /45. Retired obsolete trace-only references and unused alternate scenario metadata, preserved original gate and callback, unchanged guest code/register path; require native frame equality with stopped SRAM, exact mapped hash, valid touch/wake/GPU evidence and fault checks.",
+          "checks": {
+            "reference": "10/10",
+            "target": "10/10",
+            "pixelsPerImage": 165888,
+            "frameSha256": "5bed2a24ac17aa73a627552376d35af5c27988fd57e60e12faa7c29b55403501",
+            "physicalDeviceVerified": false,
+            "fullBootVerified": false,
+            "customHudVerified": false
+          }
+        },
+        "boardAudit": {
+          "revision": "6e6587276e44e1e5b2798652dac85ac0c04dd259",
+          "run": 47521021944,
+          "preflightJob": 145677179009,
+          "cortexM55Job": 145677179243,
+          "hostTests": 24,
+          "stockDeclarations": 71,
+          "faceclawDeclarations": 70,
+          "declarationsEqual": false,
+          "sharedBoardQualification": "blocked",
+          "physicalParity": "unverified",
+          "scope": "Exact upstream REPL byte identity and read-only declaration inventory; native synthetic job also passed. Not physical parity."
         }
       }
     },
@@ -631,11 +653,12 @@
       "title": "Build reproducible actual custom firmware for user-approved features, retain exact source and image identity",
       "depends": [
         "H019",
-        "H017"
+        "H017",
+        "H016"
       ],
       "state": "pending",
       "priority": 25,
-      "note": "Current user repo has companion additions, not a completed novel firmware image. Build separate reviewed firmware source/patch layer with immutable upstream and exact manifest; identify on-device vs companion features. Never publish proprietary images or signing secrets."
+      "note": "Current user repo has companion additions, not a completed novel firmware image. Build separate reviewed firmware source/patch layer with immutable upstream and exact manifest; identify on-device vs companion features. Never publish proprietary images or signing secrets. User requires emulator-first: do not start modified-system work before H016/H017 are verified, including hardware parity. H019 is scoped startup only."
     },
     {
       "id": "H021",
