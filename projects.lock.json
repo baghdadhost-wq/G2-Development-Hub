@@ -4,7 +4,7 @@
     "lab": {
       "repository": "baghdadhost-wq/G2-Virtual-Lab",
       "branch": "main",
-      "revision": "7d0d771cf4c48438b0606c962ac67d0c5e7d9423",
+      "revision": "a18f8071312f5e64bd80dee2834f29fb0e53321e",
       "license": "MIT",
       "workflows": [
         "tests.yml",
@@ -15,7 +15,7 @@
     "app": {
       "repository": "baghdadhost-wq/Faceclaw-Extended",
       "branch": "main",
-      "revision": "eb85bda3d0c584edf4a734936b2011f4ce7c4ff5",
+      "revision": "5f5979aa349dda1e0c48deb0c5ffbe846efa6e33",
       "license": "GPL-3.0",
       "workflows": [
         "tests.yml",
@@ -24,5 +24,5 @@
       ]
     }
   },
-  "note": "Current reviewed candidate; independent companion ACK policy, fresh Kotlin outcome fixture and offline Arabic font provisioning awaiting final candidate CI. No physical, signed or release qualification."
+  "note": "Candidate pair: contextual teleprompter layout and companion ordered replay/relay regression. Exact fresh Kotlin and native iOS pending. No physical, signed or release qualification."
 }

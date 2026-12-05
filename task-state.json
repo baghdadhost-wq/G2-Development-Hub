@@ -94,16 +94,15 @@
         "skipped": 0,
         "scope": "fresh Kotlin recording/wire, compiled RTL and wrap; synthetic font pixels only; new candidate rerun required",
         "latestVerified": {
-          "run": 47510529939,
-          "job": 145644521048,
-          "appRevision": "433788a596af35597a7e695d641b10b897892f60",
-          "labRevision": "2fe5843bcc1f6456000e51960348b88363fadad5",
-          "passed": 10,
+          "run": 47510994820,
+          "job": 145645978359,
+          "appRevision": "eb85bda3d0c584edf4a734936b2011f4ce7c4ff5",
+          "labRevision": "7d0d771cf4c48438b0606c962ac67d0c5e7d9423",
+          "passed": 11,
           "failed": 0,
-          "skipped": 0,
-          "scope": "14 synthetic visual-order vectors, 10 wrap vectors, fresh Kotlin wire/recording comparison"
+          "skipped": 0
         },
-        "currentRun": 47510994820
+        "currentRun": 47511830466
       }
     },
     {
@@ -127,7 +126,7 @@
         "deviceBuild": "passed",
         "simulatorTests": "failed compiling JVM-only toSortedMap in commonTest",
         "fix": "entries.sortedBy { it.key }",
-        "newRun": 47510994839,
+        "newRun": 47511830459,
         "previousRetryRun": 47510008460,
         "previousRetryJob": 145642881654,
         "previousRetryStatus": "reached native iOS simulator tests, result not yet available",
@@ -137,7 +136,9 @@
         "verifiedRevision": "2f5061026def09fab6d7e200830fcadb37fae334",
         "artifact": 15929200470,
         "ipaSha256": "6ead5882a6ce551735be30dfbc342abd93ef6bc6c45bd29713c5235178f84260",
-        "nativeSimulatorAndDeviceCompilation": "passed"
+        "nativeSimulatorAndDeviceCompilation": "passed",
+        "priorFontBuildRun": 47510994839,
+        "priorFontBuildStatus": "native framework built, preparing NativeScript project"
       }
     },
     {
@@ -183,7 +184,22 @@
           },
           "missingExtendedMarks": 34
         },
-        "next": "Verify font candidate then contextual line reshaping, native mark placement and bitmap parity"
+        "next": "Verify exact fresh layout cases, native mark placement, font selection/raster and Slides bitmap fidelity",
+        "layout": {
+          "appRevision": "4706f0110b6dd68bf71106d08acaaf14b98fe445",
+          "labRevision": "0c7696b7011533a1052a1a9734e4ae2f1827309c",
+          "hostRun": 47511669788,
+          "hostJob": 145648124078,
+          "js": {
+            "tests": 1548,
+            "passed": 1544,
+            "failed": 0,
+            "skipped": 4,
+            "newTests": 5
+          },
+          "scope": "Teleprompter RTL visual spans, hard-wrap contextual forms, mark clusters, mixed numbers, unchanged LTR-only layout, Arabic transcript normalization. Not a native recognizer or native glyph placement proof.",
+          "freshRun": 47511830466
+        }
       }
     },
     {
@@ -196,23 +212,24 @@
       "state": "pending",
       "source": "F008",
       "evidence": {
-        "labRevision": "7d0d771cf4c48438b0606c962ac67d0c5e7d9423",
-        "labRun": 47510687551,
-        "labJob": 145645012141,
+        "labRevision": "a18f8071312f5e64bd80dee2834f29fb0e53321e",
+        "labRun": 47511773516,
+        "labJob": 145648461203,
         "virtualWindowTests": {
           "passed": 6,
           "failed": 0
         },
         "scope": "standalone companion logical ACK reference verified; latest fresh Kotlin outcomes pending; actual relay ingress, ordered replay and firmware capability handshake still not proven",
-        "appRevision": "20824f4b6bbc5b9a165e795186e8bba506637377",
+        "appRevision": "5f5979aa349dda1e0c48deb0c5ffbe846efa6e33",
         "sourceAudit": "docs/per-eye-transport-audit.md",
-        "next": "differential actual stream/ingress/required-mask policy and capability evidence before opt-in features",
+        "next": "Verify fresh ordered policy + ingress tests; investigate firmware capability handshake before opt-in routing",
         "standalone": {
-          "tests": 201,
-          "passed": 199,
+          "tests": 204,
+          "passed": 201,
           "failed": 0,
-          "skipped": 2,
-          "newPolicyTests": 3
+          "skipped": 3,
+          "newOrderedTest": 1,
+          "referenceTests": 4
         },
         "productionPolicyFixture": "CrossLabWireTest.kt / cross-wire.json ackPolicy; 4 deadlines, 6 admission cases, 10 ACK steps",
         "freshRun": 47510994820,
@@ -225,6 +242,10 @@
           "failed": 0,
           "skipped": 0,
           "scope": "fresh Kotlin outcomes match independent policy reference; actual ingress, ordered replay and capability handshake remain open"
+        },
+        "orderedPolicy": {
+          "scope": "6 production window outcomes exported; synthetic direct GlassesSessionCore ingress regression rejects wrong arm and accepts relayed opposite logical lens; ordered head blocks tails; tests authored, fresh Kotlin pending",
+          "freshRun": 47511830466
         }
       }
     },
@@ -321,7 +342,7 @@
             "production": 0
           }
         },
-        "latestAuditRun": 47510994793
+        "latestAuditRun": 47511830462
       }
     },
     {
