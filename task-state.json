@@ -15,7 +15,13 @@
           "passed": 8,
           "failed": 0
         },
-        "scope": "central read-only exact-SHA status retrieval and artifact passed; unified manual release qualification not claimed"
+        "scope": "central read-only exact-SHA status retrieval and artifact passed; unified manual release qualification not claimed",
+        "unified": {
+          "run": 47513454235,
+          "job": 145653692149,
+          "result": "success, pinned workflow gate PASS",
+          "scope": "exact audited app/lab code pair, 14/14 fresh, 1544/1548 host, 201/204 lab; not H015/H016 new candidate or hardware"
+        }
       }
     },
     {
@@ -433,7 +439,24 @@
         "H004"
       ],
       "state": "ready",
-      "note": "Do not reimplement codec, ACK policy or SceneScreen. Host virtual service/characteristic/notification and bounded handshake/fault tests via production SessionLink; no physical BLE impersonation or auth bypass. Acceptance: production companion session exchanges commands, ACKs and pixels with lab in one running test."
+      "note": "Do not reimplement codec, ACK policy or SceneScreen. Host virtual service/characteristic/notification and bounded handshake/fault tests via production SessionLink; no physical BLE impersonation or auth bypass. Acceptance: production companion session exchanges commands, ACKs and pixels with lab in one running test.",
+      "evidence": {
+        "labRevision": "58b8a682dc7f3f82fbe0561b0c4ca26b1ddbf525",
+        "labRun": 47514139192,
+        "labJob": 145655777094,
+        "labTests": {
+          "tests": 208,
+          "passed": 205,
+          "failed": 0,
+          "skipped": 3,
+          "newEndpointTests": 4
+        },
+        "appRevision": "35821573380445408b1bd51b4cb47ddf9a6a0ae5",
+        "appRun": 47514249281,
+        "appJob": 145656118982,
+        "scope": "host-link endpoint verified: lifecycle gating, original raw persistent compressed packets and actual renderer ACK/NACK, original stream/message 0, separate lens pixels, local stdin/stdout. App production GlassesSessionCore host test seam authored; actual Kotlin live test result pending. Stock/control fixtures are explicit, not real BLE auth or firmware execution.",
+        "next": "Review real Kotlin CI, fix any transport/pixel mismatch, then expand bounded fault/reconnect and stock discovery contract. No duplicate renderer or physical RF."
+      }
     },
     {
       "id": "H016",
@@ -443,7 +466,30 @@
         "H004"
       ],
       "state": "ready",
-      "note": "Reuse verified offline native-frame interchange and pinned scenarios. Inspect supported execution/transport APIs; prove bounded live bidirectional exchange, reset and fresh framebuffer provenance. Not another snapshot importer."
+      "note": "Reuse verified offline native-frame interchange and pinned scenarios. Inspect supported execution/transport APIs; prove bounded live bidirectional exchange, reset and fresh framebuffer provenance. Not another snapshot importer.",
+      "evidence": {
+        "labRevision": "f4e08d69038e97b3926c60ec5e1dc2fe82654f71",
+        "run": 47514413693,
+        "job": 145656629800,
+        "preflightJob": 145656629551,
+        "hostTests": 17,
+        "roundTrips": 3,
+        "inputs": [
+          6,
+          17,
+          21
+        ],
+        "outputs": [
+          7,
+          18,
+          22
+        ],
+        "cfsr": 0,
+        "hfsr": 0,
+        "singleProcess": true,
+        "scope": "actual Renode ARM64 interactive synthetic Cortex-M55 monitor proof; dependent bidirectional requests with guest computation. No original firmware, live framebuffer or real ATT backend in this path.",
+        "next": "reuse pinned Blackwall native ATT ingress and pause/provenance interfaces; live real firmware frame + reset/control qualification still open. H017 dependency unchanged."
+      }
     },
     {
       "id": "H017",

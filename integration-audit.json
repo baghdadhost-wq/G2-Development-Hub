@@ -235,5 +235,15 @@
       "remaining": "Deferred, not current work."
     }
   ],
-  "scope": "Reviewed actual source files, Git history/branch comparison and returned Actions results; not an exhaustive audit of all upstream or hardware. Exact code pair retained; peer main docs drift intentional. Historical firmware runs have their own revisions in emulation/evidence.json. No physical claim."
+  "scope": "Reviewed actual source files, Git history/branch comparison and returned Actions results; not an exhaustive audit of all upstream or hardware. Exact code pair retained; peer main docs drift intentional. Historical firmware runs have their own revisions in emulation/evidence.json. No physical claim.",
+  "followup": {
+    "appRevision": "35821573380445408b1bd51b4cb47ddf9a6a0ae5",
+    "hostLabRevision": "58b8a682dc7f3f82fbe0561b0c4ca26b1ddbf525",
+    "nativeLabRevision": "f4e08d69038e97b3926c60ec5e1dc2fe82654f71",
+    "verifiedPriorUnifiedRun": 47513454235,
+    "hostEndpointRun": 47514139192,
+    "liveAppRun": 47514249281,
+    "syntheticLiveNativeRun": 47514413693,
+    "scope": "candidate evidence, not replacement of audited code lock; H015/H016 remain open"
+  }
 }

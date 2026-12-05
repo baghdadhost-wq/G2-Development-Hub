@@ -9,3 +9,5 @@ Goal: improve Even G2 simulation and Faceclaw companion application in parallel.
 Task graph is a cross-project priority view, not a replacement for Faceclaw task-state.json or Lab PLAN.md. Mark verified only with actual run and scope. H002/H003/H011 can be worked independently. No arbitrary completion percentages.
 ## Audited integration priorities
 See INTEGRATION_AUDIT.md before implementing any task. H015 live host adapter and H016 live firmware bridge now have explicit acceptance boundaries, H017 follows native bridge evidence. Existing verified component scopes must be reused. Preserve all original task dependencies and deferred two-phone work.
+
+H015 first host endpoint and H016 synthetic live monitor prerequisites passed; full production-session live test and original native firmware integration remain separate gates. See current HANDOFF.

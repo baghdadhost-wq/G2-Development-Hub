@@ -34,6 +34,7 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/peers/lab"
           node test.cjs
+          if [ -f host-link.test.cjs ]; then node --test host-link.test.cjs; fi
           node --test protocol.test.cjs advanced.test.cjs scene.test.cjs session.test.cjs ack-window.test.cjs companion-ack-policy.test.cjs browser-protocol.test.cjs scene-replay.test.cjs browser-replay.test.cjs animation.test.cjs drawing-extended.test.cjs compressed-session.test.cjs native-frame.test.cjs features.test.cjs browser-features.test.cjs apps.test.cjs browser-apps.test.cjs arabic-contract.test.cjs
           python3 -m unittest emulation.test_native_frame -v
           node build-browser.cjs --check
@@ -49,7 +50,14 @@ jobs:
           python3 scripts/test-arabic-font-coverage.py
           python3 scripts/arabic-font-coverage.py --output "$RUNNER_TEMP/arabic-font-coverage.json" --require-arabic-font
           python3 scripts/test-extended-ios-header.py
-          npm run test:kotlin
+          if [ -f "$RUNNER_TEMP/peers/lab/host-link.cjs" ] && [ -f tests/kotlin/src/androidHostTest/kotlin/com/faceclaw/app/LiveLabHostTest.kt ]; then
+            export FACECLAW_LIVE_LAB_SCRIPT="$RUNNER_TEMP/peers/lab/host-link.cjs"
+            export REQUIRE_LIVE_LAB=1
+            npm run test:kotlin
+            grep -R -q LIVE_LAB_HOST_SESSION_VERIFIED tests/kotlin/build/test-results
+          else
+            npm run test:kotlin
+          fi
       - name: Fresh peer compatibility
         shell: bash
         run: |
