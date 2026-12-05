@@ -113,7 +113,7 @@
       "depends": [
         "H002"
       ],
-      "state": "pending",
+      "state": "verified",
       "source": "F003/F004",
       "evidence": {
         "run": 47508461056,
@@ -131,7 +131,13 @@
         "previousRetryRun": 47510008460,
         "previousRetryJob": 145642881654,
         "previousRetryStatus": "reached native iOS simulator tests, result not yet available",
-        "scope": "new candidate requires verified Amiri font/license inside built IPA"
+        "scope": "older exact revision, unsigned IPA; new Amiri asset revision still awaiting full iOS qualification",
+        "verifiedRun": 47509505571,
+        "verifiedJob": 145641320727,
+        "verifiedRevision": "2f5061026def09fab6d7e200830fcadb37fae334",
+        "artifact": 15929200470,
+        "ipaSha256": "6ead5882a6ce551735be30dfbc342abd93ef6bc6c45bd29713c5235178f84260",
+        "nativeSimulatorAndDeviceCompilation": "passed"
       }
     },
     {
@@ -164,7 +170,18 @@
           "revision": "eb85bda3d0c584edf4a734936b2011f4ce7c4ff5",
           "family": "Amiri Regular",
           "source": "google/fonts@39d11bc313031c9f68e21a297ce5e4a15cc5365e",
-          "status": "build-time immutable font and license retrieval, selectable, coverage and IPA inclusion pending"
+          "status": "fetch, integrity, static coverage gate and host regression passed; IPA inclusion pending",
+          "hostRun": 47510994820,
+          "hostJob": 145645978380,
+          "artifact": 15928358228,
+          "coverage": {
+            "arabicBase": "36/36",
+            "presentationForms": "151/151",
+            "basicMarks": "22/22",
+            "extendedMarks": "28/62",
+            "digitsPunctuation": "16/16"
+          },
+          "missingExtendedMarks": 34
         },
         "next": "Verify font candidate then contextual line reshaping, native mark placement and bitmap parity"
       }
@@ -198,7 +215,17 @@
           "newPolicyTests": 3
         },
         "productionPolicyFixture": "CrossLabWireTest.kt / cross-wire.json ackPolicy; 4 deadlines, 6 admission cases, 10 ACK steps",
-        "freshRun": 47510994820
+        "freshRun": 47510994820,
+        "freshVerified": {
+          "run": 47510762694,
+          "job": 145645251927,
+          "appRevision": "20824f4b6bbc5b9a165e795186e8bba506637377",
+          "labRevision": "7d0d771cf4c48438b0606c962ac67d0c5e7d9423",
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0,
+          "scope": "fresh Kotlin outcomes match independent policy reference; actual ingress, ordered replay and capability handshake remain open"
+        }
       }
     },
     {
