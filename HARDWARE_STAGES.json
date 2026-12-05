@@ -38,9 +38,9 @@
       ],
       "pending": [
         {
-          "revision": "aa820a296caef17e672713a865232cb3335d2867",
-          "run": 47528042368,
-          "scope": "Guarded stock v1 boot control vs candidate NOR class, actual positive and equal array counters and geometry, all original semantic checks; no snapshot import"
+          "revision": "cfffc0aad4d0c930d84d76835a6ed5bc5fe3456c",
+          "run": 47528324532,
+          "scope": "Stock NOR control/candidate repeat with bounded observer failure diagnostics, criteria unchanged"
         }
       ],
       "depends": [
@@ -94,6 +94,18 @@
           "revision": "af7e84b618904c44a001b5ba937eb34fa6e0ef22",
           "run": 47527752885,
           "scope": "Isolated public NOR snapshot candidate, 74 component checks, exact 8192 synthetic retained bytes across separate fresh processes; no guest SPI/full board"
+        },
+        {
+          "kind": "ci",
+          "revision": "4f4b3f946e50a551df591fd6011a00ed784b8042",
+          "run": 47528243417,
+          "scope": "All six isolated MPU cases passed including guest unprivileged thread store allowed/denied; actual MemManage and unchanged protected target"
+        },
+        {
+          "kind": "ci",
+          "revision": "aa820a296caef17e672713a865232cb3335d2867",
+          "run": 47528042506,
+          "scope": "Repeated stock reserved memory v1 control and guarded boot-to-frame 30/30 each; zero reserved access"
         }
       ],
       "remaining": [
