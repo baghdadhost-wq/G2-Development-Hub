@@ -620,8 +620,16 @@
         "gpioCandidate": {
           "revision": "4c957edbd2782ad79af5bedac5448bd57e58f9aa",
           "run": 47521844966,
-          "status": "pending native CI",
-          "scope": "Independent C# RD0–RD4 known-mask model, no guest-PC or read-budget dependency. Synthetic M55 probe only; physical pin states, full pin configuration, IRQ and actual temple identity unqualified."
+          "status": "success (isolated native synthetic probe only)",
+          "scope": "Independent C# RD0–RD4 known-mask model, no guest-PC or read-budget dependency. Synthetic M55 probe only; physical pin states, full pin configuration, IRQ and actual temple identity unqualified.",
+          "job": 145679717466,
+          "preflightJob": 145679717597,
+          "hostTests": 35,
+          "reads": 3,
+          "cfsr": 0,
+          "hfsr": 0,
+          "originalFirmwareTested": false,
+          "physicalDeviceVerified": false
         }
       }
     },
