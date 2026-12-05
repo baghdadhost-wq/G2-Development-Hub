@@ -38,9 +38,19 @@
       ],
       "pending": [
         {
-          "revision": "bdfc416ee28c0d02d4138f536d27d104ff04d7b0",
-          "run": 47531245238,
-          "scope": "Five independent guest matrix jobs: previous NOR and SysTick regressions plus pending-write cancellation, sector erase with programmed neighbor sentinels, live virtual cadence transitions"
+          "revision": "5fa370233deb5f03574b5b5a25bbfbb8086d06a5",
+          "run": 47532275705,
+          "scope": "Fresh candidate process restart, transfer only 12582912 bytes of synthetic committed NOR windows, actual guest FIFO readback"
+        },
+        {
+          "revision": "5fa370233deb5f03574b5b5a25bbfbb8086d06a5",
+          "run": 47532275696,
+          "scope": "Six independent guest jobs including pending sector erase cancellation and prior regressions"
+        },
+        {
+          "revision": "5fa370233deb5f03574b5b5a25bbfbb8086d06a5",
+          "run": 47532275687,
+          "scope": "Combined stock diagnostic with shared RAM aliases and qualified NOR class, original firmware unchanged, no TrustZone promotion"
         }
       ],
       "depends": [
@@ -142,6 +152,12 @@
           "revision": "869e3c97f0897598a9115ba6d51e5ea1cb2dc98d",
           "run": 47530893185,
           "scope": "Both synthetic guest hardware jobs passed: six guest MSPI commands, seven retained committed bytes; 20 SysTick interrupts per 20 virtual ms at both rates; no physical proof"
+        },
+        {
+          "kind": "ci",
+          "revision": "bdfc416ee28c0d02d4138f536d27d104ff04d7b0",
+          "run": 47531245238,
+          "scope": "All five independent synthetic guest jobs passed: NOR program, pending cancellation, sector erase with eight programmed neighbor bytes preserved, SysTick stable and live rate switching; not physical proof"
         }
       ],
       "remaining": [

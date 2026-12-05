@@ -566,7 +566,7 @@
           "changed": 9,
           "scope": "Read-only /38 touch/wake versus exact /45; startup repeated at 80,582,187 instructions with zero observed fault and guard errors. Changed references are not presumed equivalent."
         },
-        "next": "Review all five jobs independently, preserve failures. Continue original guest persistence across restart, TrustZone permissions, physical identity and timing. No production board promotion or stage advancement without evidence.",
+        "next": "Inspect 47532275705, 47532275696, 47532275687 independently. No original guest persistence or production promotion until verified. Physical identification and timing and TrustZone remain open; S02/H020 gated.",
         "displayNativeCandidate": {
           "revision": "5dd8c06095a8ac9bd0661877f770740bc73bee50",
           "run": 47516706103,
@@ -980,7 +980,7 @@
         "guestExpanded": {
           "revision": "bdfc416ee28c0d02d4138f536d27d104ff04d7b0",
           "run": 47531245238,
-          "status": "queued",
+          "status": "success",
           "lanes": [
             "nor",
             "systick",
@@ -988,7 +988,48 @@
             "nor-erase",
             "systick-switch"
           ],
-          "physicalDeviceVerified": false
+          "physicalDeviceVerified": false,
+          "hostTestsPerJob": 6,
+          "jobs": {
+            "nor": 145708701899,
+            "systick": 145708701819,
+            "norCancel": 145708701918,
+            "norErase": 145708701571,
+            "systickSwitch": 145708702016
+          },
+          "sectorBytes": 4096,
+          "neighborSamples": 8,
+          "cancelCommittedBytes": 0,
+          "rateSequence": [
+            10,
+            167,
+            10,
+            167
+          ],
+          "ticks": [
+            5,
+            10,
+            15,
+            20
+          ]
+        },
+        "guestNorRestart": {
+          "revision": "5fa370233deb5f03574b5b5a25bbfbb8086d06a5",
+          "run": 47532275705,
+          "status": "queued",
+          "scope": "Two independent candidate processes, exact full synthetic NOR windows only, guest writer and fresh reader FIFO, original firmware untested."
+        },
+        "guestEraseCancel": {
+          "revision": "5fa370233deb5f03574b5b5a25bbfbb8086d06a5",
+          "run": 47532275696,
+          "status": "queued",
+          "scope": "Six independent jobs including pending erase reset cancellation, seeded neighbors and seven target bytes retained."
+        },
+        "combinedStockCandidate": {
+          "revision": "5fa370233deb5f03574b5b5a25bbfbb8086d06a5",
+          "run": 47532275687,
+          "status": "queued",
+          "scope": "Guarded stock boot combining only two shared aliases and qualified NOR class, unchanged images and NOR counters required."
         }
       }
     },
