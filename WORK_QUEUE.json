@@ -14,9 +14,16 @@
   },
   "checkpoint": {
     "reviewedLab": "7dbfe324b9b896d44b4be3acaa59eaee84eefe21",
-    "latestLab": "39c73f3fc40cfa19e9d234f071263d37dfe3a491",
+    "latestLab": "e8437a5da24d1a677088f906772eb56918a8fbd9",
     "reviewedRun": 47539126740,
-    "pendingRuns": [],
+    "pendingRuns": [
+      47571447523,
+      47571447606,
+      47571489480,
+      47571489411,
+      47571489389,
+      47571489434
+    ],
     "acceptedStages": [
       "S00"
     ],
@@ -28,10 +35,11 @@
       47538747491,
       47539126656,
       47539126649,
-      47539126627
+      47539126627,
+      47571447511,
+      47571447566
     ],
-    "reviewedHubRun": 47538856137,
-    "unassignedCIRevision": "39c73f3fc40cfa19e9d234f071263d37dfe3a491"
+    "reviewedHubRun": 47538856137
   },
   "completedScoped": [
     {
@@ -387,8 +395,8 @@
       "stage": "S02",
       "id": "board",
       "state": "ready",
-      "next": "Inventory PC-conditioned behavior and independent component contracts",
-      "blocker": "Cannot promote firmware-specific profiles",
+      "next": "Classify 23 differing PC attributes across sleep, EM9305, GPIO, MRAM, IOM, MSPI, OTA and XIP; replace only with independently documented peripheral behavior",
+      "blocker": "Stock 23 PC attributes/16 lexical sites; Faceclaw38 22/15; 23 attribute differences; no independent physical reference",
       "scope": "Independent research/diagnostic only, not acceptance"
     },
     {
@@ -667,9 +675,9 @@
     {
       "stage": "S04",
       "id": "uart-cpu1",
-      "state": "ready",
-      "next": "Review new read-only UART adapter and NVIC before/after witness in lab 39c73f3fc40cfa19e9d234f071263d37dfe3a491; no assertion relaxation.",
-      "blocker": "IRQ never asserted; guest progress proven, root cause not established",
+      "state": "pending_ci",
+      "next": "Review unchanged historical guest with read-only UART/NVIC snapshots; preserve previous failure",
+      "blocker": "Frozen UART adapter disables enable-time TX quirk; historical guest waits for it; confirm via CI counters",
       "scope": "Independent isolated diagnostic only, not acceptance",
       "evidence": {
         "stage": "S04",
@@ -680,14 +688,19 @@
         "conclusion": "failure",
         "scope": "100000 instructions, PC 0x438100, zero CFSR/HFSR/guards, no IRQ entry or TX",
         "physicalVerified": false
+      },
+      "pending": {
+        "revision": "39c73f3fc40cfa19e9d234f071263d37dfe3a491",
+        "run": 47571447523,
+        "jobName": "guest (uart-cpu1)"
       }
     },
     {
       "stage": "S04",
       "id": "uart-cpu2",
-      "state": "ready",
-      "next": "Review new read-only UART adapter and NVIC before/after witness in lab 39c73f3fc40cfa19e9d234f071263d37dfe3a491; no assertion relaxation.",
-      "blocker": "IRQ never asserted; guest progress proven, root cause not established",
+      "state": "pending_ci",
+      "next": "Review unchanged historical guest with read-only UART/NVIC snapshots; preserve previous failure",
+      "blocker": "Frozen UART adapter disables enable-time TX quirk; historical guest waits for it; confirm via CI counters",
       "scope": "Independent isolated diagnostic only, not acceptance",
       "evidence": {
         "stage": "S04",
@@ -698,14 +711,19 @@
         "conclusion": "failure",
         "scope": "100000 instructions, PC 0x438104, zero CFSR/HFSR/guards, no IRQ entry or TX",
         "physicalVerified": false
+      },
+      "pending": {
+        "revision": "39c73f3fc40cfa19e9d234f071263d37dfe3a491",
+        "run": 47571447523,
+        "jobName": "guest (uart-cpu2)"
       }
     },
     {
       "stage": "S04",
       "id": "uart-cpu3",
-      "state": "ready",
-      "next": "Review new read-only UART adapter and NVIC before/after witness in lab 39c73f3fc40cfa19e9d234f071263d37dfe3a491; no assertion relaxation.",
-      "blocker": "IRQ never asserted; guest progress proven, root cause not established",
+      "state": "pending_ci",
+      "next": "Review unchanged historical guest with read-only UART/NVIC snapshots; preserve previous failure",
+      "blocker": "Frozen UART adapter disables enable-time TX quirk; historical guest waits for it; confirm via CI counters",
       "scope": "Independent isolated diagnostic only, not acceptance",
       "evidence": {
         "stage": "S04",
@@ -716,6 +734,11 @@
         "conclusion": "failure",
         "scope": "100000 instructions, PC 0x438108, zero CFSR/HFSR/guards, no IRQ entry or TX",
         "physicalVerified": false
+      },
+      "pending": {
+        "revision": "39c73f3fc40cfa19e9d234f071263d37dfe3a491",
+        "run": 47571447523,
+        "jobName": "guest (uart-cpu3)"
       }
     },
     {
@@ -770,6 +793,45 @@
         "conclusion": "success",
         "scope": "Lexical inventory of both pinned public models passed; not exhaustive and does not establish independent board",
         "physicalVerified": false
+      }
+    },
+    {
+      "stage": "S04",
+      "id": "uart-cpu-tx1",
+      "state": "pending_ci",
+      "next": "Check two actual TX bytes, two completion IRQs and exact guest mailbox, CPU progress and zero faults",
+      "blocker": "New diagnostic has not completed CI; no physical proof",
+      "scope": "Independent synthetic guest on exact frozen stock UART; no board change or acceptance",
+      "pending": {
+        "revision": "e8437a5da24d1a677088f906772eb56918a8fbd9",
+        "run": 47571489480,
+        "jobName": "guest (uart-cpu-tx1)"
+      }
+    },
+    {
+      "stage": "S04",
+      "id": "uart-cpu-tx2",
+      "state": "pending_ci",
+      "next": "Check two actual TX bytes, two completion IRQs and exact guest mailbox, CPU progress and zero faults",
+      "blocker": "New diagnostic has not completed CI; no physical proof",
+      "scope": "Independent synthetic guest on exact frozen stock UART; no board change or acceptance",
+      "pending": {
+        "revision": "e8437a5da24d1a677088f906772eb56918a8fbd9",
+        "run": 47571489480,
+        "jobName": "guest (uart-cpu-tx2)"
+      }
+    },
+    {
+      "stage": "S04",
+      "id": "uart-cpu-tx3",
+      "state": "pending_ci",
+      "next": "Check two actual TX bytes, two completion IRQs and exact guest mailbox, CPU progress and zero faults",
+      "blocker": "New diagnostic has not completed CI; no physical proof",
+      "scope": "Independent synthetic guest on exact frozen stock UART; no board change or acceptance",
+      "pending": {
+        "revision": "e8437a5da24d1a677088f906772eb56918a8fbd9",
+        "run": 47571489480,
+        "jobName": "guest (uart-cpu-tx3)"
       }
     }
   ]
