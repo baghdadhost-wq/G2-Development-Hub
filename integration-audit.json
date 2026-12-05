@@ -244,6 +244,14 @@
     "hostEndpointRun": 47514139192,
     "liveAppRun": 47514249281,
     "syntheticLiveNativeRun": 47514413693,
-    "scope": "candidate evidence, not replacement of audited code lock; H015/H016 remain open"
+    "scope": "candidate live host acceptance verified, H016 synthetic prerequisite verified; prior audited code lock unchanged pending native qualification of latest app. H018 tracks extended fault/stock coverage.",
+    "liveHostVerified": {
+      "run": 47514249281,
+      "job": 145656118982,
+      "appRevision": "35821573380445408b1bd51b4cb47ddf9a6a0ae5",
+      "labRevision": "58b8a682dc7f3f82fbe0561b0c4ca26b1ddbf525",
+      "result": "BUILD SUCCESSFUL; required LIVE_LAB_HOST_SESSION_VERIFIED marker check succeeded; fresh contract 14/14",
+      "scope": "actual production GlassesSessionCore with test-only FakeLink stock/control fixtures, persistent independent Node renderer, 2 synthetic frames * 2 lenses * 2048 pixels equal, real compressed private stream and lab-generated ACKs. Connection/discovery/subscription host gates; no real BLE or hardware auth."
+    }
   }
 }

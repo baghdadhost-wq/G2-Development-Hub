@@ -58,5 +58,5 @@ test('integration audit uses exact locked code and scoped evidence, no duplicate
  a.equal(new Set(audit.evidence.map(e=>e.id)).size,audit.evidence.length);
  for(const e of audit.evidence){a.equal(e.state,'verified');a.ok(Number.isSafeInteger(e.run)&&Number.isSafeInteger(e.job)&&e.result&&e.limit&&e.source);}
  a.equal(new Set(audit.gaps.map(e=>e.task)).size,audit.gaps.length);
- for(const gap of audit.gaps){const task=graph.tasks.find(t=>t.id===gap.task);a.ok(task&&task.state!=='verified'&&gap.reuse&&gap.remaining);}
+ for(const gap of audit.gaps){const task=graph.tasks.find(t=>t.id===gap.task);a.ok(task&&gap.reuse&&gap.remaining);if(task.state==='verified'){a.equal(gap.task,'H015');a.deepEqual(audit.followup.liveHostVerified,task.evidence.liveHostVerified);a.ok(task.evidence.liveHostVerified.run>0);}}
 });
