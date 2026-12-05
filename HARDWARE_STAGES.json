@@ -38,9 +38,9 @@
       ],
       "pending": [
         {
-          "revision": "af7e84b618904c44a001b5ba937eb34fa6e0ef22",
-          "run": 47527752885,
-          "scope": "Public pinned upstream NOR snapshot candidate; separate Renode processes, 8192 bytes of synthetic retained images, 37 prior and 37 snapshot checks"
+          "revision": "aa820a296caef17e672713a865232cb3335d2867",
+          "run": 47528042368,
+          "scope": "Guarded stock v1 boot control vs candidate NOR class, actual positive and equal array counters and geometry, all original semantic checks; no snapshot import"
         }
       ],
       "depends": [
@@ -88,6 +88,12 @@
           "revision": "342c6f1ee29aa0859144a536efa9d2557af6b4a7",
           "run": 47527385531,
           "scope": "Four isolated native MPU permission cases passed including XN IACCVIOL and actual executable control; not full MPU/physical qualification"
+        },
+        {
+          "kind": "ci",
+          "revision": "af7e84b618904c44a001b5ba937eb34fa6e0ef22",
+          "run": 47527752885,
+          "scope": "Isolated public NOR snapshot candidate, 74 component checks, exact 8192 synthetic retained bytes across separate fresh processes; no guest SPI/full board"
         }
       ],
       "remaining": [

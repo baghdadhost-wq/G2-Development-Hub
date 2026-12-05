@@ -566,7 +566,7 @@
           "changed": 9,
           "scope": "Read-only /38 touch/wake versus exact /45; startup repeated at 80,582,187 instructions with zero observed fault and guard errors. Changed references are not presumed equivalent."
         },
-        "next": "S01: verify actual 47527752885; fix any harness failure without relaxing criteria. Then investigate native guest storage-controller persistence and MPU privilege/region constraints, physical map and timing. Do not integrate candidate into full boards without evidence or advance S02/H020 prematurely.",
+        "next": "S01: inspect 47528042368 and reserved regression 47528042506. Keep actual failures, verify positive guest NOR reads and equal counters; no candidate promotion or full guest persistence claims without evidence. Continue MPU privilege, map and actual timing. S02/H020 remain gated.",
         "displayNativeCandidate": {
           "revision": "5dd8c06095a8ac9bd0661877f770740bc73bee50",
           "run": 47516706103,
@@ -782,8 +782,24 @@
         "norPersistenceCandidate": {
           "revision": "af7e84b618904c44a001b5ba937eb34fa6e0ef22",
           "run": 47527752885,
+          "status": "success",
+          "scope": "Exact later public upstream storage class with LoadCommittedImage, not frozen model. Two fresh isolated Renode processes with only synthetic committed window images transferred, full byte equality; existing regression and snapshot policy tests. No guest SPI, no full board or physical claim.",
+          "job": 145697980059,
+          "hostTests": 5,
+          "regressionChecks": 37,
+          "snapshotChecks": 37,
+          "bytesCompared": 8192,
+          "separateProcesses": true,
+          "candidateClassSha256": "f75128e64945882f8e922d6d2e9411f1eb2fdfcc6c1ea1200ac1be5559b69529",
+          "guestSpiVerified": false,
+          "fullBoardIntegrated": false,
+          "physicalDeviceVerified": false
+        },
+        "stockNorCandidate": {
+          "revision": "aa820a296caef17e672713a865232cb3335d2867",
+          "run": 47528042368,
           "status": "queued",
-          "scope": "Exact later public upstream storage class with LoadCommittedImage, not frozen model. Two fresh isolated Renode processes with only synthetic committed window images transferred, full byte equality; existing regression and snapshot policy tests. No guest SPI, no full board or physical claim."
+          "scope": "Stock v1 guarded boot control/candidate, identical board and exact firmware, only reviewed NOR class changed, read-only actual controller array counters, snapshot import unused. Full-board promotion/guest restart/physical qualification not claimed."
         }
       }
     },
