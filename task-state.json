@@ -566,7 +566,7 @@
           "changed": 9,
           "scope": "Read-only /38 touch/wake versus exact /45; startup repeated at 80,582,187 instructions with zero observed fault and guard errors. Changed references are not presumed equivalent."
         },
-        "next": "S01: verify NOR window CI 47526569224; continue independent memory protection, actual guest storage controller and fresh-process persistence. Frozen NOR lacks LoadCommittedImage; do not import upstream private pass as local. Keep S02 and H020 gated.",
+        "next": "S01: check actual architecture CI 47526859034; qualify MPU permissions, fresh-process persistence, actual storage-controller paths and physical map/identity. No full board or firmware changes. Keep S02 and H020 gated.",
         "displayNativeCandidate": {
           "revision": "5dd8c06095a8ac9bd0661877f770740bc73bee50",
           "run": 47516706103,
@@ -728,8 +728,23 @@
         "norWindow": {
           "revision": "51870550d04288a7749cf701fb2f318eb2d21844",
           "run": 47526569224,
-          "status": "in_progress",
-          "scope": "Frozen NOR storage class identical between pinned stock/Faceclaw profiles; exact upstream public driver and six extra bit/reset checks. Component-only; no fresh process, guest SPI or physical proof."
+          "status": "success",
+          "scope": "Frozen NOR storage class identical between pinned stock/Faceclaw profiles; exact upstream public driver and six extra bit/reset checks. Component-only; no fresh process, guest SPI or physical proof.",
+          "job": 145694318866,
+          "hostTests": 2,
+          "upstreamChecks": 31,
+          "additionalChecks": 6,
+          "identicalClass": true,
+          "resetRetention": true,
+          "freshProcessPersistenceVerified": false,
+          "guestSpiVerified": false,
+          "physicalDeviceVerified": false
+        },
+        "m55Architecture": {
+          "revision": "b2185a51aaa0a52e87bec4da9db7f4f635b78eca",
+          "run": 47526859034,
+          "status": "queued",
+          "scope": "Synthetic MVE, SVC, PendSV, IRQ0/28, SysTick, MPU enable/disable smoke only; no MPU access-permission or physical timing claim"
         }
       }
     },

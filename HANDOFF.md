@@ -109,3 +109,6 @@ Actual run 47525902778 / 145692267338 succeeded with 6 guest and 6 host readback
 
 ## S01 MRAM protection verified and frozen NOR test
 Actual MRAM 47526189273 / 145693155281 passed six isolated direct-store tests, entire 4 MiB synthetic fixture unchanged, zero ROM/programmed bytes/CFSR/HFSR; all four workflows green. Lab 51870550d04288a7749cf701fb2f318eb2d21844 adds exact pinned shared NOR component test using upstream public 31-check driver and six bit/reset/erase checks; run 47526569224 in progress. Frozen class lacks later snapshot import; fresh-process persistence and actual guest SPI path remain open. No full board/firmware changes. S01 remains active and system work gated.
+
+## S01 NOR verified and architecture probe queued
+Actual NOR 47526569224 / 145694318866 passed 37 managed-component tests, identical frozen class SHA 984f16651be3ae0cd95fa3184125ec38318f4f7320f6600bb3651d13eeb6b769. All four workflows green. Fresh-process persistence and guest SPI remain open. Lab b2185a51aaa0a52e87bec4da9db7f4f635b78eca adds pinned upstream synthetic architectural probe with explicitly recorded LLVM 18 compiler, exact M55 and negative M4F mailboxes; run 47526859034 queued. No actual board or system changes. S01 open; S02/H020 gated.

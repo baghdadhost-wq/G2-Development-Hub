@@ -38,9 +38,9 @@
       ],
       "pending": [
         {
-          "revision": "51870550d04288a7749cf701fb2f318eb2d21844",
-          "run": 47526569224,
-          "scope": "Exact shared frozen NOR class, 31 upstream and six new bit/reset/erase managed-component checks"
+          "revision": "b2185a51aaa0a52e87bec4da9db7f4f635b78eca",
+          "run": 47526859034,
+          "scope": "Pinned upstream M55 architectural synthetic smoke with M4F negative control, LLVM 18 recorded"
         }
       ],
       "depends": [
@@ -64,6 +64,12 @@
           "revision": "2e64fdb7d7e482458f344227b2c27aed793ea7bc",
           "run": 47526189273,
           "scope": "Six pinned isolated protected MRAM direct-store cases, zero modified bytes in 4 MiB synthetic fixture; not full-board physical protection"
+        },
+        {
+          "kind": "ci",
+          "revision": "51870550d04288a7749cf701fb2f318eb2d21844",
+          "run": 47526569224,
+          "scope": "Identical frozen NOR class, 37 component checks passed, reset retention; not fresh-process or guest SPI"
         }
       ],
       "remaining": [
