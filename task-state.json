@@ -566,7 +566,7 @@
           "changed": 9,
           "scope": "Read-only /38 touch/wake versus exact /45; startup repeated at 80,582,187 instructions with zero observed fault and guard errors. Changed references are not presumed equivalent."
         },
-        "next": "Review all five actual jobs at 47536740878 and queue validation. Continue independent tasks in WORK_QUEUE.json; no early acceptance, no Even-G2 writes.",
+        "next": "Reconcile actual CI for 47537978192 and 47537978343; record each result. GPU ring is state-only and threshold rebase uses exact public frozen model, not prior private model. Continue ready tracks with no physical certification, no Even-G2 writes.",
         "displayNativeCandidate": {
           "revision": "5dd8c06095a8ac9bd0661877f770740bc73bee50",
           "run": 47516706103,
@@ -1270,13 +1270,82 @@
         "parallelNext": {
           "revision": "78da8bc97a9fd5bfe8321ad417f23f76969db11d",
           "run": 47536740878,
-          "status": "queued",
+          "status": "success",
           "jobs": [
             "uart-rx",
             "uart-timeout",
             "pmic-interrupt",
             "watchdog-pending",
             "watchdog-gate"
+          ],
+          "physicalDeviceVerified": false,
+          "passedJobs": 5,
+          "failedJobs": 0,
+          "results": [
+            {
+              "stage": "S04",
+              "id": "uart-rx",
+              "revision": "78da8bc97a9fd5bfe8321ad417f23f76969db11d",
+              "run": 47536740878,
+              "job": 145725753350,
+              "conclusion": "success",
+              "scope": "34 UART0 FIFO checks, corrected outdated UART2 expectation with positive and negative cases",
+              "physicalVerified": false
+            },
+            {
+              "stage": "S04",
+              "id": "uart-timeout",
+              "revision": "78da8bc97a9fd5bfe8321ad417f23f76969db11d",
+              "run": 47536740878,
+              "job": 145725753290,
+              "conclusion": "success",
+              "scope": "49 virtual timeout checks, not measured baud",
+              "physicalVerified": false
+            },
+            {
+              "stage": "S05",
+              "id": "pmic-interrupt",
+              "revision": "78da8bc97a9fd5bfe8321ad417f23f76969db11d",
+              "run": 47536740878,
+              "job": 145725753568,
+              "conclusion": "success",
+              "scope": "83 isolated PMIC event and enable register checks",
+              "physicalVerified": false
+            },
+            {
+              "stage": "S06",
+              "id": "watchdog-pending",
+              "revision": "78da8bc97a9fd5bfe8321ad417f23f76969db11d",
+              "run": 47536740878,
+              "job": 145725753017,
+              "conclusion": "success",
+              "scope": "2 virtual pending/mask/restart and software interrupt cases",
+              "physicalVerified": false
+            },
+            {
+              "stage": "S02",
+              "id": "watchdog-gate",
+              "revision": "78da8bc97a9fd5bfe8321ad417f23f76969db11d",
+              "run": 47536740878,
+              "job": 145725753345,
+              "conclusion": "success",
+              "scope": "4 reset-request gating cases; actual reset delivery not established",
+              "physicalVerified": false
+            }
+          ]
+        },
+        "parallelFourth": {
+          "revision": "0ebe1a3046dfd4e3918c20ac1d45358fd84f2b94",
+          "runs": [
+            47537978192,
+            47537978343
+          ],
+          "status": "queued",
+          "jobs": [
+            "imu-threshold",
+            "watchdog-negative",
+            "recovery-power",
+            "gpu-ring-lifecycle"
           ],
           "physicalDeviceVerified": false
         }

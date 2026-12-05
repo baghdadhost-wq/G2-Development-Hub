@@ -13,14 +13,15 @@
     "parallel": "Independent component and research lanes; serialize shared-board changes; acceptance sequential"
   },
   "checkpoint": {
-    "reviewedLab": "ff83d72090b64a4b806763bcf32f74f7869662ea",
-    "latestLab": "78da8bc97a9fd5bfe8321ad417f23f76969db11d",
-    "reviewedRun": 47536293581,
+    "reviewedLab": "78da8bc97a9fd5bfe8321ad417f23f76969db11d",
+    "latestLab": "0ebe1a3046dfd4e3918c20ac1d45358fd84f2b94",
+    "reviewedRun": 47536740878,
     "pendingRuns": [
-      47536740878,
-      47536740990,
-      47536740962,
-      47536740873
+      47537978192,
+      47537978343,
+      47537978312,
+      47537978195,
+      47537978193
     ],
     "acceptedStages": [
       "S00"
@@ -28,11 +29,11 @@
     "acceptanceStage": "S01",
     "physicalParity": false,
     "reviewedRegressionRuns": [
-      47536293607,
-      47536293552,
-      47536293544
+      47536740990,
+      47536740962,
+      47536740873
     ],
-    "reviewedHubRun": 47536394602
+    "reviewedHubRun": 47536874856
   },
   "completedScoped": [
     {
@@ -154,6 +155,56 @@
       "conclusion": "failure",
       "scope": "Old UART0 suite expects UART2 rejection; current exact pinned controller permits interrupt-enabled UART0/2. No controller defect established",
       "physicalVerified": false
+    },
+    {
+      "stage": "S04",
+      "id": "uart-rx",
+      "revision": "78da8bc97a9fd5bfe8321ad417f23f76969db11d",
+      "run": 47536740878,
+      "job": 145725753350,
+      "conclusion": "success",
+      "scope": "34 UART0 FIFO checks, corrected outdated UART2 expectation with positive and negative cases",
+      "physicalVerified": false
+    },
+    {
+      "stage": "S04",
+      "id": "uart-timeout",
+      "revision": "78da8bc97a9fd5bfe8321ad417f23f76969db11d",
+      "run": 47536740878,
+      "job": 145725753290,
+      "conclusion": "success",
+      "scope": "49 virtual timeout checks, not measured baud",
+      "physicalVerified": false
+    },
+    {
+      "stage": "S05",
+      "id": "pmic-interrupt",
+      "revision": "78da8bc97a9fd5bfe8321ad417f23f76969db11d",
+      "run": 47536740878,
+      "job": 145725753568,
+      "conclusion": "success",
+      "scope": "83 isolated PMIC event and enable register checks",
+      "physicalVerified": false
+    },
+    {
+      "stage": "S06",
+      "id": "watchdog-pending",
+      "revision": "78da8bc97a9fd5bfe8321ad417f23f76969db11d",
+      "run": 47536740878,
+      "job": 145725753017,
+      "conclusion": "success",
+      "scope": "2 virtual pending/mask/restart and software interrupt cases",
+      "physicalVerified": false
+    },
+    {
+      "stage": "S02",
+      "id": "watchdog-gate",
+      "revision": "78da8bc97a9fd5bfe8321ad417f23f76969db11d",
+      "run": 47536740878,
+      "job": 145725753345,
+      "conclusion": "success",
+      "scope": "4 reset-request gating cases; actual reset delivery not established",
+      "physicalVerified": false
     }
   ],
   "priorEvidence": [
@@ -221,24 +272,19 @@
     {
       "stage": "S04",
       "id": "uart-rx",
-      "state": "pending_ci",
-      "next": "Review corrected test with UART2 positive and UART1/3, interrupts-off negative checks; no model change",
+      "state": "verified_scoped",
+      "next": "Retain scoped result; integration requires independently qualified board and physical behavior.",
       "blocker": "Corrected expectation still needs actual CI",
       "scope": "Independent research/diagnostic only, not acceptance",
       "evidence": {
         "stage": "S04",
         "id": "uart-rx",
-        "revision": "ff83d72090b64a4b806763bcf32f74f7869662ea",
-        "run": 47536293581,
-        "job": 145724383552,
-        "conclusion": "failure",
-        "scope": "Old UART0 suite expects UART2 rejection; current exact pinned controller permits interrupt-enabled UART0/2. No controller defect established",
-        "physicalVerified": false
-      },
-      "pending": {
         "revision": "78da8bc97a9fd5bfe8321ad417f23f76969db11d",
         "run": 47536740878,
-        "jobName": "guest (uart-rx)"
+        "job": 145725753350,
+        "conclusion": "success",
+        "scope": "34 UART0 FIFO checks, corrected outdated UART2 expectation with positive and negative cases",
+        "physicalVerified": false
       }
     },
     {
@@ -338,53 +384,125 @@
     {
       "stage": "S04",
       "id": "uart-timeout",
-      "state": "pending_ci",
-      "next": "Verify opt-in UART0 nominal virtual timeout and cancellation",
+      "state": "verified_scoped",
+      "next": "Retain scoped result; integration requires independently qualified board and physical behavior.",
       "blocker": "Physical baud and timing unknown",
       "scope": "Independent isolated diagnostic only, not acceptance",
-      "pending": {
+      "evidence": {
+        "stage": "S04",
+        "id": "uart-timeout",
         "revision": "78da8bc97a9fd5bfe8321ad417f23f76969db11d",
         "run": 47536740878,
-        "jobName": "guest (uart-timeout)"
+        "job": 145725753290,
+        "conclusion": "success",
+        "scope": "49 virtual timeout checks, not measured baud",
+        "physicalVerified": false
       }
     },
     {
       "stage": "S05",
       "id": "pmic-interrupt",
-      "state": "pending_ci",
-      "next": "Verify idle PMIC W1S/W1C event and enable registers",
+      "state": "verified_scoped",
+      "next": "Retain scoped result; integration requires independently qualified board and physical behavior.",
       "blocker": "No physical IRQ wiring",
       "scope": "Independent isolated diagnostic only, not acceptance",
-      "pending": {
+      "evidence": {
+        "stage": "S05",
+        "id": "pmic-interrupt",
         "revision": "78da8bc97a9fd5bfe8321ad417f23f76969db11d",
         "run": 47536740878,
-        "jobName": "guest (pmic-interrupt)"
+        "job": 145725753568,
+        "conclusion": "success",
+        "scope": "83 isolated PMIC event and enable register checks",
+        "physicalVerified": false
       }
     },
     {
       "stage": "S06",
       "id": "watchdog-pending",
-      "state": "pending_ci",
-      "next": "Verify pending interrupt, mask, restart and software-pending semantics",
+      "state": "verified_scoped",
+      "next": "Retain scoped result; integration requires independently qualified board and physical behavior.",
       "blocker": "Physical clock and IRQ behavior unknown",
       "scope": "Independent isolated diagnostic only, not acceptance",
-      "pending": {
+      "evidence": {
+        "stage": "S06",
+        "id": "watchdog-pending",
         "revision": "78da8bc97a9fd5bfe8321ad417f23f76969db11d",
         "run": 47536740878,
-        "jobName": "guest (watchdog-pending)"
+        "job": 145725753017,
+        "conclusion": "success",
+        "scope": "2 virtual pending/mask/restart and software interrupt cases",
+        "physicalVerified": false
       }
     },
     {
       "stage": "S02",
       "id": "watchdog-gate",
-      "state": "pending_ci",
-      "next": "Verify watchdog request gating in reset-controller fixture",
+      "state": "verified_scoped",
+      "next": "Retain scoped result; integration requires independently qualified board and physical behavior.",
       "blocker": "Actual reset delivery and physical gate unknown",
       "scope": "Independent isolated diagnostic only, not acceptance",
-      "pending": {
+      "evidence": {
+        "stage": "S02",
+        "id": "watchdog-gate",
         "revision": "78da8bc97a9fd5bfe8321ad417f23f76969db11d",
         "run": 47536740878,
-        "jobName": "guest (watchdog-gate)"
+        "job": 145725753345,
+        "conclusion": "success",
+        "scope": "4 reset-request gating cases; actual reset delivery not established",
+        "physicalVerified": false
+      }
+    },
+    {
+      "stage": "S03",
+      "id": "gpu-ring-lifecycle",
+      "state": "pending_ci",
+      "next": "Inspect isolated command-list completion, rejection, ack and reset; no fabricated raster",
+      "blocker": "Guest submission and rendering not verified",
+      "scope": "Independent isolated diagnostic only, not acceptance",
+      "pending": {
+        "revision": "0ebe1a3046dfd4e3918c20ac1d45358fd84f2b94",
+        "run": 47537978343,
+        "jobName": "guest"
+      }
+    },
+    {
+      "stage": "S05",
+      "id": "imu-threshold",
+      "state": "pending_ci",
+      "next": "Inspect IOM status transfer and stale threshold acknowledgment with exact frozen public model",
+      "blocker": "Private intermediate unavailable; input rebase must pass without changing assertions",
+      "scope": "Independent isolated diagnostic only, not acceptance",
+      "pending": {
+        "revision": "0ebe1a3046dfd4e3918c20ac1d45358fd84f2b94",
+        "run": 47537978192,
+        "jobName": "guest (imu-threshold)"
+      }
+    },
+    {
+      "stage": "S06",
+      "id": "watchdog-negative",
+      "state": "pending_ci",
+      "next": "Inspect strict rejection for unsupported clock, partial access and invalid restart",
+      "blocker": "Negative diagnostic abort not physical bus fault",
+      "scope": "Independent isolated diagnostic only, not acceptance",
+      "pending": {
+        "revision": "0ebe1a3046dfd4e3918c20ac1d45358fd84f2b94",
+        "run": 47537978192,
+        "jobName": "guest (watchdog-negative)"
+      }
+    },
+    {
+      "stage": "S07",
+      "id": "recovery-power",
+      "state": "pending_ci",
+      "next": "Inspect isolated power cycle and explicit failed power responses",
+      "blocker": "Not full firmware update/recovery or physical power loss",
+      "scope": "Independent isolated diagnostic only, not acceptance",
+      "pending": {
+        "revision": "0ebe1a3046dfd4e3918c20ac1d45358fd84f2b94",
+        "run": 47537978192,
+        "jobName": "guest (recovery-power)"
       }
     }
   ]

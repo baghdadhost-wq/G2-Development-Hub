@@ -299,7 +299,7 @@
         "jobs": [
           "watchdog-gate"
         ],
-        "state": "in_progress",
+        "state": "tested",
         "dependsOnAccepted": [
           "S00"
         ],
@@ -325,6 +325,16 @@
             "conclusion": "success",
             "scope": "7 candidate cases; 12 checks; isolated reset only",
             "physicalVerified": false
+          },
+          {
+            "stage": "S02",
+            "id": "watchdog-gate",
+            "revision": "78da8bc97a9fd5bfe8321ad417f23f76969db11d",
+            "run": 47536740878,
+            "job": 145725753345,
+            "conclusion": "success",
+            "scope": "4 reset-request gating cases; actual reset delivery not established",
+            "physicalVerified": false
           }
         ]
       },
@@ -333,14 +343,14 @@
         "id": "gpu",
         "scope": "GPU packing and texture policies, not panel or live guest",
         "jobs": [
-          "gpu"
+          "gpu-ring-lifecycle"
         ],
-        "state": "tested",
+        "state": "in_progress",
         "dependsOnAccepted": [
           "S00"
         ],
-        "revision": "5d9852f30157a9f2f0f102d1307dd78f7378d297",
-        "run": 47534040560,
+        "revision": "0ebe1a3046dfd4e3918c20ac1d45358fd84f2b94",
+        "run": 47537978343,
         "evidence": [
           {
             "stage": "S03",
@@ -362,7 +372,7 @@
           "uart-rx",
           "uart-timeout"
         ],
-        "state": "in_progress",
+        "state": "tested",
         "dependsOnAccepted": [
           "S00"
         ],
@@ -408,6 +418,26 @@
             "conclusion": "failure",
             "scope": "Old UART0 suite expects UART2 rejection; current exact pinned controller permits interrupt-enabled UART0/2. No controller defect established",
             "physicalVerified": false
+          },
+          {
+            "stage": "S04",
+            "id": "uart-rx",
+            "revision": "78da8bc97a9fd5bfe8321ad417f23f76969db11d",
+            "run": 47536740878,
+            "job": 145725753350,
+            "conclusion": "success",
+            "scope": "34 UART0 FIFO checks, corrected outdated UART2 expectation with positive and negative cases",
+            "physicalVerified": false
+          },
+          {
+            "stage": "S04",
+            "id": "uart-timeout",
+            "revision": "78da8bc97a9fd5bfe8321ad417f23f76969db11d",
+            "run": 47536740878,
+            "job": 145725753290,
+            "conclusion": "success",
+            "scope": "49 virtual timeout checks, not measured baud",
+            "physicalVerified": false
           }
         ]
       },
@@ -416,14 +446,14 @@
         "id": "sensors",
         "scope": "IMU raw FIFO 16/32 bytes, synthetic only",
         "jobs": [
-          "pmic-interrupt"
+          "imu-threshold"
         ],
         "state": "in_progress",
         "dependsOnAccepted": [
           "S00"
         ],
-        "revision": "78da8bc97a9fd5bfe8321ad417f23f76969db11d",
-        "run": 47536740878,
+        "revision": "0ebe1a3046dfd4e3918c20ac1d45358fd84f2b94",
+        "run": 47537978192,
         "evidence": [
           {
             "stage": "S05",
@@ -454,6 +484,16 @@
             "conclusion": "success",
             "scope": "162 isolated PMIC GPIO configuration checks",
             "physicalVerified": false
+          },
+          {
+            "stage": "S05",
+            "id": "pmic-interrupt",
+            "revision": "78da8bc97a9fd5bfe8321ad417f23f76969db11d",
+            "run": 47536740878,
+            "job": 145725753568,
+            "conclusion": "success",
+            "scope": "83 isolated PMIC event and enable register checks",
+            "physicalVerified": false
           }
         ]
       },
@@ -462,14 +502,14 @@
         "id": "timing",
         "scope": "Watchdog virtual clock, interrupt and restart",
         "jobs": [
-          "watchdog-pending"
+          "watchdog-negative"
         ],
         "state": "in_progress",
         "dependsOnAccepted": [
           "S00"
         ],
-        "revision": "78da8bc97a9fd5bfe8321ad417f23f76969db11d",
-        "run": 47536740878,
+        "revision": "0ebe1a3046dfd4e3918c20ac1d45358fd84f2b94",
+        "run": 47537978192,
         "evidence": [
           {
             "stage": "S06",
@@ -489,6 +529,16 @@
             "job": 145724383630,
             "conclusion": "success",
             "scope": "4 additional nominal virtual counter/divider cases",
+            "physicalVerified": false
+          },
+          {
+            "stage": "S06",
+            "id": "watchdog-pending",
+            "revision": "78da8bc97a9fd5bfe8321ad417f23f76969db11d",
+            "run": 47536740878,
+            "job": 145725753017,
+            "conclusion": "success",
+            "scope": "2 virtual pending/mask/restart and software interrupt cases",
             "physicalVerified": false
           }
         ]
