@@ -6,16 +6,27 @@
       "project": "hub",
       "title": "Central orchestration and read-only exact-commit evidence",
       "depends": [],
-      "state": "implemented"
+      "state": "implemented",
+      "evidence": "Central status run 47507717975 succeeded on 7fdffca6f469b4444d9d72e0c8b30f67c6be96fc; unified qualification pending."
     },
     {
       "id": "H002",
       "project": "app",
       "title": "Fix ICU-less Android compatibility: replace Unicode property escape in textwrap",
       "depends": [],
-      "state": "ready",
+      "state": "implemented",
       "source": "F006",
-      "evidence": "47507066935 / 145633692677; unicode-class regression"
+      "evidence": {
+        "appRevision": "28bc38e89bc7f559b07fd7f00b46723317d88b37",
+        "labRevision": "6c9f786268d3aff1a355b504e04f66e7f59ff1e4",
+        "focusedTests": "10/10 independent wrapping vectors executed from reviewed code with TS annotations removed; 2501 Unicode-16 marks in 321 ranges checked; full tsc and native regression not yet verified",
+        "appRun": 47508265977,
+        "labRuns": [
+          47508134487,
+          47508134474,
+          47508134536
+        ]
+      }
     },
     {
       "id": "H003",
@@ -24,7 +35,14 @@
       "depends": [],
       "state": "ready",
       "source": "F003/F006",
-      "evidence": "47507066935 / 145633692666"
+      "evidence": {
+        "previousRun": 47507066935,
+        "previousJob": 145633692666,
+        "failure": "Kotlin 2.4.20 plugin artifact not resolved from Google/Maven Central/Plugin Portal",
+        "retryRun": 47508265977,
+        "retryJob": 145637414872,
+        "status": "in_progress; unchanged version"
+      }
     },
     {
       "id": "H004",
@@ -104,7 +122,12 @@
       "title": "Review dependency advisories and mitigate confirmed runtime risks",
       "depends": [],
       "state": "ready",
-      "source": "F015"
+      "source": "F015",
+      "evidence": {
+        "run": 47507066935,
+        "job": 145633692666,
+        "observed": "npm ci reported 20 vulnerabilities (1 low, 4 moderate, 14 high, 1 critical); no advisory names, exposure or fix verified. Need full and runtime-only npm audit JSON, review dependency paths; no forced upgrade."
+      }
     },
     {
       "id": "H012",
