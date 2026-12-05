@@ -7,14 +7,18 @@
       "title": "Central orchestration and read-only exact-commit evidence",
       "depends": [],
       "state": "implemented",
-      "evidence": "Central status run 47507717975 succeeded on 7fdffca6f469b4444d9d72e0c8b30f67c6be96fc; unified qualification pending."
+      "evidence": {
+        "previousRun": 47508514567,
+        "previousJob": 145638188359,
+        "failure": "test assumed static initial eligible task IDs; changed to state-independent tests and synthetic transition fixtures; gate now rejects missing/wrong-workflow/wrong-SHA evidence"
+      }
     },
     {
       "id": "H002",
       "project": "app",
       "title": "Fix ICU-less Android compatibility: replace Unicode property escape in textwrap",
       "depends": [],
-      "state": "implemented",
+      "state": "verified",
       "source": "F006",
       "evidence": {
         "appRevision": "6c132caab013cb3683a8e577b4437b50603e58b2",
@@ -28,7 +32,15 @@
         ],
         "previousRun": 47508265977,
         "previousJob": 145637414880,
-        "previousFailure": "17 existing isolated VM fixture failures from newly introduced import"
+        "previousFailure": "17 existing isolated VM fixture failures from newly introduced import",
+        "run": 47508461054,
+        "job": 145638019068,
+        "tests": 1541,
+        "passed": 1537,
+        "failed": 0,
+        "skipped": 4,
+        "headerTests": 3,
+        "scope": "Host regression and ICU-less source guard; not physical Android test or new candidate CI"
       }
     },
     {
@@ -42,9 +54,9 @@
         "previousRun": 47507066935,
         "previousJob": 145633692666,
         "failure": "Kotlin 2.4.20 plugin artifact not resolved from Google/Maven Central/Plugin Portal",
-        "retryRun": 47508265977,
-        "retryJob": 145637414872,
-        "status": "in_progress; unchanged version",
+        "retryRun": 47508461054,
+        "retryJob": 145638019098,
+        "status": "still running on previous candidate; current candidate run 47508831928",
         "newCandidateRetryRun": 47508461054
       }
     },
@@ -57,7 +69,18 @@
         "H003"
       ],
       "state": "pending",
-      "source": "F006/F016"
+      "source": "F006/F016",
+      "evidence": {
+        "labRevision": "c2f29e4c891f44a97ebc50173c0456e9055e2d05",
+        "labRuns": [
+          47508734537,
+          47508734526,
+          47508734615
+        ],
+        "labConclusion": "all passed; old app pin for committed mode",
+        "freshRun": 47508831928,
+        "scope": "fixture integrity validated; exact peer compiled modules required for fresh mode; fresh Kotlin pending"
+      }
     },
     {
       "id": "H005",
@@ -67,7 +90,15 @@
         "H002"
       ],
       "state": "pending",
-      "source": "F003/F004"
+      "source": "F003/F004",
+      "evidence": {
+        "previousRun": 47508461056,
+        "job": 145638018932,
+        "revision": "6c132caab013cb3683a8e577b4437b50603e58b2",
+        "hostRegression": "passed",
+        "nativeFramework": "in_progress",
+        "latestRun": 47508831856
+      }
     },
     {
       "id": "H006",
@@ -130,7 +161,10 @@
       "evidence": {
         "run": 47507066935,
         "job": 145633692666,
-        "observed": "npm ci reported 20 vulnerabilities (1 low, 4 moderate, 14 high, 1 critical); no advisory names, exposure or fix verified. Need full and runtime-only npm audit JSON, review dependency paths; no forced upgrade."
+        "observed": "npm ci reported 20 vulnerabilities (1 low, 4 moderate, 14 high, 1 critical); no advisory names, exposure or fix verified. Need full and runtime-only npm audit JSON, review dependency paths; no forced upgrade.",
+        "revision": "caa43939ef77a3524d04cfee1508a14eac9371df",
+        "auditRun": 47508831854,
+        "scope": "read-only npm lockfile audits, full and omit-dev for 3 projects; advisory exposure/mitigations not verified"
       }
     },
     {

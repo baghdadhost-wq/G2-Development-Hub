@@ -4,7 +4,7 @@
     "lab": {
       "repository": "baghdadhost-wq/G2-Virtual-Lab",
       "branch": "main",
-      "revision": "6c9f786268d3aff1a355b504e04f66e7f59ff1e4",
+      "revision": "c2f29e4c891f44a97ebc50173c0456e9055e2d05",
       "license": "MIT",
       "workflows": [
         "tests.yml",
@@ -15,7 +15,7 @@
     "app": {
       "repository": "baghdadhost-wq/Faceclaw-Extended",
       "branch": "main",
-      "revision": "6c132caab013cb3683a8e577b4437b50603e58b2",
+      "revision": "caa43939ef77a3524d04cfee1508a14eac9371df",
       "license": "GPL-3.0",
       "workflows": [
         "tests.yml",
@@ -24,5 +24,5 @@
       ]
     }
   },
-  "note": "Candidate pair, NOT qualified for release. App pins new lab contract; lab retains older app compatibility pin until reviewed fresh evidence. Exact-commit CI in progress."
+  "note": "Candidate pair only. App pins stricter lab evidence; lab's committed-recording check uses an older app pin. Dependency advisory collection is separate from zero-risk and release qualification."
 }

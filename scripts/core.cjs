@@ -16,6 +16,16 @@ function validateTasks(graph){
 }
 function nextTasks(graph){validateTasks(graph);const done=new Set(graph.tasks.filter(t=>t.state==='verified').map(t=>t.id));return graph.tasks.filter(t=>['ready','pending'].includes(t.state)&&t.depends.every(d=>done.has(d)))}
 function selectRun(runs,sha){return runs.filter(r=>r.head_sha===sha).sort((a,b)=>b.id-a.id||b.run_attempt-a.run_attempt)[0]||null}
-function gate(report){return Object.values(report.projects).every(p=>p.workflows.length&&p.workflows.every(w=>w.run&&w.run.status==='completed'&&w.run.conclusion==='success'))}
+function gate(report){
+ const projects=report?.projects;
+ if(!projects||Object.keys(projects).sort().join(',')!=='app,lab')return false;
+ return Object.entries(expected).every(([key,ex])=>{
+  const p=projects[key];
+  return p&&p.repository===ex.repository&&/^[a-f0-9]{40}$/.test(p.revision||'')&&Array.isArray(p.workflows)&&p.workflows.length===ex.workflows.length&&ex.workflows.every(file=>{
+   const matches=p.workflows.filter(w=>w.file===file);if(matches.length!==1)return false;
+   const r=matches[0].run;return r&&r.head_sha===p.revision&&r.status==='completed'&&r.conclusion==='success';
+  });
+ });
+}
 function read(name){return JSON.parse(fs.readFileSync(path.join(__dirname,'..',name),'utf8'))}
 module.exports={validateLock,validateTasks,nextTasks,selectRun,gate,read};

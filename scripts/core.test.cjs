@@ -1,8 +1,37 @@
 'use strict';
 const {test}=require('node:test'),a=require('node:assert/strict'),{validateLock,validateTasks,nextTasks,selectRun,gate,read}=require('./core.cjs');
-test('real project lock and dependency graph are valid',()=>{validateLock(read('projects.lock.json'));validateTasks(read('task-state.json'));a.deepEqual(nextTasks(read('task-state.json')).map(t=>t.id),['H002','H003','H011'])});
+const fixture=()=>({schema:1,tasks:[
+ {id:'H900',project:'app',title:'base',state:'ready',depends:[]},
+ {id:'H901',project:'both',title:'dependent',state:'pending',depends:['H900']},
+ {id:'H902',project:'lab',title:'deferred',state:'deferred',depends:[]},
+ {id:'H903',project:'lab',title:'independent',state:'ready',depends:[]},
+ {id:'H904',project:'hub',title:'blocked',state:'blocked',depends:[]}
+]});
+test('real project lock and changing dependency graph are valid',()=>{
+ validateLock(read('projects.lock.json'));const g=validateTasks(read('task-state.json'));const map=new Map(g.tasks.map(t=>[t.id,t]));
+ for(const t of nextTasks(g)){a.ok(['ready','pending'].includes(t.state));a.ok(t.depends.every(id=>map.get(id).state==='verified'));}
+});
+test('eligibility changes only when dependencies are verified',()=>{
+ const g=fixture(),ids=()=>nextTasks(g).map(t=>t.id);
+ a.deepEqual(ids(),['H900','H903']);g.tasks[0].state='implemented';a.deepEqual(ids(),['H903']);
+ g.tasks[0].state='verified';g.tasks[0].evidence='actual run';a.deepEqual(ids(),['H901','H903']);
+});
 test('reject mutable ref and unknown repository',()=>{let l=read('projects.lock.json');l.projects.app.revision='main';a.throws(()=>validateLock(l));l=read('projects.lock.json');l.projects.lab.repository='other/repo';a.throws(()=>validateLock(l))});
-test('reject missing dependencies and cycles',()=>{let g=read('task-state.json');g.tasks[0].depends=['H999'];a.throws(()=>validateTasks(g),/unknown dependency/);g=read('task-state.json');g.tasks[0].depends=['H001'];a.throws(()=>validateTasks(g),/cycle/)});
-test('verified work must have evidence and verified dependencies',()=>{let g=read('task-state.json');g.tasks[3].state='verified';g.tasks[3].evidence='run';a.throws(()=>validateTasks(g),/unverified dependency/)});
+test('reject missing dependencies and cycles',()=>{let g=fixture();g.tasks[0].depends=['H999'];a.throws(()=>validateTasks(g),/unknown dependency/);g=fixture();g.tasks[0].depends=['H901'];a.throws(()=>validateTasks(g),/cycle/)});
+test('verified work must have evidence and verified dependencies',()=>{const g=fixture();g.tasks[1].state='verified';g.tasks[1].evidence='run';a.throws(()=>validateTasks(g),/unverified dependency/);g.tasks[0].state='verified';a.throws(()=>validateTasks(g),/unverified dependency/)});
 test('choose latest run for exact SHA only',()=>{const runs=[{id:3,head_sha:'other',conclusion:'success'},{id:1,head_sha:'pin',conclusion:'success'},{id:2,head_sha:'pin',conclusion:'failure'}];a.equal(selectRun(runs,'pin').id,2);a.equal(selectRun(runs,'missing'),null)});
-test('gate fails closed for missing, queued or failed results',()=>{const report=run=>({projects:{lab:{workflows:[{run}]},app:{workflows:[{run:{status:'completed',conclusion:'success'}}]}}});for(const x of [null,{status:'queued'},{status:'completed',conclusion:'failure'}])a.equal(gate(report(x)),false);a.equal(gate(report({status:'completed',conclusion:'success'})),true)});
+function report(){const {projects}=read('projects.lock.json');for(const p of Object.values(projects))p.workflows=p.workflows.map(file=>({file,run:{head_sha:p.revision,status:'completed',conclusion:'success'}}));return {projects};}
+test('gate fails closed for missing, queued, failed, wrong-SHA or duplicate workflows and missing projects',()=>{
+ a.equal(gate(report()),true);
+ for(const change of [
+  r=>r.projects.lab.workflows[0].run=null,
+  r=>r.projects.lab.workflows[0].run.status='queued',
+  r=>r.projects.lab.workflows[0].run.conclusion='failure',
+  r=>r.projects.lab.workflows[0].run.head_sha='0'.repeat(40),
+  r=>r.projects.lab.workflows.pop(),
+  r=>r.projects.lab.workflows[0]=r.projects.lab.workflows[1],
+  r=>delete r.projects.app,
+  r=>r.projects={},
+  r=>r.projects.app.repository='other/repo'
+ ]){const r=report();change(r);a.equal(gate(r),false);}
+});
