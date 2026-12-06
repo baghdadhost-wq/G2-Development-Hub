@@ -25,3 +25,7 @@ Prior firmware 47571489434 native regression passed. Lab b0023e573730bb73fec9101
 
 ## Final batch actual results
 5ffe9a6545bb196ba105219d052727675692138d: IMU identity candidate 47635746186 / 146038378149 passed 32 configuration assertions plus 16 host tests. Frozen baseline constructor failure preserved; only disposable source namespace replaced. All five workflows completed successfully (47635746176, 47635746179, 47635746182, 47635746186, 47635746187). No pending lab jobs from this batch. No physical/production board promotion; S00 only accepted. Next blocked work: independently justify exact physical board contracts, capture storage/dual-panel/BLE/FPC/reset/touch evidence. Do not treat successful diagnostics as full qualification or start H020-H022 prematurely. Even-G2 and Faceclaw-Extended unchanged.
+
+
+## Merged batch 1 — new independent lanes
+Lab a43c58fdcc30a32ab2ff0dba7e9327f64e715560: guest grayscale raster (test-only MMIO, 4 pixels and neighboring guard bytes); IMU FIFO GPIO INT1 using exact frozen GPIO owner + public component; PMIC BUCK digital registers; Ambiq datasheet section 5.3.1 security contract, no configured attribution claim. Actual runs pending in WORK_QUEUE.json. Prior central 47635840247 failed in test fixture assuming at least one pending task; fixed negative test to construct its own pending case even when real queue empty. No acceptance change, physical claim, production board change, Faceclaw-Extended or Even-G2 writes. All prior scoped successes preserved.

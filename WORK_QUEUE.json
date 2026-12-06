@@ -14,9 +14,16 @@
   },
   "checkpoint": {
     "reviewedLab": "5ffe9a6545bb196ba105219d052727675692138d",
-    "latestLab": "5ffe9a6545bb196ba105219d052727675692138d",
+    "latestLab": "a43c58fdcc30a32ab2ff0dba7e9327f64e715560",
     "reviewedRun": 47635746186,
-    "pendingRuns": [],
+    "pendingRuns": [
+      47636841691,
+      47636841729,
+      47636841767,
+      47636841697,
+      47636841704,
+      47636841693
+    ],
     "acceptedStages": [
       "S00"
     ],
@@ -51,7 +58,7 @@
       47635746176,
       47635746187
     ],
-    "reviewedHubRun": 47538856137
+    "reviewedHubRun": 47635840247
   },
   "completedScoped": [
     {
@@ -525,8 +532,8 @@
       "stage": "S01",
       "id": "trustzone",
       "state": "ready",
-      "next": "Inventory complete; obtain documented exact SoC security attribution and authorized observations",
-      "blocker": "No explicit security config in frozen sources; state unknown",
+      "next": "Use Ambiq datasheet section 5.3.1: separate CPU SAU and external-master TGU/SSRAM protection, then obtain actual configured attribution",
+      "blocker": "Chip family supports TrustZone; exact G2 revision and firmware partition still unknown",
       "scope": "Independent research/diagnostic only, not acceptance"
     },
     {
@@ -1108,7 +1115,7 @@
       "stage": "S05",
       "id": "imu-config",
       "state": "blocked",
-      "next": "Retain failure; separate identity candidate is pending",
+      "next": "Retain frozen failure; separate identity candidate verified in 47635746186",
       "blocker": "Frozen identity constructor and pinned test use different versions",
       "scope": "Independent diagnostic only, not acceptance",
       "evidence": {
@@ -1156,6 +1163,45 @@
         "conclusion": "success",
         "scope": "32 isolated IMU FIFO configuration checks with pinned replacement identity namespace; production model unchanged, no real sensor/physical IRQ",
         "physicalVerified": false
+      }
+    },
+    {
+      "stage": "S03",
+      "id": "guest-raster",
+      "state": "pending_ci",
+      "next": "Verify actual M55 grayscale raster command and unchanged adjacent bytes via test-only MMIO",
+      "blocker": "Actual CI pending; no physical evidence",
+      "scope": "Independent diagnostic, not stage acceptance",
+      "pending": {
+        "revision": "a43c58fdcc30a32ab2ff0dba7e9327f64e715560",
+        "run": 47636841697,
+        "jobName": "guest"
+      }
+    },
+    {
+      "stage": "S05",
+      "id": "imu-gpio",
+      "state": "pending_ci",
+      "next": "Verify FIFO INT1 GPIO propagation and virtual pulse profiles",
+      "blocker": "Actual CI pending; no physical evidence",
+      "scope": "Independent diagnostic, not stage acceptance",
+      "pending": {
+        "revision": "a43c58fdcc30a32ab2ff0dba7e9327f64e715560",
+        "run": 47636841729,
+        "jobName": "diagnostic (imu-gpio)"
+      }
+    },
+    {
+      "stage": "S06",
+      "id": "pmic-buck",
+      "state": "pending_ci",
+      "next": "Verify BUCK digital storage and requests only",
+      "blocker": "Actual CI pending; no physical evidence",
+      "scope": "Independent diagnostic, not stage acceptance",
+      "pending": {
+        "revision": "a43c58fdcc30a32ab2ff0dba7e9327f64e715560",
+        "run": 47636841729,
+        "jobName": "diagnostic (pmic-buck)"
       }
     }
   ]
