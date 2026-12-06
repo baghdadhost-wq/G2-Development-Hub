@@ -21,3 +21,7 @@ Prior firmware 47571489434 native regression passed. Lab b0023e573730bb73fec9101
 
 ## Final consolidated batch follow-up
 47635522110: reference boundary audit 146037649058 passed; storage, BLE, reset, touch, panel sources pinned, native/private evidence not reproduced. IMU config 146037649351 failed at REPL load because frozen identity lacks initialIregReady; no assertions executed. Candidate 5ffe9a6545bb196ba105219d052727675692138d replaces only the complete IMU identity namespace in disposable copies with exact pinned public source, preserves frozen failure, board and test body unchanged. New 47635746186 pending; latest regressions tracked. Previous regressions 47635522068/054/014/035 all passed. No physical or production board promotion; S00 only accepted. Even-G2 and Faceclaw-Extended untouched.
+
+
+## Final batch actual results
+5ffe9a6545bb196ba105219d052727675692138d: IMU identity candidate 47635746186 / 146038378149 passed 32 configuration assertions plus 16 host tests. Frozen baseline constructor failure preserved; only disposable source namespace replaced. All five workflows completed successfully (47635746176, 47635746179, 47635746182, 47635746186, 47635746187). No pending lab jobs from this batch. No physical/production board promotion; S00 only accepted. Next blocked work: independently justify exact physical board contracts, capture storage/dual-panel/BLE/FPC/reset/touch evidence. Do not treat successful diagnostics as full qualification or start H020-H022 prematurely. Even-G2 and Faceclaw-Extended unchanged.

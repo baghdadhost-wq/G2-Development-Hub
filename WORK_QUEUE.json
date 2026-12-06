@@ -13,15 +13,10 @@
     "parallel": "Independent component and research lanes; serialize shared-board changes; acceptance sequential"
   },
   "checkpoint": {
-    "reviewedLab": "5f01378672fd1d6bae137b3100d5061f10e1e340",
+    "reviewedLab": "5ffe9a6545bb196ba105219d052727675692138d",
     "latestLab": "5ffe9a6545bb196ba105219d052727675692138d",
-    "reviewedRun": 47635522110,
-    "pendingRuns": [
-      47635746179,
-      47635746186,
-      47635746182,
-      47635746176
-    ],
+    "reviewedRun": 47635746186,
+    "pendingRuns": [],
     "acceptedStages": [
       "S00"
     ],
@@ -50,7 +45,11 @@
       47635522068,
       47635522054,
       47635522014,
-      47635522035
+      47635522035,
+      47635746179,
+      47635746182,
+      47635746176,
+      47635746187
     ],
     "reviewedHubRun": 47538856137
   },
@@ -503,6 +502,16 @@
       "job": 146037649058,
       "conclusion": "success",
       "scope": "Five pinned public reference sources checked; required native/private capture evidence not reproduced; panel one virtual temple only",
+      "physicalVerified": false
+    },
+    {
+      "stage": "S05",
+      "id": "imu-config-candidate",
+      "revision": "5ffe9a6545bb196ba105219d052727675692138d",
+      "run": 47635746186,
+      "job": 146038378149,
+      "conclusion": "success",
+      "scope": "32 isolated IMU FIFO configuration checks with pinned replacement identity namespace; production model unchanged, no real sensor/physical IRQ",
       "physicalVerified": false
     }
   ],
@@ -1134,14 +1143,19 @@
     {
       "stage": "S05",
       "id": "imu-config-candidate",
-      "state": "pending_ci",
-      "next": "Inspect exact disposable candidate identity test; preserve frozen baseline and all assertions",
-      "blocker": "CI not completed; no board promotion",
+      "state": "verified_scoped",
+      "next": "Retain separate diagnostic candidate; integrate only with evidence-backed board qualification",
+      "blocker": "No physical sensor evidence or board promotion",
       "scope": "Separate synthetic component candidate only",
-      "pending": {
+      "evidence": {
+        "stage": "S05",
+        "id": "imu-config-candidate",
         "revision": "5ffe9a6545bb196ba105219d052727675692138d",
         "run": 47635746186,
-        "jobName": "diagnostic (imu-config-candidate)"
+        "job": 146038378149,
+        "conclusion": "success",
+        "scope": "32 isolated IMU FIFO configuration checks with pinned replacement identity namespace; production model unchanged, no real sensor/physical IRQ",
+        "physicalVerified": false
       }
     }
   ]
