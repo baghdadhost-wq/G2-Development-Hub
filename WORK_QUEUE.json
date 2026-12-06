@@ -13,17 +13,10 @@
     "parallel": "Independent component and research lanes; serialize shared-board changes; acceptance sequential"
   },
   "checkpoint": {
-    "reviewedLab": "5ffe9a6545bb196ba105219d052727675692138d",
+    "reviewedLab": "a43c58fdcc30a32ab2ff0dba7e9327f64e715560",
     "latestLab": "a43c58fdcc30a32ab2ff0dba7e9327f64e715560",
-    "reviewedRun": 47635746186,
-    "pendingRuns": [
-      47636841691,
-      47636841729,
-      47636841767,
-      47636841697,
-      47636841704,
-      47636841693
-    ],
+    "reviewedRun": 47636841729,
+    "pendingRuns": [],
     "acceptedStages": [
       "S00"
     ],
@@ -56,9 +49,13 @@
       47635746179,
       47635746182,
       47635746176,
-      47635746187
+      47635746187,
+      47636841691,
+      47636841767,
+      47636841704,
+      47636841693
     ],
-    "reviewedHubRun": 47635840247
+    "reviewedHubRun": 47636920814
   },
   "completedScoped": [
     {
@@ -520,6 +517,36 @@
       "conclusion": "success",
       "scope": "32 isolated IMU FIFO configuration checks with pinned replacement identity namespace; production model unchanged, no real sensor/physical IRQ",
       "physicalVerified": false
+    },
+    {
+      "stage": "S03",
+      "id": "guest-raster",
+      "revision": "a43c58fdcc30a32ab2ff0dba7e9327f64e715560",
+      "run": 47636841697,
+      "job": 146041895046,
+      "conclusion": "success",
+      "scope": "199 guest M55 instructions, 24 command words, 4 grayscale pixels written via exact Nema consumer test-only MMIO, 4 adjacent bytes unchanged, 2 rejected submissions, zero CFSR/HFSR; no production registers or original firmware proof",
+      "physicalVerified": false
+    },
+    {
+      "stage": "S05",
+      "id": "imu-gpio",
+      "revision": "a43c58fdcc30a32ab2ff0dba7e9327f64e715560",
+      "run": 47636841729,
+      "job": 146041894919,
+      "conclusion": "success",
+      "scope": "36 isolated FIFO INT1 GPIO and virtual pulse assertions on exact frozen GPIO owner plus pinned public component; no physical wiring proof",
+      "physicalVerified": false
+    },
+    {
+      "stage": "S06",
+      "id": "pmic-buck",
+      "revision": "a43c58fdcc30a32ab2ff0dba7e9327f64e715560",
+      "run": 47636841729,
+      "job": 146041895276,
+      "conclusion": "success",
+      "scope": "198 isolated digital BUCK register storage and request checks; no voltage, rail or battery response proof",
+      "physicalVerified": false
     }
   ],
   "priorEvidence": [
@@ -572,8 +599,8 @@
       "stage": "S03",
       "id": "gpu-live",
       "state": "ready",
-      "next": "Guest ring state-only verified; qualify real production MMIO and raster path separately",
-      "blocker": "Test-only MMIO cannot prove original GPU registers or actual render",
+      "next": "Guest raster proof obtained via test-only MMIO; verify real GPU MMIO and original firmware raster next",
+      "blocker": "No production GPU register/frame or panel proof",
       "scope": "Independent research/diagnostic only, not acceptance"
     },
     {
@@ -650,8 +677,8 @@
       "stage": "S05",
       "id": "imu-touch",
       "state": "ready",
-      "next": "Investigate IOM sensor integration and explicit touch/IMU observations",
-      "blocker": "FIFO unit success not sensor or wiring proof",
+      "next": "FIFO INT1 GPIO and pulse model tested; obtain real sensor and touch-edge observations",
+      "blocker": "No physical wiring/IRQ or touch behavior proof",
       "scope": "Independent research/diagnostic only, not acceptance"
     },
     {
@@ -676,8 +703,8 @@
       "stage": "S06",
       "id": "power",
       "state": "ready",
-      "next": "310 digital PMIC tests verified; measure actual power and battery externally",
-      "blocker": "No physical battery/power observations",
+      "next": "Digital PMIC BUCK tests passed; qualify actual rail and sleep/wake with independently documented inputs",
+      "blocker": "No measured voltage/current or actual battery behavior",
       "scope": "Independent research/diagnostic only, not acceptance"
     },
     {
@@ -1168,40 +1195,55 @@
     {
       "stage": "S03",
       "id": "guest-raster",
-      "state": "pending_ci",
-      "next": "Verify actual M55 grayscale raster command and unchanged adjacent bytes via test-only MMIO",
-      "blocker": "Actual CI pending; no physical evidence",
+      "state": "verified_scoped",
+      "next": "Retain scoped evidence; do not promote production board without independent evidence",
+      "blocker": "Actual physical or shared-board behavior remains unverified",
       "scope": "Independent diagnostic, not stage acceptance",
-      "pending": {
+      "evidence": {
+        "stage": "S03",
+        "id": "guest-raster",
         "revision": "a43c58fdcc30a32ab2ff0dba7e9327f64e715560",
         "run": 47636841697,
-        "jobName": "guest"
+        "job": 146041895046,
+        "conclusion": "success",
+        "scope": "199 guest M55 instructions, 24 command words, 4 grayscale pixels written via exact Nema consumer test-only MMIO, 4 adjacent bytes unchanged, 2 rejected submissions, zero CFSR/HFSR; no production registers or original firmware proof",
+        "physicalVerified": false
       }
     },
     {
       "stage": "S05",
       "id": "imu-gpio",
-      "state": "pending_ci",
-      "next": "Verify FIFO INT1 GPIO propagation and virtual pulse profiles",
-      "blocker": "Actual CI pending; no physical evidence",
+      "state": "verified_scoped",
+      "next": "Retain scoped evidence; do not promote production board without independent evidence",
+      "blocker": "Actual physical or shared-board behavior remains unverified",
       "scope": "Independent diagnostic, not stage acceptance",
-      "pending": {
+      "evidence": {
+        "stage": "S05",
+        "id": "imu-gpio",
         "revision": "a43c58fdcc30a32ab2ff0dba7e9327f64e715560",
         "run": 47636841729,
-        "jobName": "diagnostic (imu-gpio)"
+        "job": 146041894919,
+        "conclusion": "success",
+        "scope": "36 isolated FIFO INT1 GPIO and virtual pulse assertions on exact frozen GPIO owner plus pinned public component; no physical wiring proof",
+        "physicalVerified": false
       }
     },
     {
       "stage": "S06",
       "id": "pmic-buck",
-      "state": "pending_ci",
-      "next": "Verify BUCK digital storage and requests only",
-      "blocker": "Actual CI pending; no physical evidence",
+      "state": "verified_scoped",
+      "next": "Retain scoped evidence; do not promote production board without independent evidence",
+      "blocker": "Actual physical or shared-board behavior remains unverified",
       "scope": "Independent diagnostic, not stage acceptance",
-      "pending": {
+      "evidence": {
+        "stage": "S06",
+        "id": "pmic-buck",
         "revision": "a43c58fdcc30a32ab2ff0dba7e9327f64e715560",
         "run": 47636841729,
-        "jobName": "diagnostic (pmic-buck)"
+        "job": 146041895276,
+        "conclusion": "success",
+        "scope": "198 isolated digital BUCK register storage and request checks; no voltage, rail or battery response proof",
+        "physicalVerified": false
       }
     }
   ]
