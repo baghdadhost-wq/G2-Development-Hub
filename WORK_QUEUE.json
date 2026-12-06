@@ -13,15 +13,14 @@
     "parallel": "Independent component and research lanes; serialize shared-board changes; acceptance sequential"
   },
   "checkpoint": {
-    "reviewedLab": "cb35fb41e342bbb6cff3266c5776b0c13b07dff5",
-    "latestLab": "5f01378672fd1d6bae137b3100d5061f10e1e340",
-    "reviewedRun": 47635339871,
+    "reviewedLab": "5f01378672fd1d6bae137b3100d5061f10e1e340",
+    "latestLab": "5ffe9a6545bb196ba105219d052727675692138d",
+    "reviewedRun": 47635522110,
     "pendingRuns": [
-      47635522110,
-      47635522068,
-      47635522054,
-      47635522014,
-      47635522035
+      47635746179,
+      47635746186,
+      47635746182,
+      47635746176
     ],
     "acceptedStages": [
       "S00"
@@ -47,7 +46,11 @@
       47635252283,
       47635339830,
       47635339845,
-      47635339862
+      47635339862,
+      47635522068,
+      47635522054,
+      47635522014,
+      47635522035
     ],
     "reviewedHubRun": 47538856137
   },
@@ -480,6 +483,26 @@
       "job": 146037060440,
       "conclusion": "success",
       "scope": "72 M55 instructions, 1 state-only list, 2 rejected submissions, completion/ack, zero faults; test-only MMIO, no raster",
+      "physicalVerified": false
+    },
+    {
+      "stage": "S05",
+      "id": "imu-config",
+      "revision": "5f01378672fd1d6bae137b3100d5061f10e1e340",
+      "run": 47635522110,
+      "job": 146037649351,
+      "conclusion": "failure",
+      "scope": "Frozen IMU constructor rejects initialIregReady; no test executed; no model defect established",
+      "physicalVerified": false
+    },
+    {
+      "stage": "S02",
+      "id": "reference-boundaries",
+      "revision": "5f01378672fd1d6bae137b3100d5061f10e1e340",
+      "run": 47635522110,
+      "job": 146037649058,
+      "conclusion": "success",
+      "scope": "Five pinned public reference sources checked; required native/private capture evidence not reproduced; panel one virtual temple only",
       "physicalVerified": false
     }
   ],
@@ -1075,27 +1098,50 @@
     {
       "stage": "S05",
       "id": "imu-config",
-      "state": "pending_ci",
-      "next": "Verify exact frozen IMU configuration IOM test results",
-      "blocker": "Actual CI result pending; no physical proof",
+      "state": "blocked",
+      "next": "Retain failure; separate identity candidate is pending",
+      "blocker": "Frozen identity constructor and pinned test use different versions",
       "scope": "Independent diagnostic only, not acceptance",
-      "pending": {
+      "evidence": {
+        "stage": "S05",
+        "id": "imu-config",
         "revision": "5f01378672fd1d6bae137b3100d5061f10e1e340",
         "run": 47635522110,
-        "jobName": "diagnostic (imu-config)"
+        "job": 146037649351,
+        "conclusion": "failure",
+        "scope": "Frozen IMU constructor rejects initialIregReady; no test executed; no model defect established",
+        "physicalVerified": false
       }
     },
     {
       "stage": "S02",
       "id": "reference-boundaries",
-      "state": "pending_ci",
-      "next": "Audit public storage, BLE, reset, touch and panel evidence dependencies",
-      "blocker": "Actual CI result pending; no physical proof",
+      "state": "verified_scoped",
+      "next": "Retain exact inventory; collect missing independent evidence",
+      "blocker": "No native/private evidence available",
       "scope": "Independent diagnostic only, not acceptance",
-      "pending": {
+      "evidence": {
+        "stage": "S02",
+        "id": "reference-boundaries",
         "revision": "5f01378672fd1d6bae137b3100d5061f10e1e340",
         "run": 47635522110,
-        "jobName": "diagnostic (reference-boundaries)"
+        "job": 146037649058,
+        "conclusion": "success",
+        "scope": "Five pinned public reference sources checked; required native/private capture evidence not reproduced; panel one virtual temple only",
+        "physicalVerified": false
+      }
+    },
+    {
+      "stage": "S05",
+      "id": "imu-config-candidate",
+      "state": "pending_ci",
+      "next": "Inspect exact disposable candidate identity test; preserve frozen baseline and all assertions",
+      "blocker": "CI not completed; no board promotion",
+      "scope": "Separate synthetic component candidate only",
+      "pending": {
+        "revision": "5ffe9a6545bb196ba105219d052727675692138d",
+        "run": 47635746186,
+        "jobName": "diagnostic (imu-config-candidate)"
       }
     }
   ]
