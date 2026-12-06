@@ -13,11 +13,15 @@
     "parallel": "Independent component and research lanes; serialize shared-board changes; acceptance sequential"
   },
   "checkpoint": {
-    "reviewedLab": "e8437a5da24d1a677088f906772eb56918a8fbd9",
-    "latestLab": "e8437a5da24d1a677088f906772eb56918a8fbd9",
-    "reviewedRun": 47571489480,
+    "reviewedLab": "cb35fb41e342bbb6cff3266c5776b0c13b07dff5",
+    "latestLab": "5f01378672fd1d6bae137b3100d5061f10e1e340",
+    "reviewedRun": 47635339871,
     "pendingRuns": [
-      47571489434
+      47635522110,
+      47635522068,
+      47635522054,
+      47635522014,
+      47635522035
     ],
     "acceptedStages": [
       "S00"
@@ -35,7 +39,15 @@
       47571447566,
       47571447606,
       47571489411,
-      47571489389
+      47571489389,
+      47571489434,
+      47635252334,
+      47635252259,
+      47635252289,
+      47635252283,
+      47635339830,
+      47635339845,
+      47635339862
     ],
     "reviewedHubRun": 47538856137
   },
@@ -409,6 +421,66 @@
       "conclusion": "success",
       "scope": "88 guest instructions, TX [89,90], 2 IRQ entries and exceptions, exact mailbox and active vector, zero CFSR/HFSR/guards; synthetic seeded power only",
       "physicalVerified": false
+    },
+    {
+      "stage": "S02",
+      "id": "board-coupling",
+      "revision": "b0023e573730bb73fec910147be3b7ed6089d18a",
+      "run": 47635252265,
+      "job": 146036781749,
+      "conclusion": "success",
+      "scope": "23 address differences classified across 8 owners; replacement requires independent evidence",
+      "physicalVerified": false
+    },
+    {
+      "stage": "S01",
+      "id": "security-inventory",
+      "revision": "b0023e573730bb73fec910147be3b7ed6089d18a",
+      "run": 47635252265,
+      "job": 146036781752,
+      "conclusion": "success",
+      "scope": "No explicit security attribution keywords in frozen source/board; TrustZone state unknown",
+      "physicalVerified": false
+    },
+    {
+      "stage": "S04",
+      "id": "uart-enable",
+      "revision": "b0023e573730bb73fec910147be3b7ed6089d18a",
+      "run": 47635252265,
+      "job": 146036781697,
+      "conclusion": "success",
+      "scope": "64 isolated UART enable, TX and reset policy assertions; no physical timing",
+      "physicalVerified": false
+    },
+    {
+      "stage": "S06",
+      "id": "pmic-adc-config",
+      "revision": "b0023e573730bb73fec910147be3b7ed6089d18a",
+      "run": 47635252265,
+      "job": 146036781724,
+      "conclusion": "success",
+      "scope": "310 digital PMIC charger/VBUS/ADC configuration checks; no measured battery",
+      "physicalVerified": false
+    },
+    {
+      "stage": "S07",
+      "id": "recovery-mram",
+      "revision": "b0023e573730bb73fec910147be3b7ed6089d18a",
+      "run": 47635252265,
+      "job": 146036781470,
+      "conclusion": "success",
+      "scope": "60 isolated policy checks including 8 atomic rejection cases over 4MiB; no real ROM or guest recovery",
+      "physicalVerified": false
+    },
+    {
+      "stage": "S03",
+      "id": "guest-ring",
+      "revision": "cb35fb41e342bbb6cff3266c5776b0c13b07dff5",
+      "run": 47635339871,
+      "job": 146037060440,
+      "conclusion": "success",
+      "scope": "72 M55 instructions, 1 state-only list, 2 rejected submissions, completion/ack, zero faults; test-only MMIO, no raster",
+      "physicalVerified": false
     }
   ],
   "priorEvidence": [
@@ -421,8 +493,8 @@
       "stage": "S01",
       "id": "trustzone",
       "state": "ready",
-      "next": "Investigate documented security attribution and isolated positive/negative access; no assumed security mode",
-      "blocker": "Exact G2 security configuration remains unknown",
+      "next": "Inventory complete; obtain documented exact SoC security attribution and authorized observations",
+      "blocker": "No explicit security config in frozen sources; state unknown",
       "scope": "Independent research/diagnostic only, not acceptance"
     },
     {
@@ -437,40 +509,40 @@
       "stage": "S01",
       "id": "storage-semantics",
       "state": "ready",
-      "next": "Trace restored record consumption at application boundary without payload logging",
-      "blocker": "Restored byte reads proven, application semantics unverified",
+      "next": "Trace original kvTime record consumption only with pinned native capture and SRAM lineage",
+      "blocker": "No original capture available",
       "scope": "Independent research/diagnostic only, not acceptance"
     },
     {
       "stage": "S02",
       "id": "reset",
       "state": "ready",
-      "next": "Compare reset-aware candidate against frozen stock reset behavior, no promotion",
-      "blocker": "Shared board and actual reset semantics unknown",
+      "next": "Retain prior reset baseline and reset-aware candidate results; require shared-board reset evidence",
+      "blocker": "No shared-board or physical reset proof",
       "scope": "Independent research/diagnostic only, not acceptance"
     },
     {
       "stage": "S02",
       "id": "board",
       "state": "ready",
-      "next": "Classify 23 differing PC attributes across sleep, EM9305, GPIO, MRAM, IOM, MSPI, OTA and XIP; replace only with independently documented peripheral behavior",
-      "blocker": "Stock 23 PC attributes/16 lexical sites; Faceclaw38 22/15; 23 attribute differences; no independent physical reference",
+      "next": "Classified 23 differences; require independent peripheral contracts before replacing PC-dependent behavior",
+      "blocker": "No independent physical reference",
       "scope": "Independent research/diagnostic only, not acceptance"
     },
     {
       "stage": "S03",
       "id": "gpu-live",
       "state": "ready",
-      "next": "Qualify isolated command execution with bounded memory and actual guest submission",
-      "blocker": "Functional packing and textures only proven",
+      "next": "Guest ring state-only verified; qualify real production MMIO and raster path separately",
+      "blocker": "Test-only MMIO cannot prove original GPU registers or actual render",
       "scope": "Independent research/diagnostic only, not acceptance"
     },
     {
       "stage": "S03",
       "id": "panel",
       "state": "ready",
-      "next": "Separate optical geometry from SDK canvas and investigate both-panel frame provenance",
-      "blocker": "Physical interface and panel timing unavailable",
+      "next": "Separate one-temple native rendered frame from two physical panel outputs",
+      "blocker": "No two-panel timing or optical evidence",
       "scope": "Independent research/diagnostic only, not acceptance"
     },
     {
@@ -513,8 +585,8 @@
       "stage": "S04",
       "id": "ble-fpc",
       "state": "ready",
-      "next": "Research native ATT bridge and explicit FPC interface contracts; no synthetic ACK",
-      "blocker": "Real wiring and BLE controller traces missing",
+      "next": "UART enable and TX IRQ scope verified; obtain native controller/phone and FPC evidence",
+      "blocker": "No physical inter-temple mapping",
       "scope": "Independent research/diagnostic only, not acceptance"
     },
     {
@@ -565,16 +637,16 @@
       "stage": "S06",
       "id": "power",
       "state": "ready",
-      "next": "Research bounded sleep/wake, power states and battery observations",
-      "blocker": "Physical charging and power traces unavailable",
+      "next": "310 digital PMIC tests verified; measure actual power and battery externally",
+      "blocker": "No physical battery/power observations",
       "scope": "Independent research/diagnostic only, not acceptance"
     },
     {
       "stage": "S07",
       "id": "stock-recovery-prep",
       "state": "ready",
-      "next": "Prepare isolated update/recovery evidence checklist and exact image integrity tests",
-      "blocker": "Full shared-board acceptance remains gated",
+      "next": "60 recovery MRAM boundary checks verified; retain actual firmware recovery gate",
+      "blocker": "No actual ROM/update/recovery proof",
       "scope": "Independent research/diagnostic only, not acceptance"
     },
     {
@@ -890,6 +962,140 @@
         "conclusion": "success",
         "scope": "88 guest instructions, TX [89,90], 2 IRQ entries and exceptions, exact mailbox and active vector, zero CFSR/HFSR/guards; synthetic seeded power only",
         "physicalVerified": false
+      }
+    },
+    {
+      "stage": "S02",
+      "id": "board-coupling",
+      "state": "verified_scoped",
+      "next": "Retain exact scoped evidence; no acceptance promotion",
+      "blocker": "Not physical or full-board qualification",
+      "scope": "Independent research/diagnostic only, not acceptance",
+      "evidence": {
+        "stage": "S02",
+        "id": "board-coupling",
+        "revision": "b0023e573730bb73fec910147be3b7ed6089d18a",
+        "run": 47635252265,
+        "job": 146036781749,
+        "conclusion": "success",
+        "scope": "23 address differences classified across 8 owners; replacement requires independent evidence",
+        "physicalVerified": false
+      }
+    },
+    {
+      "stage": "S01",
+      "id": "security-inventory",
+      "state": "verified_scoped",
+      "next": "Retain exact scoped evidence; no acceptance promotion",
+      "blocker": "Not physical or full-board qualification",
+      "scope": "Independent research/diagnostic only, not acceptance",
+      "evidence": {
+        "stage": "S01",
+        "id": "security-inventory",
+        "revision": "b0023e573730bb73fec910147be3b7ed6089d18a",
+        "run": 47635252265,
+        "job": 146036781752,
+        "conclusion": "success",
+        "scope": "No explicit security attribution keywords in frozen source/board; TrustZone state unknown",
+        "physicalVerified": false
+      }
+    },
+    {
+      "stage": "S04",
+      "id": "uart-enable",
+      "state": "verified_scoped",
+      "next": "Retain exact scoped evidence; no acceptance promotion",
+      "blocker": "Not physical or full-board qualification",
+      "scope": "Independent research/diagnostic only, not acceptance",
+      "evidence": {
+        "stage": "S04",
+        "id": "uart-enable",
+        "revision": "b0023e573730bb73fec910147be3b7ed6089d18a",
+        "run": 47635252265,
+        "job": 146036781697,
+        "conclusion": "success",
+        "scope": "64 isolated UART enable, TX and reset policy assertions; no physical timing",
+        "physicalVerified": false
+      }
+    },
+    {
+      "stage": "S06",
+      "id": "pmic-adc-config",
+      "state": "verified_scoped",
+      "next": "Retain exact scoped evidence; no acceptance promotion",
+      "blocker": "Not physical or full-board qualification",
+      "scope": "Independent research/diagnostic only, not acceptance",
+      "evidence": {
+        "stage": "S06",
+        "id": "pmic-adc-config",
+        "revision": "b0023e573730bb73fec910147be3b7ed6089d18a",
+        "run": 47635252265,
+        "job": 146036781724,
+        "conclusion": "success",
+        "scope": "310 digital PMIC charger/VBUS/ADC configuration checks; no measured battery",
+        "physicalVerified": false
+      }
+    },
+    {
+      "stage": "S07",
+      "id": "recovery-mram",
+      "state": "verified_scoped",
+      "next": "Retain exact scoped evidence; no acceptance promotion",
+      "blocker": "Not physical or full-board qualification",
+      "scope": "Independent research/diagnostic only, not acceptance",
+      "evidence": {
+        "stage": "S07",
+        "id": "recovery-mram",
+        "revision": "b0023e573730bb73fec910147be3b7ed6089d18a",
+        "run": 47635252265,
+        "job": 146036781470,
+        "conclusion": "success",
+        "scope": "60 isolated policy checks including 8 atomic rejection cases over 4MiB; no real ROM or guest recovery",
+        "physicalVerified": false
+      }
+    },
+    {
+      "stage": "S03",
+      "id": "guest-ring",
+      "state": "verified_scoped",
+      "next": "Retain exact scoped evidence; no acceptance promotion",
+      "blocker": "Not physical or full-board qualification",
+      "scope": "Independent research/diagnostic only, not acceptance",
+      "evidence": {
+        "stage": "S03",
+        "id": "guest-ring",
+        "revision": "cb35fb41e342bbb6cff3266c5776b0c13b07dff5",
+        "run": 47635339871,
+        "job": 146037060440,
+        "conclusion": "success",
+        "scope": "72 M55 instructions, 1 state-only list, 2 rejected submissions, completion/ack, zero faults; test-only MMIO, no raster",
+        "physicalVerified": false
+      }
+    },
+    {
+      "stage": "S05",
+      "id": "imu-config",
+      "state": "pending_ci",
+      "next": "Verify exact frozen IMU configuration IOM test results",
+      "blocker": "Actual CI result pending; no physical proof",
+      "scope": "Independent diagnostic only, not acceptance",
+      "pending": {
+        "revision": "5f01378672fd1d6bae137b3100d5061f10e1e340",
+        "run": 47635522110,
+        "jobName": "diagnostic (imu-config)"
+      }
+    },
+    {
+      "stage": "S02",
+      "id": "reference-boundaries",
+      "state": "pending_ci",
+      "next": "Audit public storage, BLE, reset, touch and panel evidence dependencies",
+      "blocker": "Actual CI result pending; no physical proof",
+      "scope": "Independent diagnostic only, not acceptance",
+      "pending": {
+        "revision": "5f01378672fd1d6bae137b3100d5061f10e1e340",
+        "run": 47635522110,
+        "jobName": "diagnostic (reference-boundaries)"
       }
     }
   ]
